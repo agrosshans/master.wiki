@@ -8,8 +8,14 @@ client hosts:
 
 You can install EPEL by running:
 
-    yum install epel-release
+    # yum install epel-release
 
+
+then install Ansible by running:
+
+    # yum install ansible
+
+more info:
 [https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-ansible-on-centos-7](https://www.digitalocean.com/community/tutorials/how-to-install-and-configure-ansible-on-centos-7)
 
 
