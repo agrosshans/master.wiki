@@ -31,7 +31,7 @@ If you already have Homebrew installed, then it is as simple as:
 
 ### Ansible connectivity testing
 
-# cat /etc/ansible/hosts
+    cat /etc/ansible/hosts
 
     [servers]
 node1 ansible_ssh_host=192.168.1.38
