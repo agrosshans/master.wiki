@@ -47,3 +47,12 @@ If you already have Homebrew installed, then it is as simple as:
         "changed": false,
         "ping": "pong"
     }
+
+Now run a live command on all of your nodes:
+
+    $ ansible all -i /etc/ansible/hosts -a "/bin/echo hello" -u ansuser
+    node1 | success | rc=0 >>
+    hello
+
+    node2 | success | rc=0 >>
+    hello
