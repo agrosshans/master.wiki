@@ -61,3 +61,7 @@ Now run a live command on all of your nodes:
 ### Introduction To Ad-Hoc Commands
 
 [http://docs.ansible.com/ansible/intro_adhoc.html](http://docs.ansible.com/ansible/intro_adhoc.html)
+
+### Executing A Playbook
+
+    ansible-playbook playbook.yml -f 10
