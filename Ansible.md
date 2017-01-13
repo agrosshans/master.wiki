@@ -1,9 +1,8 @@
 # Ensile
-
 ---
 client hosts:
-node1 192.168.1.38
-node2 192.168.1.39
+- node1 192.168.1.38
+- node2 192.168.1.39
 
 ## How to Install and Configure Ansible on CentOS 7
 
