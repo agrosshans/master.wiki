@@ -1,4 +1,8 @@
 # Ansible
+
+Material:
+https://galaxy.ansible.com/explore#/
+
 ---
 client hosts:
 - node1 192.168.1.38
