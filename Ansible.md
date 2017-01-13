@@ -33,8 +33,9 @@ If you already have Homebrew installed, then it is as simple as:
 
     cat /etc/ansible/hosts
     [servers]
-node1 ansible_ssh_host=192.168.1.38
-node2 ansible_ssh_host=192.168.1.39
+    node1 ansible_ssh_host=192.168.1.38
+    node2 ansible_ssh_host=192.168.1.39
+
 
     $ ansible all -m ping -i /etc/ansible/hosts -u ansuser
 node1 | success >> {
