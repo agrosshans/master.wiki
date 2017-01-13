@@ -23,7 +23,7 @@ Ansible connectivity testing
 node1
 node2
 
-$ ansible all -m ping -i /etc/ansible/hosts -u root
+    $ ansible all -m ping -i /etc/ansible/hosts -u root
 node1 | success >> {
     "changed": false,
     "ping": "pong"
