@@ -21,12 +21,15 @@ more info:
 
 
 
-How to Install and Configure Ansible on Mac OS X 
+### How to Install and Configure Ansible on Mac OS X 
+
+**Brew Install**
+If you already have Homebrew installed, then it is as simple as:
+
+    $ brew install ansible
 
 
-
-
-Ansible connectivity testing
+### Ansible connectivity testing
 
 # cat /etc/ansible/hosts
 
