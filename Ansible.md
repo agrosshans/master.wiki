@@ -1,4 +1,4 @@
-# Ensile
+# Ensible
 ---
 client hosts:
 - node1 192.168.1.38
