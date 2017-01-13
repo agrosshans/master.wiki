@@ -56,3 +56,8 @@ Now run a live command on all of your nodes:
 
     node2 | success | rc=0 >>
     hello
+
+
+### Introduction To Ad-Hoc Commands
+
+[http://docs.ansible.com/ansible/intro_adhoc.html](http://docs.ansible.com/ansible/intro_adhoc.html)
