@@ -19,7 +19,7 @@ How to Install and Configure Ansible on Mac OS X
 
 Ansible connectivity testing
 
->$ cat /etc/ansible/hosts
+    $ cat /etc/ansible/hosts
 node1
 node2
 
