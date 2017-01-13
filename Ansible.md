@@ -28,11 +28,13 @@ How to Install and Configure Ansible on Mac OS X
 
 Ansible connectivity testing
 
-    $ cat /etc/ansible/hosts
-node1  
-node2  
+# cat /etc/ansible/hosts
 
-    $ ansible all -m ping -i /etc/ansible/hosts -u root
+    [servers]
+node1 ansible_ssh_host=192.168.1.38
+node2 ansible_ssh_host=192.168.1.39
+
+    $ ansible all -m ping -i /etc/ansible/hosts -u ansuser
 node1 | success >> {
     "changed": false,
     "ping": "pong"
