@@ -1,5 +1,6 @@
-# Ansible
+# Ensile
 
+---
 client hosts:
 node1 192.168.1.38
 node2 192.168.1.39
