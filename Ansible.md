@@ -8,6 +8,13 @@ client hosts:
 - node1 192.168.1.38
 - node2 192.168.1.39
 
+
+## How to Use Git or checkout with SVN using the web URL.
+
+    $ cd /Users/grosshaa/Ansible/ansible-httpd
+    $ git clone https://github.com/xcezx/ansible-httpd.git
+
+
 ## How to Install and Configure Ansible on CentOS 7
 
 You can install EPEL by running:
