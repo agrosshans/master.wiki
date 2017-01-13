@@ -38,12 +38,12 @@ If you already have Homebrew installed, then it is as simple as:
 
 
     $ ansible all -m ping -i /etc/ansible/hosts -u ansuser
-node1 | success >> {
-    "changed": false,
-    "ping": "pong"
-}
+    node1 | success >> {
+        "changed": false,
+        "ping": "pong"
+    }
 
-node2 | success >> {
-    "changed": false,
-    "ping": "pong"
-}
+    node2 | success >> {
+        "changed": false,
+        "ping": "pong"
+    }
