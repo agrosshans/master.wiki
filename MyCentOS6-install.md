@@ -5,25 +5,25 @@
     nameserver 212.27.40.240`
     nameserver 212.27.40.241`
 
-# cat /etc/sysconfig/network-scripts/ifcfg-eth0 
-DEVICE=eth0
-HWADDR=08:00:27:8F:3A:27
-TYPE=Ethernet
-UUID=f26ef31d-6ca2-4b3c-8f30-6f964133b0f6
-NM_CONTROLLED=yes
-BOOTPROTO=none 
-ONBOOT=yes 
-NETWORK=192.168.56.0
-NETMASK=255.255.255.0 
-IPADDR=192.168.56.100
-USERCTL=no
+    # cat /etc/sysconfig/network-scripts/ifcfg-eth0 
+    DEVICE=eth0
+    HWADDR=08:00:27:8F:3A:27
+    TYPE=Ethernet
+    UUID=f26ef31d-6ca2-4b3c-8f30-6f964133b0f6
+    NM_CONTROLLED=yes
+    BOOTPROTO=none 
+    ONBOOT=yes 
+    NETWORK=192.168.56.0
+    NETMASK=255.255.255.0 
+    IPADDR=192.168.56.100
+    USERCTL=no
 
-# cat /etc/sysconfig/network-scripts/ifcfg-eth3 
-DEVICE=eth3
-HWADDR=08:00:27:E3:6C:6A
-TYPE=Ethernet
-UUID=2aa7698f-91f5-4077-a980-1dae7c6a8303
-ONBOOT=no
-NM_CONTROLLED=yes
-BOOTPROTO=dhcp
+    # cat /etc/sysconfig/network-scripts/ifcfg-eth3 
+    DEVICE=eth3
+    HWADDR=08:00:27:E3:6C:6A
+    TYPE=Ethernet
+    UUID=2aa7698f-91f5-4077-a980-1dae7c6a8303
+    ONBOOT=no
+    NM_CONTROLLED=yes
+    BOOTPROTO=dhcp
 
