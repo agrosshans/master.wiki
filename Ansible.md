@@ -73,6 +73,10 @@ Now run a live command on all of your nodes:
 
 [http://docs.ansible.com/ansible/intro_adhoc.html](http://docs.ansible.com/ansible/intro_adhoc.html)
 
+Now run a yum update on all of your nodes:
+
+    $ ansible all -i /etc/ansible/hosts -m yum -a "name=* state=latest" -u ansuser
+
 ### Executing A Playbook
 
     ansible-playbook playbook.yml -f 10
