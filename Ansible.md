@@ -75,7 +75,8 @@ Now run a live command on all of your nodes:
 
 Now run a yum update on all of your nodes:
 
-    $ ansible all -i /etc/ansible/hosts -m yum -a "name=* state=latest" -u ansuser
+    $ ansible all -i /etc/ansible/hosts -m yum -a "name=* state=latest" -u root
+
 
 ### Executing A Playbook
 
