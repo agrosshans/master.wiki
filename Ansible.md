@@ -82,4 +82,12 @@ or
 
 ### Executing A Playbook
 
-    ansible-playbook playbook.yml -f 10
+    $ ansible-playbook playbook.yml -f 10
+
+
+### post-install of CentOS systems
+
+    $ cd /usr/local/etc/ansible ; ansible-playbook configure_sudoers.yml -u root
+    $ cd /usr/local/etc/ansible ; ansible-playbook install_epel.yml -u ansuser
+    $ cd /usr/local/etc/ansible ; ansible-playbook install_git.yml -u ansuser
+    $ cd /usr/local/etc/ansible ; ansible-playbook install_latest_updates.yml -u ansuser
