@@ -7,6 +7,8 @@ https://galaxy.ansible.com/explore#/
 client hosts:
 - node1 192.168.1.38
 - node2 192.168.1.39
+- node3 192.168.1.101
+- node4 192.168.1.102
 
 
 ## How to Use Git or checkout with SVN using the web URL.
