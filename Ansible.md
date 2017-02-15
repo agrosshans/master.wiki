@@ -6,6 +6,8 @@ https://galaxy.ansible.com/explore#/
 Ansible Facts:
 https://github.com/lorin/ansible-quickref/blob/master/facts.rst
 
+_ie. to return ansible_os_family_
+    $ ansible web -m setup -a 'filter=ansible_os_family'
 ---
 client hosts:
 - node1 192.168.1.38
