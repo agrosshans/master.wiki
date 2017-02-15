@@ -3,6 +3,9 @@
 Material:
 https://galaxy.ansible.com/explore#/
 
+Ansible Facts:
+https://github.com/lorin/ansible-quickref/blob/master/facts.rst
+
 ---
 client hosts:
 - node1 192.168.1.38
