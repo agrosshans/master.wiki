@@ -96,6 +96,7 @@ or
 
     $ ansible-playbook --syntax-check playbook.yml (check the syntax)
     $ ansible-playbook -C playbook.yml (dry-run)
+    $ ansible-playbook --step playbook.yml (step by step run of a playbook)
     $ ansible-playbook playbook.yml -f 10
 
 
