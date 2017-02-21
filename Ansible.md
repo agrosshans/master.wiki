@@ -94,6 +94,8 @@ or
 
 ### Executing A Playbook
 
+    $ ansible-playbook --syntax-check playbook.yml (check the syntax)
+    $ ansible-playbook -C playbook.yml (dry-run)
     $ ansible-playbook playbook.yml -f 10
 
 
