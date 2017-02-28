@@ -4,7 +4,6 @@
 ### install of Docker
 
 > Creating CA: /Users/grosshaa/.docker/machine/certs/ca.pem
-
 > Creating client certificate: /Users/grosshaa/.docker/machine/certs/cert.pem
 
 > Running pre-create checks...
