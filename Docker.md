@@ -3,8 +3,10 @@
 
 ### install of Docker
 
-`> Creating CA: /Users/grosshaa/.docker/machine/certs/ca.pem
+> Creating CA: /Users/grosshaa/.docker/machine/certs/ca.pem
+
 > Creating client certificate: /Users/grosshaa/.docker/machine/certs/cert.pem
+
 > Running pre-create checks...
 > Creating machine...
 > (default) Copying /Users/grosshaa/.docker/machine/cache/boot2docker.iso to /Users/grosshaa/.docker/machine/machines/default/boot2docker.iso...
