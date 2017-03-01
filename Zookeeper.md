@@ -25,8 +25,8 @@
 
 ## start ZooKeeper:
 
-    /usr/share/zookeeper/bin/zkServer.sh start
+    $ cd /usr/share/zookeeper/ ; bin/zkServer.sh start
 
 ## Connecting to ZooKeeper
 
-    $ /usr/share/zookeeper/bin/zkCli.sh 
+    $ cd /usr/share/zookeeper/ ; bin/zkCli.sh -server 127.0.0.1:2181
