@@ -14,11 +14,18 @@
     zoo2 ansible_ssh_host=127.0.0.1 ansible_ssh_port=2200 ansible_ssh_user=vagrant ansible_ssh_private_key_file=/Users/grosshaa/.vagrant.d/insecure_private_key
     zoo3 ansible_ssh_host=127.0.0.1 ansible_ssh_port=2201 ansible_ssh_user=vagrant  ansible_ssh_private_key_file=/Users/grosshaa/.vagrant.d/insecure_private_key
 
+
+## from macbook
     $ ansible-playbook install_zookeeper.yml
+
+
+## zookeeper base install
+
+> /usr/share/zookeeper/
 
 ## start ZooKeeper:
 
-    bin/zkServer.sh start
+    /usr/share/zookeeper/bin/zkServer.sh start
 
 ## Connecting to ZooKeeper
 
