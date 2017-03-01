@@ -8,6 +8,30 @@
 ## Install with Ansible
 
     $ cd /usr/local/etc/ansible
+    $ ansible-galaxy install tkuhlman.zookeeper
+
+    $ cat Vagrantfile
+    VAGRANTFILE_API_VERSION = "2"
+    
+    Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
+      # Use the same key for each machine
+       config.ssh.insert_key = false
+    
+      config.vm.define "zoo1" do |zoo1|
+        zoo1.vm.box = "ubuntu/trusty64"
+        config.vm.network "private_network", ip: "192.168.56.31"
+      end
+      config.vm.define "zoo2" do |zoo2|
+         zoo2.vm.box = "ubuntu/trusty64"
+        config.vm.network "private_network", ip: "192.168.56.32"
+      end
+      config.vm.define "zoo3" do |zoo3|
+        zoo3.vm.box = "ubuntu/trusty64"
+        config.vm.network "private_network", ip: "192.168.56.33"
+      end
+    end
+
+
     $ cat hosts
     [servers]
     zoo1 ansible_ssh_host=127.0.0.1 ansible_ssh_port=2222 ansible_ssh_user=vagrant ansible_ssh_private_key_file=/Users/grosshaa/.vagrant.d/insecure_private_key
