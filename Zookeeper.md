@@ -23,6 +23,10 @@
 
 > /usr/share/zookeeper/
 
+## zookeeper config
+
+> /etc/zookeeper/conf_example/zoo.cfg
+
 ## start ZooKeeper:
 
     $ cd /usr/share/zookeeper/ ; bin/zkServer.sh start
