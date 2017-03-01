@@ -7,6 +7,8 @@
 
 ## Install with Ansible
 
+from Aureliens-MacBook-Pro::
+
     $ cd /usr/local/etc/ansible
     $ ansible-galaxy install tkuhlman.zookeeper
 
@@ -31,6 +33,7 @@
       end
     end
 
+from Aureliens-MacBook-Pro::
 
     $ cat hosts
     [servers]
@@ -39,7 +42,10 @@
     zoo3 ansible_ssh_host=127.0.0.1 ansible_ssh_port=2201 ansible_ssh_user=vagrant  ansible_ssh_private_key_file=/Users/grosshaa/.vagrant.d/insecure_private_key
 
 
-## from macbook
+## run Ansible playbook to install zookeeper
+
+from Aureliens-MacBook-Pro::
+
     $ ansible-playbook install_zookeeper.yml
 
 
