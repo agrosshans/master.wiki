@@ -53,14 +53,31 @@ from Aureliens-MacBook-Pro::
 
 > /usr/share/zookeeper/
 
-## zookeeper config
 
-> /etc/zookeeper/conf_example/zoo.cfg
+## copy it for multiple instances
+
+> cd /usr/share/zookeeper/ ; cp -r zookeeper/ zookeeper-1/
+
+## Create a configuration file. This file can be called anything. Use the following settings as a starting point:
+
+> tickTime=2000
+> dataDir=/var/lib/zookeeper/
+> clientPort=2181
+> initLimit=5
+> syncLimit=2
+> server.1=zoo1:2888:3888
+> server.2=zoo2:2888:3888
+> server.3=zoo3:2888:3888
 
 ## start ZooKeeper:
 
-    $ cd /usr/share/zookeeper/ ; bin/zkServer.sh start
+    $ cd /usr/share/zookeeper-*/ ; bin/zkServer.sh start
 
 ## Connecting to ZooKeeper
 
-    $ cd /usr/share/zookeeper/ ; bin/zkCli.sh -server 127.0.0.1:2181
+    $ cd /usr/share/zookeeper-*/ ; bin/zkCli.sh -server 127.0.0.1:2181
+
+
+## Practice 
+
+[http://blog.d2-si.fr/2015/11/05/apache-kafka-3/](http://blog.d2-si.fr/2015/11/05/apache-kafka-3/)
