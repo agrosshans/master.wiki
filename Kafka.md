@@ -13,6 +13,7 @@ from Aureliens-MacBook-Pro:
 
     $ cd /usr/local/kafka/config ; vi zookeeper.properties
 
+
 > # the directory where the snapshot is stored.
 > dataDir=/usr/share/_zookeeper-2_/tmp/
 > # the port at which the clients will connect
@@ -20,13 +21,15 @@ from Aureliens-MacBook-Pro:
 > # disable the per-ip limit on the number of connections since this is a non-production config
 > maxClientCnxns=0
 
+
 ## Kafka config
+
 
     $ cd /usr/local/kafka/config ; vi server.properties
 
+
 > # The id of the broker. This must be set to a unique integer for each broker.
 > broker.id=0
-
 > # Zookeeper connection string (see zookeeper docs for details).
 > # This is a comma separated host:port pairs, each corresponding to a zk
 > # server. e.g. "127.0.0.1:3000,127.0.0.1:3001,127.0.0.1:3002".
