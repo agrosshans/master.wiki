@@ -54,5 +54,8 @@ to:
 
 ### start Kafka
 
-
     $ cd /usr/local/kafka ; kafka-server-start.sh config/server.properties
+
+### log
+
+    $ tail -f /var/log/kafka.log
