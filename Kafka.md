@@ -35,7 +35,6 @@ from Aureliens-MacBook-Pro:
 > log.dirs=/var/log/kafka-logs
 
 > \# Zookeeper connection string (see zookeeper docs for details).  
-
 > \# This is a comma separated host:port pairs, each corresponding to a zk. 
 > \# server. e.g. "127.0.0.1:3000,127.0.0.1:3001,127.0.0.1:3002".  
 > \# You can also append an optional chroot string to the urls to specify the. 
@@ -46,5 +45,4 @@ from Aureliens-MacBook-Pro:
 ### start Kafka
 
 
-    $ cd /usr/local/kafka
-    $ kafka-server-start.sh config/server.properties
+    $ cd /usr/local/kafka ; kafka-server-start.sh config/server.properties
