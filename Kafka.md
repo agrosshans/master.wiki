@@ -66,10 +66,10 @@ to:
 
 Let's create a topic named "test" with a single partition and only one replica:
 
-> bin/kafka-topics.sh --create --zookeeper localhost:2181 --replication-factor 1 --partitions 1 --topic test
+    $ bin/kafka-topics.sh --create --zookeeper zoo1:2181 --replication-factor 1 --partitions 1 --topic test
 
 
 We can now see that topic if we run the list topic command:
 
-> bin/kafka-topics.sh --list --zookeeper localhost:2181.   
+    $ bin/kafka-topics.sh --list --zookeeper zoo1:2181.   
 test
