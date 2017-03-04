@@ -2,14 +2,14 @@
 
 [http://blog.d2-si.fr/2015/11/05/apache-kafka-3/](http://blog.d2-si.fr/2015/11/05/apache-kafka-3/)
 
-## install
+### install
 
 from Aureliens-MacBook-Pro:
 
     $ cd /usr/local/etc/ansible 
     $ ansible-playbook install_kafka.yml
 
-## zookeeper config
+### zookeeper config
 
     $ cd /usr/local/kafka/config ; vi zookeeper.properties
 
@@ -22,15 +22,17 @@ from Aureliens-MacBook-Pro:
 > maxClientCnxns=0
 
 
-## Kafka config
+### Kafka config
 
 
     $ cd /usr/local/kafka/config ; vi server.properties
 
 
 > \# The id of the broker. This must be set to a unique integer for each broker.
-
 > **broker.id=1**
+
+> \# A comma seperated list of directories under which to store log files
+> log.dirs=/var/log/kafka-logs
 
 > \# Zookeeper connection string (see zookeeper docs for details).
 
@@ -43,3 +45,10 @@ from Aureliens-MacBook-Pro:
 > \# root directory for all kafka znodes.
 
 > **zookeeper.connect=zoo1:2181,zoo2:2181,zoo3:2181**
+
+
+### start Kafka
+
+
+    $ cd /usr/local/kafka
+    $ kafka-server-start.sh config/server.properties
