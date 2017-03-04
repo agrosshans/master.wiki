@@ -14,7 +14,7 @@ from Aureliens-MacBook-Pro:
     $ cd /usr/local/kafka/config ; vi zookeeper.properties
 
 
-> # the directory where the snapshot is stored.
+> \# the directory where the snapshot is stored.
 > dataDir=/usr/share/_zookeeper-2_/tmp/
 > # the port at which the clients will connect
 > clientPort=2181
