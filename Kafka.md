@@ -30,7 +30,8 @@ from Aureliens-MacBook-Pro:
 
 > \# The id of the broker. This must be set to a unique integer for each broker.
 
-> broker.id=0
+> **broker.id=1**
+
 > \# Zookeeper connection string (see zookeeper docs for details).
 
 > \# This is a comma separated host:port pairs, each corresponding to a zk
@@ -41,4 +42,4 @@ from Aureliens-MacBook-Pro:
 
 > \# root directory for all kafka znodes.
 
-> zookeeper.connect=localhost:2181
+> **zookeeper.connect=zoo1:2181,zoo2:2181,zoo3:2181**
