@@ -28,22 +28,18 @@ from Aureliens-MacBook-Pro:
     $ cd /usr/local/kafka/config ; vi server.properties
 
 
-> \# The id of the broker. This must be set to a unique integer for each broker.
+> \# The id of the broker. This must be set to a unique integer for each broker.  
 > **broker.id=1**
 
-> \# A comma seperated list of directories under which to store log files
+> \# A comma seperated list of directories under which to store log files. 
 > log.dirs=/var/log/kafka-logs
 
-> \# Zookeeper connection string (see zookeeper docs for details).
+> \# Zookeeper connection string (see zookeeper docs for details).  
 
-> \# This is a comma separated host:port pairs, each corresponding to a zk
-
-> \# server. e.g. "127.0.0.1:3000,127.0.0.1:3001,127.0.0.1:3002".
-
-> \# You can also append an optional chroot string to the urls to specify the
-
-> \# root directory for all kafka znodes.
-
+> \# This is a comma separated host:port pairs, each corresponding to a zk. 
+> \# server. e.g. "127.0.0.1:3000,127.0.0.1:3001,127.0.0.1:3002".  
+> \# You can also append an optional chroot string to the urls to specify the. 
+> \# root directory for all kafka znodes.  
 > **zookeeper.connect=zoo1:2181,zoo2:2181,zoo3:2181**
 
 
