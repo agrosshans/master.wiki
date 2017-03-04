@@ -96,8 +96,8 @@ Run the producer and then type a few messages into the console to send to the se
 Kafka also has a command line consumer that will dump out messages to standard output.
 
     $ bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic test --from-beginning.   
-This is a message.   
-This is another message.    
+    This is a message.   
+    This is another message.    
 
 If you have each of the above commands running in a different terminal then you should now be able to type messages into the producer terminal and see them appear in the consumer terminal.
 
