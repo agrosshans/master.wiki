@@ -71,5 +71,5 @@ Let's create a topic named "test" with a single partition and only one replica:
 
 We can now see that topic if we run the list topic command:
 
-    $ bin/kafka-topics.sh --list --zookeeper zoo1:2181.   
+    $ bin/kafka-topics.sh --list --zookeeper zoo1:2181
 test
