@@ -42,6 +42,16 @@ from Aureliens-MacBook-Pro:
 > **zookeeper.connect=zoo1:2181,zoo2:2181,zoo3:2181**
 
 
+### change the memory allocation
+
+    $ vi /usr/local/kafka/bin/kafka-server-start.sh
+
+change from:    
+> export KAFKA_HEAP_OPTS="-Xmx2G -Xms1G"
+
+to:    
+> export KAFKA_HEAP_OPTS="-Xmx300M -Xms200M"
+
 ### start Kafka
 
 
