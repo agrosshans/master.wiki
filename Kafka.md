@@ -1,5 +1,6 @@
 # Kafka
 
+[https://kafka.apache.org/quickstart](https://kafka.apache.org/quickstart)
 [http://blog.d2-si.fr/2015/11/05/apache-kafka-3/](http://blog.d2-si.fr/2015/11/05/apache-kafka-3/)
 
 ### install
