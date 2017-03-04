@@ -56,6 +56,7 @@ to:
 
     $ cd /usr/local/kafka ; kafka-server-start.sh config/server.properties
 
-### log
+### logs location
 
-    $ tail -f /var/log/kafka.log
+    $ cd /var/log/kafka-logs.   
+    $ tail -f 
