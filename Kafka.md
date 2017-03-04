@@ -26,7 +26,7 @@ from Aureliens-MacBook-Pro:
 ### Kafka config
 
 
-    $ cd /usr/local/kafka/config ; vi server.properties
+    $ cd /usr/local/kafka ; vi config/server.properties
 
 
 > \# The id of the broker. This must be set to a unique integer for each broker.  
@@ -45,7 +45,7 @@ from Aureliens-MacBook-Pro:
 
 ### change the memory allocation
 
-    $ vi /usr/local/kafka/bin/kafka-server-start.sh
+    $ cd /usr/local/kafka ; vi bin/kafka-server-start.sh
 
 change from:    
 > export KAFKA_HEAP_OPTS="-Xmx2G -Xms1G"
@@ -55,7 +55,7 @@ to:
 
 ### start Kafka
 
-    $ cd /usr/local/kafka ; kafka-server-start.sh config/server.properties
+    $ cd /usr/local/kafka ; bin/kafka-server-start.sh config/server.properties
 
 ### logs location
 
@@ -67,12 +67,12 @@ to:
 
 Let's create a topic named "test" with a single partition and only one replica:
 
-    $ bin/kafka-topics.sh --create --zookeeper zoo1:2181 --replication-factor 1 --partitions 1 --topic test
+    $ cd /usr/local/kafka ; bin/kafka-topics.sh --create --zookeeper zoo1:2181 --replication-factor 1 --partitions 1 --topic test
 
 
 We can now see that topic if we run the list topic command:
 
-    $ bin/kafka-topics.sh --list --zookeeper zoo1:2181
+    $ cd /usr/local/kafka ; bin/kafka-topics.sh --list --zookeeper zoo1:2181
 test
 
 
@@ -88,7 +88,7 @@ Kafka comes with a command line client that will take input from a file or from 
 
 Run the producer and then type a few messages into the console to send to the server.
 
-    $ bin/kafka-console-producer.sh --broker-list localhost:9092 --topic test.   
+    $ cd /usr/local/kafka ; bin/kafka-console-producer.sh --broker-list localhost:9092 --topic test.   
     This is a message.   
     This is another message.   
 
@@ -96,7 +96,7 @@ Run the producer and then type a few messages into the console to send to the se
 
 Kafka also has a command line consumer that will dump out messages to standard output.
 
-    $ bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic test --from-beginning.   
+    $ cd /usr/local/kafka ; bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic test --from-beginning.   
     This is a message.   
     This is another message.    
 
