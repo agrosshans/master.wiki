@@ -55,8 +55,14 @@ to:
 
 ### start Kafka
 
-    $ cd /usr/local/kafka ; bin/zookeeper-server-start.sh config/zookeeper.properties &    
-    $ cd /usr/local/kafka ; bin/kafka-server-start.sh config/server.properties
+    $ cd /usr/local/kafka ; bin/zookeeper-server-start.sh -daemon config/zookeeper.properties  
+    $ cd /usr/local/kafka ; bin/kafka-server-start.sh -daemon config/server.properties
+
+### stop Kafka
+
+    $ cd /usr/local/kafka ; bin/kafka-server-stop.sh    
+    $ cd /usr/local/kafka ; bin/zookeeper-server-stop.sh
+
 
 ### logs location
 
