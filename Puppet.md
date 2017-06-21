@@ -1,5 +1,7 @@
 from macOS
 
+https://github.com/benpiper/puppet-fundamentals-lab
+
 
 $ cd /Users/grosshaa/Puppet/
 
