@@ -131,10 +131,11 @@ drwxr-x---.  2 puppet puppet 4096 Jun 21 04:34 private
 drwxr-x---.  2 puppet puppet 4096 Jun 21 04:34 private_keys
 drwxr-xr-x.  2 puppet puppet 4096 Jun 21 04:34 public_keys
 
-
+---
 Configuring the IPTables Firewall
 
 allow TCP/8140
+
 
 > $ vi /etc/sysconfig/iptables
 > # Firewall configuration written by system-config-firewall
