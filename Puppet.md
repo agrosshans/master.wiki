@@ -116,3 +116,45 @@ Notice: Starting Puppet master version 3.8.7
 
 **CTRL+C**
 ^CNotice: Caught INT; exiting
+
+
+
+[vagrant@puppetmaster production]$ sudo ls -la /var/lib/puppet/ssl
+total 36
+drwxrwx--x.  8 puppet puppet 4096 Jun 21 04:34 .
+drwxr-x---. 12 puppet puppet 4096 Jun 21 04:34 ..
+drwxr-xr-x.  5 puppet puppet 4096 Jun 21 04:34 ca
+drwxr-xr-x.  2 puppet puppet 4096 Jun 21 04:34 certificate_requests
+drwxr-xr-x.  2 puppet puppet 4096 Jun 21 04:34 certs
+-rw-r--r--.  1 puppet puppet  958 Jun 21 04:34 crl.pem
+drwxr-x---.  2 puppet puppet 4096 Jun 21 04:34 private
+drwxr-x---.  2 puppet puppet 4096 Jun 21 04:34 private_keys
+drwxr-xr-x.  2 puppet puppet 4096 Jun 21 04:34 public_keys
+
+
+Configuring the IPTables Firewall
+
+allow TCP/8140
+
+> $ vi /etc/sysconfig/iptables
+> # Firewall configuration written by system-config-firewall
+> # Manual customization of this file is not recommended.
+> *filter
+> :INPUT ACCEPT [0:0]
+> :FORWARD ACCEPT [0:0]
+> :OUTPUT ACCEPT [0:0]
+> -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+> -A INPUT -p icmp -j ACCEPT
+> -A INPUT -i lo -j ACCEPT
+> -A INPUT -m state --state NEW -m tcp -p tcp --dport 22 -j ACCEPT
+> **-A INPUT -m state --state NEW -m tcp -p tcp --dport 8140 -j ACCEPT**
+> -A INPUT -j REJECT --reject-with icmp-host-prohibited
+> -A FORWARD -j REJECT --reject-with icmp-host-prohibited
+> COMMIT
+
+
+[vagrant@puppetmaster production]$ sudo service iptables restart
+iptables: Setting chains to policy ACCEPT: filter          [  OK  ]
+iptables: Flushing firewall rules:                         [  OK  ]
+iptables: Unloading modules:                               [  OK  ]
+iptables: Applying firewall rules:                         [  OK  ]
