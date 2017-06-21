@@ -51,8 +51,8 @@ $ puppet master --version
 manifests  modules
 
 $ sudo vi environment.conf
-modulepath = /etc/puppet/environments/production/modules
-environment_timeout = 5s
+    modulepath = /etc/puppet/environments/production/modules
+    environment_timeout = 5s
 
 $ cd /etc/puppet/ 
 $ sudo vi puppet.conf
