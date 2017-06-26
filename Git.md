@@ -80,7 +80,8 @@ _remove some lines here_
 > **-$wgDBuser = "<%= wikidbuser %>";**         
 > **-$wgDBpassword = "<%= wikidbpassword %>";**                   
 >  # MySQL specific settings        
->  $wgDBprefix = "";         
+>  $wgDBprefix = "";
+
 
 
 > sudo git reset HEAD --hard            
