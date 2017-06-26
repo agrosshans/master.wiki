@@ -63,6 +63,22 @@ Performing a hard reset will undo any changes made since the last commit
 > sudo git reset HEAD --hard        
 
 
+> cd /etc/puppet/environments/production/        
+> sudo vi LocalSettings.erb      
+
+_remove some lines here_
+
+> sudo git diff      
+> diff --git a/modules/mediawiki/templates/LocalSettings.erb b/modules/mediawiki/templates/LocalSettings.erb     
+> index 33fcc87..87842d9 100644      
+> --- a/modules/mediawiki/templates/LocalSettings.erb         
+> +++ b/modules/mediawiki/templates/LocalSettings.erb      
+> @@ -1,14 +1,4 @@      
+> ...       
+
+> sudo git reset HEAD --hard            
+> HEAD is now at 42f3721 Revert "removal of db user,pass LocalSettings.erb"         
+
 
 
     
