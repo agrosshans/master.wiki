@@ -23,6 +23,7 @@ _remove some lines here_
 
 > sudo git add .            
 > sudo git commit -m "removal of db user,pass LocalSettings.erb"        
+
 > sudo git log        
 > commit 274c226340120f1fb43de988492a573b32d5e87a      
 > Author: agrosshans <aurelien.grosshans@gmail.com>     
@@ -34,6 +35,7 @@ _remove some lines here_
 
 
 > sudo git revert --no-edit 274c226340120f1fb43de988492a573b32d5e87a            
+
 > sudo git log        
 > commit 42f3721e9e129786aff64b97714354ff7ea0bc0a    
 > Author: agrosshans <aurelien.grosshans@gmail.com>     
@@ -43,5 +45,10 @@ _remove some lines here_
 >        
 >    This reverts commit 274c226340120f1fb43de988492a573b32d5e87a.       
 >     
+
+
+> sudo vi LocalSettings.erb       
+_previously removed lines have been restored_
+
 
 ## Recovering from Uncommitted Mistakes
