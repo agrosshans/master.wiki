@@ -70,11 +70,18 @@ _remove some lines here_
 
 > sudo git diff      
 > diff --git a/modules/mediawiki/templates/LocalSettings.erb b/modules/mediawiki/templates/LocalSettings.erb     
-> index 33fcc87..87842d9 100644      
+> index 33fcc87..d220914 100644        
 > --- a/modules/mediawiki/templates/LocalSettings.erb         
-> +++ b/modules/mediawiki/templates/LocalSettings.erb      
-> @@ -1,14 +1,4 @@      
-> ...       
+> +++ b/modules/mediawiki/templates/LocalSettings.erb          
+> @@ -55,8 +55,6 @@ $wgEmailAuthentication = true;         
+>  $wgDBtype = "mysql";          
+>  $wgDBserver = "<%= wikidbserver %>";        
+>  $wgDBname = "<%= wikidbname %>";          
+**> -$wgDBuser = "<%= wikidbuser %>";           **
+**> -$wgDBpassword = "<%= wikidbpassword %>";      **   
+>           
+>  # MySQL specific settings        
+>  $wgDBprefix = "";         
 
 > sudo git reset HEAD --hard            
 > HEAD is now at 42f3721 Revert "removal of db user,pass LocalSettings.erb"         
