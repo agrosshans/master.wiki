@@ -130,17 +130,20 @@ Notice: Starting Puppet master version 3.8.7
 
 
 
-[vagrant@puppetmaster production]$ sudo ls -la /var/lib/puppet/ssl
-total 36
-drwxrwx--x.  8 puppet puppet 4096 Jun 21 04:34 .
-drwxr-x---. 12 puppet puppet 4096 Jun 21 04:34 ..
-drwxr-xr-x.  5 puppet puppet 4096 Jun 21 04:34 ca
-drwxr-xr-x.  2 puppet puppet 4096 Jun 21 04:34 certificate_requests
-drwxr-xr-x.  2 puppet puppet 4096 Jun 21 04:34 certs
--rw-r--r--.  1 puppet puppet  958 Jun 21 04:34 crl.pem
-drwxr-x---.  2 puppet puppet 4096 Jun 21 04:34 private
-drwxr-x---.  2 puppet puppet 4096 Jun 21 04:34 private_keys
-drwxr-xr-x.  2 puppet puppet 4096 Jun 21 04:34 public_keys
+
+    [vagrant@puppetmaster production]$ sudo ls -la /var/lib/puppet/ssl
+    total 36
+    drwxrwx--x.  8 puppet puppet 4096 Jun 21 04:34 .
+    drwxr-x---. 12 puppet puppet 4096 Jun 21 04:34 ..
+    drwxr-xr-x.  5 puppet puppet 4096 Jun 21 04:34 ca
+    drwxr-xr-x.  2 puppet puppet 4096 Jun 21 04:34 certificate_requests
+    drwxr-xr-x.  2 puppet puppet 4096 Jun 21 04:34 certs
+    -rw-r--r--.  1 puppet puppet  958 Jun 21 04:34 crl.pem
+    drwxr-x---.  2 puppet puppet 4096 Jun 21 04:34 private
+    drwxr-x---.  2 puppet puppet 4096 Jun 21 04:34 private_keys
+    drwxr-xr-x.  2 puppet puppet 4096 Jun 21 04:34 public_keys
+
+
 
 ---
 Configuring the IPTables Firewall
