@@ -3,15 +3,10 @@
 ## 
 
 > sudo git config --global user.name "agrosshans"
-
 > sudo git config --global user.email "aurelien.grosshans@gmail.com"
-
 > cd /etc/puppet/environments/production/
-
 > sudo git init
-
 > sudo git add .
-
 > sudo git commit -m "Initial commit"
 > sudo git log
 > commit 9bd750a5f1db20b72176d9a15b3360594f4ac952
