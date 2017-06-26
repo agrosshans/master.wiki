@@ -19,7 +19,7 @@
 
 > sudo vi LocalSettings.erb           
 
-<remove some lines here>
+_remove some lines here_
 
 > sudo git add .            
 > sudo git commit -m "removal of db user,pass LocalSettings.erb"        
