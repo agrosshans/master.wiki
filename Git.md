@@ -77,8 +77,8 @@ _remove some lines here_
 >  $wgDBtype = "mysql";          
 >  $wgDBserver = "<%= wikidbserver %>";        
 >  $wgDBname = "<%= wikidbname %>";          
-**> -$wgDBuser = "<%= wikidbuser %>";           **
-**> -$wgDBpassword = "<%= wikidbpassword %>";      **   
+>** -$wgDBuser = "<%= wikidbuser %>";           **
+>** -$wgDBpassword = "<%= wikidbpassword %>";      **   
 >           
 >  # MySQL specific settings        
 >  $wgDBprefix = "";         
