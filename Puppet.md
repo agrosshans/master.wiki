@@ -108,25 +108,25 @@ $ sudo sed -i 's/=enforcing/=permissive/g' /etc/sysconfig/selinux
 
 Generating Certificates (only on the purpose master)
 
-[vagrant@puppetmaster production]$ sudo puppet master --verbose --no-daemonize
-Notice: /File[/etc/puppet/environments/production]/seluser: seluser changed 'unconfined_u' to 'system_u'
-Info: Creating a new SSL key for ca
-Info: Creating a new SSL certificate request for ca
-Info: Certificate Request fingerprint (SHA256): 40:9D:34:D2:53:77:7C:5B:DC:9F:14:9C:45:E3:7A:C5:5C:3E:2B:DA:FF:D8:31:1A:AF:3B:04:99:82:DB:8E:63
-Notice: Signed certificate request for ca
-Info: Creating a new certificate revocation list
-Info: Creating a new SSL key for puppetmaster
-Info: csr_attributes file loading from /etc/puppet/csr_attributes.yaml
-Info: Creating a new SSL certificate request for puppetmaster
-Info: Certificate Request fingerprint (SHA256): B6:14:A4:37:FF:AC:D6:B1:03:9C:FB:2F:00:42:5D:0E:FA:11:5C:2A:92:ED:59:74:C5:6B:78:24:32:26:77:DF
-Notice: puppetmaster has a waiting certificate request
-Notice: Signed certificate request for puppetmaster
-Notice: Removing file Puppet::SSL::CertificateRequest puppetmaster at '/var/lib/puppet/ssl/ca/requests/puppetmaster.pem'
-Notice: Removing file Puppet::SSL::CertificateRequest puppetmaster at '/var/lib/puppet/ssl/certificate_requests/puppetmaster.pem'
-Notice: Starting Puppet master version 3.8.7
-
-**CTRL+C**
-^CNotice: Caught INT; exiting
+    [vagrant@puppetmaster production]$ sudo puppet master --verbose --no-daemonize
+    Notice: /File[/etc/puppet/environments/production]/seluser: seluser changed 'unconfined_u' to 'system_u'
+    Info: Creating a new SSL key for ca
+    Info: Creating a new SSL certificate request for ca
+    Info: Certificate Request fingerprint (SHA256): 40:9D:34:D2:53:77:7C:5B:DC:9F:14:9C:45:E3:7A:C5:5C:3E:2B:DA:FF:D8:31:1A:AF:3B:04:99:82:DB:8E:63
+    Notice: Signed certificate request for ca
+    Info: Creating a new certificate revocation list
+    Info: Creating a new SSL key for puppetmaster
+    Info: csr_attributes file loading from /etc/puppet/csr_attributes.yaml
+    Info: Creating a new SSL certificate request for puppetmaster
+    Info: Certificate Request fingerprint (SHA256): B6:14:A4:37:FF:AC:D6:B1:03:9C:FB:2F:00:42:5D:0E:FA:11:5C:2A:92:ED:59:74:C5:6B:78:24:32:26:77:DF
+    Notice: puppetmaster has a waiting certificate request
+    Notice: Signed certificate request for puppetmaster
+    Notice: Removing file Puppet::SSL::CertificateRequest puppetmaster at '/var/lib/puppet/ssl/ca/requests/puppetmaster.pem'
+    Notice: Removing file Puppet::SSL::CertificateRequest puppetmaster at '/var/lib/puppet/ssl/certificate_requests/puppetmaster.pem'
+    Notice: Starting Puppet master version 3.8.7
+    
+    **CTRL+C**
+    ^CNotice: Caught INT; exiting
 
 
 
