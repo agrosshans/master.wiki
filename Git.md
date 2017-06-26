@@ -10,10 +10,12 @@
 > sudo git add .           
 > sudo git commit -m "Initial commit"      
 > sudo git log        
-commit 9bd750a5f1db20b72176d9a15b3360594f4ac952       
-Author: agrosshans <aurelien.grosshans@gmail.com>              
-Date:   Mon Jun 26 16:11:35 2017 -0400          
-          
-    Initial commit            
+> commit 9bd750a5f1db20b72176d9a15b3360594f4ac952       
+> Author: agrosshans <aurelien.grosshans@gmail.com>              
+> Date:   Mon Jun 26 16:11:35 2017 -0400          
+>          
+>    Initial commit             
+
+
 
 ## Recovering from Uncommitted Mistakes
