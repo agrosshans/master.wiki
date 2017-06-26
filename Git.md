@@ -52,4 +52,10 @@ _remove some lines here_
 _previously removed lines have been restored_
 
 
-## Recovering from Uncommitted Mistakes
+## Recovering from Uncommitted Mistakes (before a commit)
+
+Finding Out What Changed        
+Git will show what changed since the last commit      
+> sudo git diff HEAD      
+
+    
