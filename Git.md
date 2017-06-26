@@ -58,4 +58,11 @@ Finding Out What Changed
 Git will show what changed since the last commit      
 > sudo git diff HEAD      
 
+Reverting to the last Commit      
+Performing a hard reset will undo any changes made since the last commit
+> sudo git reset HEAD --hard        
+
+
+
+
     
