@@ -186,6 +186,25 @@ from puppet master (in case of re-install)
 
 from the newly installed host
 
+    sudo yum -y install nano git ntp
+    sudo service ntpd start
+    sudo chkconfig ntpd on
+    sudo yum -y install http://yum.puppetlabs.com/puppetlabs-release-el-6.noarch.rpm
+    sudo yum -y install puppet
+    sudo vi /etc/hosts
 
-  
-> sudo puppet cert sign  wiki
+    sudo vi /etc/puppet/puppet.conf
+
+
+> 172.31.0.201    puppetmaster
+> 172.31.0.202    wiki
+> 172.31.0.203    wikitest
+ 
+   
+    sudo find /var/lib/puppet/ssl -name wiki.pem -delete
+    sudo puppet agent -t
+
+
+from puppet master (in case of re-install)
+
+    sudo puppet cert sign  wiki
