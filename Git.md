@@ -17,5 +17,16 @@
 >    Initial commit             
 
 
+> sudo vi LocalSettings.erb           
+
+<remove some lines here>
+
+> sudo git add .            
+> sudo git commit -m "removal of db user,pass LocalSettings.erb"        
+> sudo git log         
+> sudo git revert --no-edit 274c226340120f1fb43de988492a573b32d5e87a            
+> sudo git log        
+
+
 
 ## Recovering from Uncommitted Mistakes
