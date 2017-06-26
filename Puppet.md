@@ -164,7 +164,7 @@ $ vi /etc/sysconfig/iptables
 -A FORWARD -j REJECT --reject-with icmp-host-prohibited
 COMMIT
 
-
+>
 [vagrant@puppetmaster production]$ sudo service iptables restart
 iptables: Setting chains to policy ACCEPT: filter          [  OK  ]
 iptables: Flushing firewall rules:                         [  OK  ]
