@@ -78,10 +78,10 @@ _remove some lines here_
 >  $wgDBserver = "<%= wikidbserver %>";        
 >  $wgDBname = "<%= wikidbname %>";          
 > **-$wgDBuser = "<%= wikidbuser %>";**         
-> **-$wgDBpassword = "<%= wikidbpassword %>";**          
->           
+> **-$wgDBpassword = "<%= wikidbpassword %>";**                   
 >  # MySQL specific settings        
 >  $wgDBprefix = "";         
+
 
 > sudo git reset HEAD --hard            
 > HEAD is now at 42f3721 Revert "removal of db user,pass LocalSettings.erb"         
