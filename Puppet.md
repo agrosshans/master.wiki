@@ -197,8 +197,11 @@ from the newly installed host
 
 
 > 172.31.0.201    puppetmaster
+
 > 172.31.0.202    wiki
+
 > 172.31.0.203    wikitest
+
  
    
     sudo find /var/lib/puppet/ssl -name wiki.pem -delete
