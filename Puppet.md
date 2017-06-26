@@ -166,16 +166,10 @@ COMMIT
 
 
     [vagrant@puppetmaster production]$ sudo service iptables restart
-    
     iptables: Setting chains to policy ACCEPT: filter          [  OK  ]
-    
     iptables: Flushing firewall rules:                         [  OK  ]
-
-iptables: Unloading modules:                               [  OK  ]
-
-iptables: Applying firewall rules:                         [  OK  ]
-
-
+    iptables: Unloading modules:                               [  OK  ]
+    iptables: Applying firewall rules:                         [  OK  ]
 
 ---
 
