@@ -1,3 +1,8 @@
+
+# Puppet
+
+## install Puppet Master
+
 > > 
 ***
 
@@ -168,12 +173,17 @@ iptables: Applying firewall rules:                         [  OK  ]
 
 
 ---
-Installing Apache and Passenger
 
-[vagrant@puppetmaster production]$ sudo yum -y install httpd httpd-devel mod_ssl ruby-devel rubygems gcc gcc-c++ libcurl-devel openssl-dev
 
-[vagrant@puppetmaster production]$ sudo gem install rack passenger
-ERROR:  Error installing rack:
-	rack requires Ruby version >= 2.2.2.
-ERROR:  Error installing passenger:
-	rake requires Ruby version >= 1.9.3.
+## install Puppet Agent
+
+from puppet master (in case of re-install)
+
+> sudo puppet cert clean wiki
+
+
+from the newly installed host
+
+
+  
+> sudo puppet cert sign  wiki
