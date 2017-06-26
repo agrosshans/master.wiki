@@ -48,6 +48,7 @@ _remove some lines here_
 
 
 > sudo vi LocalSettings.erb       
+
 _previously removed lines have been restored_
 
 
