@@ -211,3 +211,22 @@ from the newly installed host
 from puppet master (in case of re-install)
 
     sudo puppet cert sign  wiki
+
+
+
+## install modules (from forge.puppet
+
+
+i.e. mysql
+
+https://forge.puppet.com/puppetlabs/mysql
+
+
+    sudo puppet module install puppetlabs-mysql --version 3.11.0 --modulepath /etc/puppet/environments/production/modules/
+    Notice: Preparing to install into /etc/puppet/environments/production/modules ...
+    Notice: Downloading from https://forgeapi.puppetlabs.com ...
+    Notice: Installing -- do not interrupt ...
+    /etc/puppet/environments/production/modules
+    └─┬ puppetlabs-mysql (v3.11.0)
+      ├── puppet-staging (v2.2.0)
+      └── puppetlabs-stdlib (v4.17.1)
