@@ -88,4 +88,13 @@ _remove some lines here_
 
 
 
-    
+
+
+create a new repository on the command line
+
+> echo "# Jenkins" >> README.md           
+> git init              
+> git add README.md           
+> git commit -m "first commit"              
+> git remote add origin https://github.com/agrosshans/Jenkins.git           
+> git push -u origin master         
