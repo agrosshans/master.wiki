@@ -19,7 +19,7 @@ Node info:
 * [https://wiki.jenkins.io/display/JENKINS/Distributed+builds](https://wiki.jenkins.io/display/JENKINS/Distributed+builds)
 
 
-from Jenkins (192.168.56.109  jenkins)
+from Jenkins (192.168.1.35  jenkins)
 
 start Jenkins
 
@@ -29,4 +29,4 @@ start Jenkins
 
 
 from the browser 
-[http://192.168.56.109:8080](http://192.168.56.109:8080)
+[http://192.168.1.35:8080](http://192.168.1.35:8080)
