@@ -6,7 +6,7 @@ from Jenkins (192.168.56.109  jenkins)
 
 start Jenkins
 
-> # /usr/bin/java -jar jenkins.war -httpPort=8080            
+> \# /usr/bin/java -jar jenkins.war -httpPort=8080            
 
 
 from the browser 
