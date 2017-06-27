@@ -4,8 +4,7 @@
 
 [https://pkg.jenkins.io/redhat-stable/](https://pkg.jenkins.io/redhat-stable/)
 
-+
-
+\+
 
 Oracle Java JRE
 
