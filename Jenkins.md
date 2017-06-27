@@ -23,6 +23,8 @@ from Jenkins (192.168.56.109  jenkins)
 
 start Jenkins
 
+
+> \# cd /usr/lib/jenkins      
 > \# /usr/bin/java -jar jenkins.war -httpPort=8080            
 
 
