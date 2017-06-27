@@ -18,5 +18,5 @@ start Jenkins
 
 
 from the browser 
-http://192.168.56.109:8080
+[http://192.168.56.109:8080](http://192.168.56.109:8080)
 
