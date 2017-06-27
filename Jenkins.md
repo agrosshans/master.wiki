@@ -2,7 +2,8 @@
 
 ## References:      
 Installation options     
-* [https://wiki.jenkins-ci.org/display/JENKINS/Starting+and+Accessing+Jenkins](https://wiki.jenkins-ci.org/display/JENKINS/Starting+and+Accessing+Jenkins)
+
+* [https://wiki.jenkins.io/display/JENKINS/Starting+and+Accessing+Jenkins](https://wiki.jenkins.io/display/JENKINS/Starting+and+Accessing+Jenkins)
 
 from Jenkins (192.168.56.109  jenkins)
 
