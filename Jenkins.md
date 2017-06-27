@@ -5,6 +5,11 @@ Installation options
 
 * [https://wiki.jenkins.io/display/JENKINS/Starting+and+Accessing+Jenkins](https://wiki.jenkins.io/display/JENKINS/Starting+and+Accessing+Jenkins)
 
+Node info:
+
+[https://wiki.jenkins.io/display/JENKINS/Distributed+builds](https://wiki.jenkins.io/display/JENKINS/Distributed+builds)
+
+
 from Jenkins (192.168.56.109  jenkins)
 
 start Jenkins
