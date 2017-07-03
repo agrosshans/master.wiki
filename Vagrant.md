@@ -2,6 +2,8 @@
 
 https://www.vagrantup.com
 
+full example available at: https://github.com/rekibnikufesin/puppet-developer/blob/module03-vagrant/vagrant/Vagrantfile
+
 ## install vagrant-hostmanager
 
 > $ vagrant plugin install vagrant-hostmanager       
