@@ -2,7 +2,12 @@
 
 https://www.vagrantup.com
 
-create Vagrantfile
+## install vagrant-hostmanager
+
+> $ vagrant plugin install vagrant-hostmanager       
+
+
+## create Vagrantfile
 > $ vi Vagrantfile        
 
     # -*- mode: ruby -*-
@@ -44,6 +49,4 @@ create Vagrantfile
 
 
 
-## install vagrant-hostmanager
-
-> $ vagrant plugin install vagrant-hostmanager         
+  
