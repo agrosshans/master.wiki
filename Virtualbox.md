@@ -1,0 +1,34 @@
+# VirtualBox
+
+## VirtualBox Guest Additions 
+
+
+in VirtualBox under settings / devices create an empty optical device
+
+in VirtualBox from the device menu select "Insert Guest Addition image"
+
+from the VM mount the CD-ROM
+
+> # mount /dev/cdrom /media           
+
+> # cd /media       
+
+the install may requires some additional packages
+
+> # yum install dkms binutils gcc make patch libgomp glibc-headers glibc-devel kernel-headers  
+
+> # yum install kernel-devel        
+
+> # ./VBoxLinuxAdditions.run           
+> Verifying archive integrity... All good.       
+> Uncompressing VirtualBox 5.1.22 Guest Additions for Linux...........          
+> VirtualBox Guest Additions installer           
+> Removing installed version 5.1.22 of VirtualBox Guest Additions...          
+> Copying additional installer modules ...          
+> Installing additional modules ...              
+> vboxadd.sh: Starting the VirtualBox Guest Additions.             
+
+
+make sure the Guest Additions were properly installed with
+
+> # modprobe vboxguest           
