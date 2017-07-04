@@ -9,15 +9,15 @@ the install may requires some additional packages
 > \# yum install kernel-devel        
 
 
-from the VM get the latest update first
+from the VM get the latest updates
 
-> # yum update               
+> \# yum update        
 
 
 then reboot
 
 
-> # shutdown -r now            
+> \# shutdown -r now            
 
 
 
