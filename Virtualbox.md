@@ -2,13 +2,23 @@
 
 ## VirtualBox Guest Additions 
 
+the install may requires some additional packages
+
+> \# yum install dkms binutils gcc make patch libgomp glibc-headers glibc-devel kernel-headers  
+
+> \# yum install kernel-devel        
+
+
 from the VM get the latest update first
 
-> # yum update        
+> # yum update               
+
 
 then reboot
 
-> # shutdown -r now      
+
+> # shutdown -r now            
+
 
 
 in VirtualBox under settings / devices create an empty optical device
@@ -20,13 +30,6 @@ from the VM mount the CD-ROM
 > \# mount /dev/cdrom /media           
 
 > \# cd /media       
-
-the install may requires some additional packages
-
-> \# yum install dkms binutils gcc make patch libgomp glibc-headers glibc-devel kernel-headers  
-
-> \# yum install kernel-devel        
-
 > \# ./VBoxLinuxAdditions.run           
 > Verifying archive integrity... All good.       
 > Uncompressing VirtualBox 5.1.22 Guest Additions for Linux...........          
