@@ -2,6 +2,14 @@
 
 ## VirtualBox Guest Additions 
 
+from the VM get the latest update first
+
+> # yum update        
+
+then reboot
+
+> # shutdown -r now      
+
 
 in VirtualBox under settings / devices create an empty optical device
 
