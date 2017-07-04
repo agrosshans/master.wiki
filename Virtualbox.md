@@ -43,3 +43,12 @@ from the VM mount the CD-ROM
 make sure the Guest Additions were properly installed with
 
 > \# modprobe vboxguest           
+
+
+
+## VirtualBox Shared Folders
+
+IE.            
+FOLDER PATH: /Users/grosshaa/puppet-developer/vagrant            
+FOLDER NAME: vagrant (WITHOUT /)           
+SELECT "MAKE PERMANENT"           
