@@ -52,3 +52,7 @@ IE.
 FOLDER PATH: /Users/grosshaa/puppet-developer/vagrant            
 FOLDER NAME: vagrant (WITHOUT /)           
 SELECT "MAKE PERMANENT"           
+
+IF USING VAGRANT THEN USE SOMETHING LIKE:        
+
+>     puppet.vm.synced_folder ".", "/vagrant", type: "virtualbox"         
