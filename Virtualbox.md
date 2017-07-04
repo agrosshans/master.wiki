@@ -9,17 +9,17 @@ in VirtualBox from the device menu select "Insert Guest Addition image"
 
 from the VM mount the CD-ROM
 
-> # mount /dev/cdrom /media           
+> \# mount /dev/cdrom /media           
 
-> # cd /media       
+> \# cd /media       
 
 the install may requires some additional packages
 
-> # yum install dkms binutils gcc make patch libgomp glibc-headers glibc-devel kernel-headers  
+> \# yum install dkms binutils gcc make patch libgomp glibc-headers glibc-devel kernel-headers  
 
-> # yum install kernel-devel        
+> \# yum install kernel-devel        
 
-> # ./VBoxLinuxAdditions.run           
+> \# ./VBoxLinuxAdditions.run           
 > Verifying archive integrity... All good.       
 > Uncompressing VirtualBox 5.1.22 Guest Additions for Linux...........          
 > VirtualBox Guest Additions installer           
@@ -31,4 +31,4 @@ the install may requires some additional packages
 
 make sure the Guest Additions were properly installed with
 
-> # modprobe vboxguest           
+> \# modprobe vboxguest           
