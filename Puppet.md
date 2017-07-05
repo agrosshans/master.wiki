@@ -230,3 +230,56 @@ https://forge.puppet.com/puppetlabs/mysql
     └─┬ puppetlabs-mysql (v3.11.0)
       ├── puppet-staging (v2.2.0)
       └── puppetlabs-stdlib (v4.17.1)
+
+## Custom facts walkthrough
+
+https://docs.puppet.com/facter/3.6/custom_facts.html#structured-facts
+
+Adding custom facts to Facter
+
+Sometimes you need to be able to write conditional expressions based on site-specific data that just isn’t available via Facter, or perhaps you’d like to include it in a template.
+
+Because you can’t include arbitrary Ruby code in your manifests, the best solution is to add a new fact to Facter. These additional facts can then be distributed to Puppet clients and are available for use in manifests and templates, just like any other fact is.
+
+
+Loading custom facts
+
+Facter offers multiple methods of loading facts:
+•$LOAD\_PATH, or the Ruby library load path
+•The --custom-dir command line option
+•The environment variable ‘FACTERLIB’
+
+You can use these methods to do things like test files locally before distributing them, or you can arrange to have a specific set of facts available on certain machines.
+
+
+### Two parts of every fact
+
+Most facts have at least two elements:
+1.A call to Facter.add('fact_name'), which determines the name of the fact.
+2.A setcode statement for simple resolutions, which is evaluated to determine the fact’s value.
+
+Facts can get a lot more complicated than that, but those two together are the most common implementation of a custom fact.
+
+
+Executing shell commands in facts
+
+Puppet gets information about a system from Facter, and the most common way for Facter to get that information is by executing shell commands. You can then parse and manipulate the output from those commands using standard Ruby code. The Facter API gives you a few ways to execute shell commands:
+•To run a command and use the output verbatim, as your fact’s value, you can pass the command into setcode directly. For example: setcode 'uname --hardware-platform'
+•If your fact is more complicated than that, you can call Facter::Core::Execution.exec('uname --hardware-platform') from within the setcode do…end block. Whatever the setcode statement returns is used as the fact’s value.
+•Your shell command is also a Ruby string, so you need to escape special characters if you want to pass them through.
+
+
+Note: Not everything that works in the terminal works in a fact. You can use the pipe (|) and similar operators as you normally would, but Bash-specific syntax like if statements do not work. The best way to handle this limitation is to write your conditional logic in Ruby.
+
+Example
+
+To get the output of uname --hardware-platform to single out a specific type of workstation, you create a new custom fact.
+1.Start by giving the fact a name, in this case, hardware_platform.
+
+2.Create your new fact in a file, hardware_platform.rb on the Puppet master server:
+
+``` ruby # hardware_platform.rb
+
+Facter.add(‘hardware_platform’) do setcode do Facter::Core::Execution.exec(‘/bin/uname –hardware-platform’) end end ```
+
+3.Use the instructions in the Plugins in Modules page to copy the new fact to a module and distribute it. During your next Puppet run, the value of the new fact is available to use in your manifests and templates.
