@@ -274,6 +274,7 @@ Note: Not everything that works in the terminal works in a fact. You can use the
 Example
 
 To get the output of uname --hardware-platform to single out a specific type of workstation, you create a new custom fact.
+
 1.Start by giving the fact a name, in this case, hardware_platform.
 
 2.Create your new fact in a file, hardware_platform.rb on the Puppet master server:
@@ -282,4 +283,22 @@ To get the output of uname --hardware-platform to single out a specific type of 
 
 Facter.add(‘hardware_platform’) do setcode do Facter::Core::Execution.exec(‘/bin/uname –hardware-platform’) end end ```
 
+
 3.Use the instructions in the Plugins in Modules page to copy the new fact to a module and distribute it. During your next Puppet run, the value of the new fact is available to use in your manifests and templates.
+
+
+
+## hiera
+
+Hiera Config File Format
+
+* Must be valid yaml
+* Empty file acceptable
+* Empty file uses system defaults
+
+
+What is Hiera?
+
+Hiera is Puppet’s built-in key/value data lookup system. By default, it uses simple YAML or JSON files, although you can extend it to work with almost any data source. Almost every successful Puppet user relies on it heavily, and you should too.
+
+
