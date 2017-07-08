@@ -65,7 +65,7 @@ IF USING VAGRANT THEN USE SOMETHING LIKE:
 in /etc/fstab add lines:
 
 > puppet_code             /puppet_code    vboxsf  defaults        0 0          
-> puppet_puppetserver     /puppet_puppetserver    vboxsf  defaults        0 0          
+> puppet_puppetserver     /puppet_puppetserver   vboxsf  defaults        0 0          
 
 
 > \# mkdir /puppet_code           
