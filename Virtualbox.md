@@ -68,9 +68,9 @@ in /etc/fstab add lines:
 > puppet_puppetserver     /puppet_puppetserver    vboxsf  defaults        0 0          
 
 
-> # mkdir /puppet_code           
-> # mkdir /puppet_puppetserver         
+> \# mkdir /puppet_code           
+> \# mkdir /puppet_puppetserver         
 
-> # mount -a         
+> \# mount -a         
 
-> # df -kF vboxsf        
+> \# df -kF vboxsf        
