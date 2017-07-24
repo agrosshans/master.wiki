@@ -8,14 +8,14 @@
 
 the install may requires some additional packages
 
-> \# yum install dkms binutils gcc make patch libgomp glibc-headers glibc-devel kernel-headers  
+> \# yum -y install dkms binutils gcc make patch libgomp glibc-headers glibc-devel kernel-headers  
 
-> \# yum install kernel-devel        
+> \# yum -y install kernel-devel        
 
 
 from the VM get the latest updates
 
-> \# yum update        
+> \# yum -y update        
 
 
 then reboot
@@ -33,8 +33,7 @@ from the VM mount the CD-ROM
 
 > \# mount /dev/cdrom /media           
 
-> \# cd /media       
-> \# ./VBoxLinuxAdditions.run           
+> \# cd /media ; ./VBoxLinuxAdditions.run            
 > Verifying archive integrity... All good.       
 > Uncompressing VirtualBox 5.1.22 Guest Additions for Linux...........          
 > VirtualBox Guest Additions installer           
