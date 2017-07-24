@@ -21,7 +21,7 @@ from the VM get the latest updates
 then reboot
 
 
-> \# shutdown -r now            
+> \# shutdown -h now            
 
 
 
