@@ -24,12 +24,12 @@ Puppet::Hiera#
 
 
 > \# cd /etc/puppetlabs/code/environments/production/manifests       
-> \# vi site.pp
-> node default {
->  # This is where you can declare classes for all nodes.
->  # Example:
->  #   class { 'my_class': }
->}
+> \# vi site.pp        
+> node default {          
+>  \# This is where you can declare classes for all nodes.           
+>  \# Example:            
+>  \#   class { 'my_class': }             
+>}          
 
 
 
