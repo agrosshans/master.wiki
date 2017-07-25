@@ -18,3 +18,10 @@ Puppet::Hiera#
 >ntp::ntp_local_server: '192.168.1.13'         
 
 
+> \# vi RedHat.yaml          
+> ---       
+> motd::message: 'welcome to my RedHat system' 
+
+
+       
+
