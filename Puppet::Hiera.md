@@ -5,8 +5,10 @@ Puppet::Hiera#
 
 > \# vi $(puppet config print hiera_config)       
 
-> \# cd /etc/puppetlabs/code/environments/production/hieradata/  
-> \# vi common.yaml          
+
+
+> \# cd /etc/puppetlabs/code/environments/production/hieradata/      
+> \# vi common.yaml           
 > ---     
 > motd::message: 'welcome to my system'       
 > ntp::ntp:_regional_server:        
