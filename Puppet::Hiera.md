@@ -23,5 +23,15 @@ Puppet::Hiera#
 > motd::message: 'welcome to my RedHat system' 
 
 
-       
+> \# cd /etc/puppetlabs/code/environments/production/manifests       
+> \# vi site.pp
+> node default {
+>  # This is where you can declare classes for all nodes.
+>  # Example:
+>  #   class { 'my_class': }
+>}
+
+
+
+> \#     
 
