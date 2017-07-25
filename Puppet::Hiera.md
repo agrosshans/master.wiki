@@ -1,6 +1,6 @@
 Puppet::Hiera# 
 
-\# puppet config print hiera_config       
-/etc/puppetlabs/puppet/hiera.yaml          
+> \# puppet config print hiera_config       
+> /etc/puppetlabs/puppet/hiera.yaml          
 
-\# vi $(puppet config print hiera_config)       
+> \# vi $(puppet config print hiera_config)       
