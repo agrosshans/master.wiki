@@ -4,6 +4,10 @@ https://www.vagrantup.com
 
 full example available at: https://github.com/rekibnikufesin/puppet-developer/blob/module03-vagrant/vagrant/Vagrantfile
 
+Discover Vagrant Boxes at https://app.vagrantup.com/boxes/search
+
+
+
 ## install vagrant-hostmanager
 
 > $ vagrant plugin install vagrant-hostmanager       
