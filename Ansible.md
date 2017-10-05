@@ -100,6 +100,11 @@ or
     $ ansible-playbook playbook.yml -f 10
 
 
+### Display facts
+
+    $ ansible -i inventory web1 -m setup -a "filter=ansible_distribution_major_version"       
+
+
 ### post-install of CentOS systems
 
     $ cd /usr/local/etc/ansible ; ansible-playbook configure_sudoers.yml -u root
