@@ -111,3 +111,8 @@ or
     $ cd /usr/local/etc/ansible ; ansible-playbook install_epel.yml -u ansuser
     $ cd /usr/local/etc/ansible ; ansible-playbook install_git.yml -u ansuser
     $ cd /usr/local/etc/ansible ; ansible-playbook install_latest_updates.yml -u ansuser
+
+
+### Use MacVim editor for ansible
+
+[http://onebigfunction.com/vim/2015/01/15/fresh-start-with-macvim/](http://onebigfunction.com/vim/2015/01/15/fresh-start-with-macvim/)
