@@ -53,6 +53,8 @@ Discover Vagrant Boxes at https://app.vagrantup.com/boxes/search
 
 
 
+## shows information about all known Vagrant environments
 
+    $ agrant global-status        
 
   
