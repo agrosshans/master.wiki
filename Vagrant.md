@@ -60,3 +60,6 @@ Discover Vagrant Boxes at https://app.vagrantup.com/boxes/search
 > 5f3274a  ha-web1      virtualbox running  /Users/grosshaa                                                                    
 > f39a585  ha-web2      virtualbox running  /Users/grosshaa                                                                     
 > 82fc7a2  ha-web3      virtualbox running  /Users/grosshaa               
+
+
+    $ vagrant up 82fc7a2         
