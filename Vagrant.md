@@ -56,5 +56,7 @@ Discover Vagrant Boxes at https://app.vagrantup.com/boxes/search
 ## shows information about all known Vagrant environments
 
     $ vagrant global-status        
-
-  
+> 53c32a3  ha-web-mgmt  virtualbox running  /Users/grosshaa                                                                   
+> 5f3274a  ha-web1      virtualbox running  /Users/grosshaa                                                                    
+> f39a585  ha-web2      virtualbox running  /Users/grosshaa                                                                     
+> 82fc7a2  ha-web3      virtualbox running  /Users/grosshaa               
