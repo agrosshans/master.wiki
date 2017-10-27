@@ -112,6 +112,11 @@ or
     $ cd /usr/local/etc/ansible ; ansible-playbook install_git.yml -u ansuser
     $ cd /usr/local/etc/ansible ; ansible-playbook install_latest_updates.yml -u ansuser
 
+### Install roles from ansible galaxy
+
+    $ ansible-galaxy install jgeusebroek.epel       
+
+it goes under /Users/grosshaa/.ansible/roles/
 
 ### Use MacVim editor for ansible
 
