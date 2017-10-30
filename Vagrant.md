@@ -77,3 +77,8 @@ This command does not actively verify the state of machines, and is instead base
     $ vagrant global-status --prune       
 
 
+
+You can change the starting directory where Vagrant looks for a Vagrantfile by setting the VAGRANT_CWD environmental variable to some other path.
+
+
+    $ export VAGRANT_CWD=~/.vagrant.d/       
