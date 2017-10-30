@@ -63,3 +63,17 @@ Discover Vagrant Boxes at https://app.vagrantup.com/boxes/search
 
 
     $ vagrant up 82fc7a2         
+
+
+
+## vagrant global-status        
+
+This command will tell you the state of all active Vagrant environments on the system for the currently logged in user.      
+
+
+This command does not actively verify the state of machines, and is instead based on a cache. Because of this, it is possible to see stale results (machines say they're running but they're not). For example, if you restart your computer, Vagrant would not know. To prune the invalid entries, run global status with the --prune flag.
+
+
+    $ vagrant global-status --prune       
+
+
