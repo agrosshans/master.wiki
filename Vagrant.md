@@ -12,6 +12,11 @@ Discover Vagrant Boxes at https://app.vagrantup.com/boxes/search
 
 > $ vagrant plugin install vagrant-hostmanager       
 
+## install vagrant plugins for virtualbox
+
+> $ vagrant plugin install vagrant-vbguest              
+
+
 
 ## create Vagrantfile
 > $ vi Vagrantfile        
