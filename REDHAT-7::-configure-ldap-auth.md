@@ -14,7 +14,7 @@
 ### run authconfig to configure ldap authentication
 
 > authconfig --enableforcelegacy --update           
-> authconfig --enableldap --enableldapauth --ldapserver=“openldap.lanathome.com" --ldapbasedn=“dc=lanathome,dc=com" --update             
+> authconfig --enableldap --enableldapauth --ldapserver=openldap.lanathome.com --ldapbasedn=dc=lanathome,dc=com --update             
 
 > authconfig --enablemkhomedir --update        
 > authconfig --enableldaptls --update           
