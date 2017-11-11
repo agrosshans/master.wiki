@@ -29,14 +29,20 @@
 >BASE dc=lanathome,dc=com          
 
 
+### install cert
+
+get /etc/ssl/certs/cacert.pem from openldap and copy it under /etc/openldap/cacerts
 
 
-[root@node5 cacerts]# cd /etc/openldap/cacerts
-[root@node5 cacerts]# /etc/pki/tls/misc/c_hash /etc/openldap/cacerts/cacert.pem
-430f80aa.0 => /etc/openldap/cacerts/cacert.pem
-[root@node5 cacerts]# ls -tlr
-total 4
--rw-r--r--. 1 root root 1070 Nov 11 16:39 cacert.pem
-[root@node5 cacerts]# ln -s cacert.pem 430f80aa.0
+
+> cd /etc/openldap/cacerts       
+> /etc/pki/tls/misc/c_hash /etc/openldap/cacerts/cacert.pem         
+> 430f80aa.0 => /etc/openldap/cacerts/cacert.pem   
+
+             
+> ls -tlr           
+>total 4            
+>-rw-r--r--. 1 root root 1070 Nov 11 16:39 cacert.pem                         
+> ln -s cacert.pem 430f80aa.0              
 
 
