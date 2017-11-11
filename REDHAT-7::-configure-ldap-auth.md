@@ -23,7 +23,7 @@
 >          
 >TLS_CACERTDIR /etc/openldap/cacerts          
 >            
-># Turning this off breaks GSSAPI used with krb5 when rdns = false            
+>\# Turning this off breaks GSSAPI used with krb5 when rdns = false            
 >SASL_NOCANON	on           
 >URI ldap://openldap.lanathome.com             
 >BASE dc=lanathome,dc=com          
