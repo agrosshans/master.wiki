@@ -1,5 +1,5 @@
 Welcome agrosshans wiki!
-* [REDHAT](https://github.com/agrosshans/master/wiki/redhat)
+* [REDHAT 7](https://github.com/agrosshans/master/wiki/REDHAT-7)
 * [Puppet](https://github.com/agrosshans/master/wiki/Puppet)
 * [Docker](https://github.com/agrosshans/master/wiki/Docker)
 * [Ansible](https://github.com/agrosshans/master/wiki/Ansible)
