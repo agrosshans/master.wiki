@@ -4,6 +4,9 @@
 
 > vi /etc/resolv.conf             
 
+> search lanathome.com        
+> nameserver 192.168.1.13             
+
 ### install necessary packages
 
 > yum install -y openldap-clients nss-pam-ldapd           
