@@ -1,0 +1,42 @@
+## REDHAT 7:: configure ldap auth
+
+### ensure internal dns server for lanathome is configured
+
+> vi /etc/resolv.conf             
+
+### install necessary packages
+
+> yum install -y openldap-clients nss-pam-ldapd           
+
+### run authconfig to configure ldap authentication
+
+> authconfig --enableforcelegacy --update           
+> authconfig --enableldap --enableldapauth --ldapserver=“openldap.lanathome.com" --ldapbasedn=“dc=lanathome,dc=com" --update             
+
+> authconfig --enablemkhomedir --update        
+> authconfig --enableldaptls —update           
+
+### 2x check /etc/openldap/ldap.conf 
+
+> cat /etc/openldap/ldap.conf          
+>           
+>          
+>TLS_CACERTDIR /etc/openldap/cacerts          
+>            
+># Turning this off breaks GSSAPI used with krb5 when rdns = false            
+>SASL_NOCANON	on           
+>URI ldap://openldap.lanathome.com             
+>BASE dc=lanathome,dc=com          
+
+
+
+
+[root@node5 cacerts]# cd /etc/openldap/cacerts
+[root@node5 cacerts]# /etc/pki/tls/misc/c_hash /etc/openldap/cacerts/cacert.pem
+430f80aa.0 => /etc/openldap/cacerts/cacert.pem
+[root@node5 cacerts]# ls -tlr
+total 4
+-rw-r--r--. 1 root root 1070 Nov 11 16:39 cacert.pem
+[root@node5 cacerts]# ln -s cacert.pem 430f80aa.0
+
+
