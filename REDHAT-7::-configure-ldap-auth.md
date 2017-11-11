@@ -17,7 +17,7 @@
 > authconfig --enableldap --enableldapauth --ldapserver=“openldap.lanathome.com" --ldapbasedn=“dc=lanathome,dc=com" --update             
 
 > authconfig --enablemkhomedir --update        
-> authconfig --enableldaptls —update           
+> authconfig --enableldaptls --update           
 
 ### 2x check /etc/openldap/ldap.conf 
 
