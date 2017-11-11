@@ -1,5 +1,10 @@
 ## REDHAT 7:: configure ldap auth
 
+
+### ensure SELINUX is set to permissive
+
+> vi /etc/selinux/config           
+
 ### ensure internal dns server for lanathome is configured
 
 > vi /etc/resolv.conf             
