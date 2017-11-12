@@ -1,6 +1,18 @@
 ## REDHAT 7:: configure ldap auth
 
 
+### first look at the cert in use from the openldap server
+
+> root@openldap:/etc/ssl/certs# ldapsearch -LLL -Y EXTERNAL -H ldapi:/// -b cn=config -s base    
+> 'olcTLSCertificateFile=*' olcTLSCertificateFile       
+> SASL/EXTERNAL authentication started        
+> SASL username: gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth          
+> SASL SSF: 0         
+> dn: cn=config         
+> olcTLSCertificateFile: **/etc/ssl/certs/openldap.lanathome.com_cert.pem  **       
+
+
+
 ### ensure SELINUX is set to permissive
 
 > vi /etc/selinux/config           
