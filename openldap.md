@@ -54,19 +54,20 @@ Your server is now ready to accept the new TLS configuration.
 
 Créez le fichier certinfo.ldif avec le contenu suivant (ajustez en conséquence, notre exemple suppose que nous avons créé les certificats en utilisant https://www.cacert.org) :
 
->dn: cn=config      
->add: olcTLSCACertificateFile         
->olcTLSCACertificateFile: /etc/ssl/certs/cacert.pem         
->-       
->add: olcTLSCertificateFile            
->olcTLSCertificateFile: /etc/ssl/certs/openldap.lanathome.com_slapd_cert.pem        
->-        
->add: olcTLSCertificateKeyFile         
->olcTLSCertificateKeyFile: /etc/ssl/private/openldap.lanathome.com_slapd_key.pem       
+>dn: cn=config          
+>add: olcTLSCACertificateFile          
+>olcTLSCACertificateFile: /etc/ssl/certs/cacert.pem                 
+>-            
+>add: olcTLSCertificateFile                      
+>olcTLSCertificateFile: /etc/ssl/certs/openldap.lanathome.com_slapd_cert.pem                
+>-              
+>add: olcTLSCertificateKeyFile                
+>olcTLSCertificateKeyFile: /etc/ssl/private/openldap.lanathome.com_slapd_key.pem               
+    
 
 Utilisez la commande ldapmodify pour informer slapd de notre emploi de TLS via la base de données slapd-config :
 
->sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f certinfo.ldif            
+>sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f certinfo.ldif               
 
 Contrairement à la croyance populaire, vous n'avez pas besoin de ldaps :// dans /etc/default/slapd pour utiliser le chiffrement. Vous devriez avoir seulement :
 
