@@ -38,13 +38,13 @@ Le certificat ci-dessus est valable pendant 10 ans. Ajustez en conséquence.
 
 Créer le certificat du serveur :
 
->sudo certtool --generate-certificate --load-privkey /etc/ldap/sasl2/private/openldap.lanathome.com_slapd_key.pem --load-ca-certificate /etc/ldap/sasl2/certs/cacert.pem --load-ca-privkey /etc/ldap/sasl2/private/cakey.pem --template /etc/ssl/openldap.lanathome.com.info --outfile /etc/ldap/sasl2/certs/openldap.lanathome.com_slapd_cert.pem       
+>sudo certtool --generate-certificate --load-privkey /etc/ldap/sasl2/private/openldap.lanathome.com_slapd_key.pem --load-ca-certificate /etc/ldap/sasl2/certs/cacert.pem --load-ca-privkey /etc/ldap/sasl2/private/cakey.pem --template /etc/ldap/sasl2/openldap.lanathome.com.info --outfile /etc/ldap/sasl2/certs/openldap.lanathome.com_slapd_cert.pem                 
 
 Adjust permissions and ownership:
 
->sudo chgrp openldap /etc/ldap/sasl2/private/ldap01_slapd_key.pem    
->sudo chmod 0640 /etc/ldap/sasl2/private/ldap01_slapd_key.pem             
->sudo gpasswd -a openldap ssl-cert         
+>sudo chgrp openldap /etc/ldap/sasl2/private/openldap.lanathome.com_slapd_key.pem             
+>sudo chmod 0640 /etc/ldap/sasl2/private/openldap.lanathome.com_slapd_key.pem                      
+>sudo gpasswd -a openldap ssl-cert          
 
 Now restart slapd, since we added the 'openldap' user to the 'ssl-cert' group:
 
