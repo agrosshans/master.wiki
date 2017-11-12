@@ -9,8 +9,7 @@
 > SASL username: gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth          
 > SASL SSF: 0         
 > dn: cn=config         
-> olcTLSCertificateFile: \**/etc/ssl/certs/openldap.lanathome.com_cert.pem\**       
-
+> olcTLSCertificateFile: \/etc/ssl/certs/openldap.lanathome.com_cert.pem     
 
 
 ### ensure SELINUX is set to permissive
