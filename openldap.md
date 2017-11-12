@@ -54,23 +54,23 @@ Your server is now ready to accept the new TLS configuration.
 
 Créez le fichier certinfo.ldif avec le contenu suivant (ajustez en conséquence, notre exemple suppose que nous avons créé les certificats en utilisant https://www.cacert.org) :
 
->dn: cn=config          
->add: olcTLSCACertificateFile          
->olcTLSCACertificateFile: /etc/ldap/sasl2/certs/cacert.pem                 
+
+>dn: cn=config             
+>add: olcTLSCACertificateFile              
+>olcTLSCACertificateFile: /etc/ldap/sasl2/certs/cacert.pem                      
 >-            
 >add: olcTLSCertificateFile                      
 >olcTLSCertificateFile: /etc/ldap/sasl2/certs/openldap.lanathome.com_slapd_cert.pem                
 >-              
 >add: olcTLSCertificateKeyFile                
->olcTLSCertificateKeyFile: /etc/ldap/sasl2/private/openldap.lanathome.com_slapd_key.pem               
+>olcTLSCertificateKeyFile: /etc/ldap/sasl2/private/openldap.lanathome.com_slapd_key.pem                  
     
 
 Utilisez la commande ldapmodify pour informer slapd de notre emploi de TLS via la base de données slapd-config :
 
 >sudo ldapmodify -Y EXTERNAL -H ldapi:/// -f /etc/ldap/sasl2/certinfo.ldif               
 
-Contrairement à la croyance populaire, vous n'avez pas besoin de ldaps :// dans /etc/default/slapd pour utiliser le chiffrement. Vous devriez avoir seulement :
 
-SLAPD_SERVICES="ldap:/// ldapi:///"
-LDAP over TLS/SSL (ldaps://) is deprecated in favour of StartTLS. The latter refers to an existing LDAP session (listening on TCP port 389) becoming protected by TLS/SSL whereas LDAPS, like HTTPS, is a distinct encrypted-from-the-start protocol that operates over TCP port 636.
+test d'une connexion TLS:
 
+> ldapsearch -x -b 'dc=com' -H 'ldap://localhost/' -D 'uid=root' -W -v -ZZ         
