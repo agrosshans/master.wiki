@@ -48,13 +48,15 @@ Adjust permissions and ownership:
 
 Now restart slapd, since we added the 'openldap' user to the 'ssl-cert' group:
 
->sudo systemctl restart slapd.service     
+>sudo systemctl restart slapd.service       
+
 
 Your server is now ready to accept the new TLS configuration.
 
+
 Créez le fichier certinfo.ldif avec le contenu suivant (ajustez en conséquence, notre exemple suppose que nous avons créé les certificats en utilisant https://www.cacert.org) :
 
->vi /etc/ldap/certinfo.ldif                  
+>vi /etc/ldap/certinfo.ldif                              
                     
 >dn: cn=config                 
 >add: olcTLSCACertificateFile                       
