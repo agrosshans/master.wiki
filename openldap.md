@@ -48,7 +48,7 @@ Adjust permissions and ownership:
 
 Now restart slapd, since we added the 'openldap' user to the 'ssl-cert' group:
 
->sudo systemctl restart slapd.service       
+>sudo service slapd restart                    
 
 
 Your server is now ready to accept the new TLS configuration.
