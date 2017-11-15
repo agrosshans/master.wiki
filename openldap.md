@@ -56,18 +56,17 @@ Your server is now ready to accept the new TLS configuration.
 
 Créez le fichier certinfo.ldif avec le contenu suivant (ajustez en conséquence, notre exemple suppose que nous avons créé les certificats en utilisant https://www.cacert.org) :
 
->vi /etc/ldap/certinfo.ldif                              
+>vi /etc/ldap/certinfo.ldif                                     
                     
->dn: cn=config                 
->add: olcTLSCACertificateFile                       
->olcTLSCACertificateFile: /etc/ssl/certs/cacert.pem                            
->-                
->add: olcTLSCertificateFile                                 
->olcTLSCertificateFile: /etc/ssl/certs/ldap01_slapd_cert.pem                                 
->-               
->add: olcTLSCertificateKeyFile                
->olcTLSCertificateKeyFile: /etc/ssl/private/ldap01_slapd_key.pem                            
-             
+>dn: cn=config             
+>add: olcTLSCACertificateFile              
+>olcTLSCACertificateFile: /etc/ssl/certs/cacert.pem              
+>-           
+>add: olcTLSCertificateFile                 
+>olcTLSCertificateFile: /etc/ssl/certs/ldap01_slapd_cert.pem           
+>-         
+>add: olcTLSCertificateKeyFile         
+>olcTLSCertificateKeyFile: /etc/ssl/private/ldap01_slapd_key.pem              
 
 Utilisez la commande ldapmodify pour informer slapd de notre emploi de TLS via la base de données slapd-config :
 
