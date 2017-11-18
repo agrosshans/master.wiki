@@ -75,4 +75,7 @@ Utilisez la commande ldapmodify pour informer slapd de notre emploi de TLS via l
 
 test d'une connexion TLS:
 
-> ldapsearch -x -b 'dc=com' -H 'ldap://localhost/' -D 'uid=root' -W -v -ZZ         
+> ldapsearch -x -b 'dc=lanathome,dc=com' -H 'ldap://localhost/' -D 'cn=admin,dc=lanathome,dc=com' -W -v -ZZ          
+
+       
+** make sure /etc/ldap/ldap.conf exists and contains TLS_CACERT      /etc/ssl/certs/cacert.pem **
