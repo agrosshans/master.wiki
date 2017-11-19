@@ -87,23 +87,60 @@ test d'une connexion TLS:
 
 ie. with sudo schema:
 
+first look at the installed schema 
 
-> cd /etc/ldap/slapd.d/cn\=config/           
+>ldapsearch -LLLY EXTERNAL -H ldapi:/// -b cn=schema,cn=config dn           
+>SASL/EXTERNAL authentication started             
+>SASL username: gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth              
+>SASL SSF: 0            
+>dn: cn=schema,cn=config          
+>          
+>dn: cn={0}core,cn=schema,cn=config            
+>           
+>dn: cn={1}cosine,cn=schema,cn=config         
+>         
+>dn: cn={2}nis,cn=schema,cn=config           
+>           
+>dn: cn={3}inetorgperson,cn=schema,cn=config           
+>           
+           
 
-> vi sudo.ldif       
+find/browse internet for /etc/ldap/schema/sudo.schema
+
+>vi /etc/ldap/schema/sudo.schema            
 
 
->
-dn: cn=sudo,cn=schema,cn=config
-objectClass: olcSchemaConfig
-cn: sudo
-olcAttributeTypes: ( 1.3.6.1.4.1.15953.9.1.1 NAME 'sudoUser' DESC 'User(s) who may  run sudo' EQUALITY caseExactIA5Match SUBSTR caseExactIA5SubstringsMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.26 )
-olcAttributeTypes: ( 1.3.6.1.4.1.15953.9.1.2 NAME 'sudoHost' DESC 'Host(s) who may run sudo' EQUALITY caseExactIA5Match SUBSTR caseExactIA5SubstringsMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.26 )
-olcAttributeTypes: ( 1.3.6.1.4.1.15953.9.1.3 NAME 'sudoCommand' DESC 'Command(s) to be executed by sudo' EQUALITY caseExactIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26 )
-olcAttributeTypes: ( 1.3.6.1.4.1.15953.9.1.4 NAME 'sudoRunAs' DESC 'User(s) impersonated by sudo (deprecated)' EQUALITY caseExactIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26 )
-olcAttributeTypes: ( 1.3.6.1.4.1.15953.9.1.5 NAME 'sudoOption' DESC 'Options(s) followed by sudo' EQUALITY caseExactIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26 )
-olcAttributeTypes: ( 1.3.6.1.4.1.15953.9.1.6 NAME 'sudoRunAsUser' DESC 'User(s) impersonated by sudo' EQUALITY caseExactIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26 )
-olcAttributeTypes: ( 1.3.6.1.4.1.15953.9.1.7 NAME 'sudoRunAsGroup' DESC 'Group(s) impersonated by sudo' EQUALITY caseExactIA5Match SYNTAX 1.3.6.1.4.1.1466.115.121.1.26 )
-olcObjectClasses: ( 1.3.6.1.4.1.15953.9.2.1 NAME 'sudoRole' SUP top STRUCTURAL DESC 'Sudoer Entries' MUST ( cn ) MAY ( sudoUser $ sudoHost $ sudoCommand $ sudoRunAs $ sudoRunAsUser $ sudoRunAsGroup $ sudoOption $ description ) )                        
 
-> chown openldap:openldap sudo.ldif        
+
+>vi schema_convert.conf         
+>include /etc/ldap/schema/sudo.schema            
+
+>mkdir /tmp/ldif_output                            
+>slaptest -f schema_convert.conf -F /tmp/ldif_output              
+
+Edit the generated file
+>vi /tmp/ldif_output/cn\=config/cn\=schema/cn\=\{0\}sudo.ldif             
+
+changed the three head lines to this:
+>dn: cn=sudo,cn=schema,cn=config       
+>objectClass: olcSchemaConfig        
+>cn: sudo         
+
+Then delete these lines from the bottom of the file:
+>structuralObjectClass:              
+>entryUUID:              
+>creatorsName:              
+>createTimestamp:              
+>entryCSN:              
+>modifiersName:              
+>modifyTimestamp:              
+
+
+Insert the new schema to the ldap tree:
+
+>ldapadd -Y EXTERNAL -H ldapi:/// -f /tmp/ldif_output/cn\=config/cn\=schema/cn\=\{0\}sudo.ldif             
+
+
+Finally restart openldap
+
+>service slapd restart           
