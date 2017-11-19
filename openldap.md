@@ -144,3 +144,21 @@ Insert the new schema to the ldap tree:
 Finally restart openldap
 
 >service slapd restart           
+
+ldapsearch should now returns the sudo schema:
+
+>ldapsearch -LLLY EXTERNAL -H ldapi:/// -b cn=schema,cn=config dn
+>SASL/EXTERNAL authentication started
+>SASL username: gidNumber=0+uidNumber=0,cn=peercred,cn=external,cn=auth
+>SASL SSF: 0
+>dn: cn=schema,cn=config
+>
+>dn: cn={0}core,cn=schema,cn=config
+>
+>dn: cn={1}cosine,cn=schema,cn=config
+>
+>dn: cn={2}nis,cn=schema,cn=config
+>
+>dn: cn={3}inetorgperson,cn=schema,cn=config
+>
+>dn: cn={4}sudo,cn=schema,cn=config
