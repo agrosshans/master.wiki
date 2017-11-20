@@ -5,17 +5,17 @@
 # list virtualbox vm
 >VBoxManage list vms
 or
-VBoxManage list runningvms
+>VBoxManage list runningvms
 
 # start virtualbox vm
-VBoxManage startvm  centos7-1 --type headless
+>VBoxManage startvm  centos7-1 --type headless
 # stop virtualbox vm
-VBoxManage controlvm centos7-1 poweroff
+>VBoxManage controlvm centos7-1 poweroff
 or
-VBoxManage controlvm centos7-1 acpipowerbutton
+>VBoxManage controlvm centos7-1 acpipowerbutton
 
 # remove virtualbox vm
-VBoxManage unregistervm centos7-1 --delete
+>VBoxManage unregistervm centos7-1 --delete
 
 
 
