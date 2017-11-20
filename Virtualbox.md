@@ -3,9 +3,9 @@
 
 
 # list virtualbox vm
->VBoxManage list vms
+>VBoxManage list vms            
 or
->VBoxManage list runningvms
+>VBoxManage list runningvms             
 
 # start virtualbox vm
 >VBoxManage startvm  centos7-1 --type headless
