@@ -2,6 +2,22 @@
 
 
 
+# list virtualbox vm
+>VBoxManage list vms
+or
+VBoxManage list runningvms
+
+# start virtualbox vm
+VBoxManage startvm  centos7-1 --type headless
+# stop virtualbox vm
+VBoxManage controlvm centos7-1 poweroff
+or
+VBoxManage controlvm centos7-1 acpipowerbutton
+
+# remove virtualbox vm
+VBoxManage unregistervm centos7-1 --delete
+
+
 
 
 ## VirtualBox Guest Additions 
