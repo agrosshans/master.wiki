@@ -24,6 +24,7 @@ https://cobbler/cobbler_web/
 ### import a distro
 
 look for an distro iso:
+
 _here I have an iso stored on a cifs share:_
 
 >mkdir /mnt/smb
