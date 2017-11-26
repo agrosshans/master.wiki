@@ -3,6 +3,9 @@
 ### Cobbler Quickstart Guide
 [http://cobbler.github.io/manuals/quickstart/](http://cobbler.github.io/manuals/quickstart/)
 
+or
+
+![https://www.centoshowtos.org/installation/kickstart-and-cobbler/](https://www.centoshowtos.org/installation/kickstart-and-cobbler/)
 
 ### webui
 https://cobbler/cobbler_web/
