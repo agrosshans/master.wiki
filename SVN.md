@@ -48,3 +48,18 @@ Un commit est l'opération inverse d'un update. Elle consiste à mettre à jour 
 >Committing transaction...         
 >Committed revision 4.          
 
+
+***Suppression d'un fichier***
+Il faut utiliser svn delete :
+
+>$ svn delete qwer          
+>D         qwer               
+
+>$ svn delete asdf         
+>D         asdf             
+
+>$ svn commit -m "deleting some files"             
+>Deleting       asdf              
+>Deleting       qwer            
+>Committing transaction...            
+>Committed revision 5.          
