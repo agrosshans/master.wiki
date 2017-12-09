@@ -21,8 +21,8 @@ Le checkout est l'opération qui consiste à récupérer pour la première fois 
 Le résultat est une copie de travail.
 
 
->$ cd /Users/grosshaa/svn/ansible        
->$ svn co svn://ngr@192.168.1.36/ansible/openldap-lanathome --username ngr          
+>$ cd /Users/grosshaa/svn/ansible/openldap-lanathome         
+>$ svn co . svn://ngr@192.168.1.36/ansible/openldap-lanathome --username ngr          
 
 
 
@@ -30,6 +30,11 @@ Le résultat est une copie de travail.
 L'update consiste à synchroniser la copie de travail locale avec le dépôt en récupérant la dernière version des fichiers du dépôt.
 
 C'est à cette occasion que des conflits de version peuvent apparaître.
+
+
+>$ cd /Users/grosshaa/svn/ansible       
+>$ svn up       
+
 
 **commit**
 Un commit est l'opération inverse d'un update. Elle consiste à mettre à jour le dépôt à partir de la copie de travail locale. Une nouvelle révision est alors créée. Un log (simple message texte contenant une description des modifications effectuées) doit être saisi à cette occasion.
