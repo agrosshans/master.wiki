@@ -44,14 +44,11 @@ Un commit est l'opération inverse d'un update. Elle consiste à mettre à jour 
 >$ vi provision.sh      
 
 >$ svn commit -m "my comments"           
->Deleting       .git               
->Deleting       .vagrant            
->Deleting       Vagrantfile             
->Deleting       ansible-playbook.yml            
->Deleting       provision.sh            
->Deleting       roles            
->Committing transaction...         
->Committed revision 4.          
+>Sending        provision.sh            
+>Transmitting file data .done             
+>Committing transaction...           
+>Committed revision 7.           
+   
 
 
 ***Suppression d'un fichier***
