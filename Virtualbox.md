@@ -12,30 +12,30 @@
 >VBoxManage storageattach centos7-1 --storagectl SCSI --port 0 --device 0 --type hdd --medium /Volumes/My\ Passport\ for\ Mac/VirtualBox\ VMs/centos7-1/centos7-1.vdi          
 
 
-# list virtualbox vm
+### list virtualbox vm
 >VBoxManage list vms            
 
 or
 
 >VBoxManage list runningvms             
 
-# start virtualbox vm
+### start virtualbox vm
 >VBoxManage startvm  centos7-1 --type headless
 
-# stop virtualbox vm
+### stop virtualbox vm
 >VBoxManage controlvm centos7-1 poweroff         
 
 or
 
 >VBoxManage controlvm centos7-1 acpipowerbutton         
 
-# remove virtualbox vm
+### remove virtualbox vm
 >VBoxManage unregistervm centos7-1 --delete
 
 
 
 
-## VirtualBox Guest Additions 
+### VirtualBox Guest Additions 
 
 the install may requires some additional packages
 
@@ -80,7 +80,7 @@ make sure the Guest Additions were properly installed with
 
 
 
-## VirtualBox Shared Folders
+### VirtualBox Shared Folders
 
 IE.            
 FOLDER PATH: /Users/grosshaa/puppet-developer/vagrant            
