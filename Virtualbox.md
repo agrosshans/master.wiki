@@ -1,5 +1,15 @@
 # VirtualBox
 
+### create a VM
+
+>VBoxManage createvm --name centos7-1 --ostype RedHat_64 --register --basefolder /Users/grosshaa/VirtualBox\ VMs/centos7-1         
+
+>VBoxManage modifyvm centos7-1 --boot1 net --boot2 disk --nic1 hostonly --cableconnected1 on --macaddress1 auto --hostonlyadapter1 vboxnet0 --memory 1536        
+
+>VBoxManage storagectl centos7-1 --name SCSI --add scsi --controller Lsilogic --bootable on             
+>VBoxManage createmedium disk --filename /Volumes/My\ Passport\ for\ Mac/VirtualBox\ VMs/centos7-1/centos7-1.vdi --size 49152 --format VDI --variant Standard          
+
+>VBoxManage storageattach centos7-1 --storagectl SCSI --port 0 --device 0 --type hdd --medium /Volumes/My\ Passport\ for\ Mac/VirtualBox\ VMs/centos7-1/centos7-1.vdi          
 
 
 # list virtualbox vm
