@@ -2,6 +2,12 @@
 
 ## install
 
+
+## start/stop
+
+>spacewalk-service start | stop | restart        
+
+
 ## create channel
 
 ## manage repo
