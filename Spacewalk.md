@@ -51,3 +51,57 @@ boot on dvd iso CentOS-7-1611
 use ks=http://spacewalk.lanathome.com/ks/cfg/org/1/label/CentOS-7-1708
 
 
+## manage errata
+
+[http://cefs.steve-meier.de/](http://cefs.steve-meier.de/)
+
+
+>cd /var/spacewalk/errata       
+
+Download the latest errata XML file HERE (uncompressed) or bz2 compressed (last updated: March 10, 2018)
+
+>wget http://cefs.steve-meier.de/errata.latest.xml      
+
+Download the latest Red Hat OVAL file HERE (optional)
+
+>wget https://www.redhat.com/security/data/oval/com.redhat.rhsa-all.xml      
+
+Download the errata-import.tar script HERE or the included script HERE
+
+>wget https://github.com/stevemeier/cefs/raw/master/errata-import.pl        
+
+Extract the downloaded tarball in an empty directory (tar xf errata-import.tar)
+
+>tar xf errata-import.tar       
+
+
+Make the main script executeable (chmod 755 errata-import.pl)
+
+>chmod 755 errata-import.pl           
+
+Run the script and follow the instructions (./errata-import.pl)
+
+>export SPACEWALK_USER='admin'            
+
+>export SPACEWALK_PASS='4*****!'           
+
+>./errata-import.pl --server spacewalk.lanathome.com --errata errata.latest.xml        
+>INFO: Server is running API version 20
+>INFO: API version 20 is supported
+>INFO: Authentication successful
+>INFO: Loading errata XML
+>INFO: Getting server inventory
+>INFO: Checking for unpublished errata
+>INFO: Scanning channel CentOS-7-x86_64-1708 updates
+>INFO: Scanning channel Oracle Java
+>INFO: Scanning channel CentOS-7-1708
+>INFO: Scanning channel kickstart Centos 7
+>INFO: Scanning channel CentOS-7-x86_64-1611 updates
+>INFO: Scanning channel CentOS-7-1611
+>INFO: Scanning channel CentOS 7.4.1708 updates
+>INFO: Scanning channel Centos 7 with Tools
+>INFO: Scanning channel CentOS 6.9 Base - X86-64
+>NOTICE: Skipping errata CEBA-2011:1778 (CentOS libvirt Update) -- No packages found
+>NOTICE: Skipping errata CEBA-2011:1779 (CentOS selinux-policy Update) -- No packages found
+>INFO: Creating errata for CEBA-2012:0043 (CentOS ncompress Update) (1 of 3)
+>INFO: Adding issue date to CEBA-2012:0043
