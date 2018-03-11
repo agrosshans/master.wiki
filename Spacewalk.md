@@ -86,22 +86,31 @@ Run the script and follow the instructions (./errata-import.pl)
 >export SPACEWALK_PASS='4*****!'           
 
 >./errata-import.pl --server spacewalk.lanathome.com --errata errata.latest.xml        
->INFO: Server is running API version 20
->INFO: API version 20 is supported
->INFO: Authentication successful
->INFO: Loading errata XML
->INFO: Getting server inventory
->INFO: Checking for unpublished errata
->INFO: Scanning channel CentOS-7-x86_64-1708 updates
->INFO: Scanning channel Oracle Java
->INFO: Scanning channel CentOS-7-1708
->INFO: Scanning channel kickstart Centos 7
->INFO: Scanning channel CentOS-7-x86_64-1611 updates
->INFO: Scanning channel CentOS-7-1611
->INFO: Scanning channel CentOS 7.4.1708 updates
->INFO: Scanning channel Centos 7 with Tools
->INFO: Scanning channel CentOS 6.9 Base - X86-64
->NOTICE: Skipping errata CEBA-2011:1778 (CentOS libvirt Update) -- No packages found
->NOTICE: Skipping errata CEBA-2011:1779 (CentOS selinux-policy Update) -- No packages found
->INFO: Creating errata for CEBA-2012:0043 (CentOS ncompress Update) (1 of 3)
->INFO: Adding issue date to CEBA-2012:0043
+>INFO: Server is running API version 20              
+>INFO: API version 20 is supported              
+>INFO: Authentication successful              
+>INFO: Loading errata XML              
+>INFO: Getting server inventory              
+>INFO: Checking for unpublished errata              
+>INFO: Scanning channel CentOS-7-x86_64-1708 updates              
+>INFO: Scanning channel Oracle Java              
+>INFO: Scanning channel CentOS-7-1708              
+>INFO: Scanning channel kickstart Centos 7              
+>INFO: Scanning channel CentOS-7-x86_64-1611 updates              
+>INFO: Scanning channel CentOS-7-1611              
+>INFO: Scanning channel CentOS 7.4.1708 updates              
+>INFO: Scanning channel Centos 7 with Tools              
+>INFO: Scanning channel CentOS 6.9 Base - X86-64              
+>NOTICE: Skipping errata CEBA-2011:1778 (CentOS libvirt Update) -- No packages found              
+>NOTICE: Skipping errata CEBA-2011:1779 (CentOS selinux-policy Update) -- No packages found              
+>INFO: Creating errata for CEBA-2012:0043 (CentOS ncompress Update) (1 of 3)                            
+>INFO: Adding issue date to CEBA-2012:0043              
+>...                          
+>INFO: Errata created: 2119       
+>INFO: Errata updated: 0              
+>INFO: Errata have been created but NOT published!              
+>INFO: Please go to: Errata -> Manage Errata -> Unpublished to find them              
+>INFO: If you want to publish them please delete the unpublished Errata and run this script again              
+>INFO: with the --publish parameter              
+
+
