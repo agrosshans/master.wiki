@@ -29,6 +29,12 @@ or
 
 >VBoxManage controlvm centos7-1 acpipowerbutton         
 
+
+### change the boot order
+
+>VBoxManage modifyvm centos7-1 --boot1 dvd --boot2 disk             
+
+
 ### remove virtualbox vm
 >VBoxManage unregistervm centos7-1 --delete
 
