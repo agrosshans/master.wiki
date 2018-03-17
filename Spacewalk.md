@@ -1,5 +1,11 @@
 # spacewalk
 
+>VBoxManage startvm "spacewalk" --type headless          
+>ssh root@spacewalk          
+
+url: [https://spacewalk.lanathome.com/rhn/Login.do](https://spacewalk.lanathome.com/rhn/Login.do)
+
+
 ## install
 
 
