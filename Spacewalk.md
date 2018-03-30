@@ -43,6 +43,9 @@ url: [https://spacewalk.lanathome.com/rhn/Login.do](https://spacewalk.lanathome.
 
 ## manage kickstart
 
+kickstart files are located under /var/lib/rhn/kickstarts/wizard
+
+
 ## kickstart bare-metal server
 
 ## kickstart VirtualBox VMs
