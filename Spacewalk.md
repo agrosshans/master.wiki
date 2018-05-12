@@ -123,3 +123,15 @@ Run the script and follow the instructions (./errata-import.pl)
 >INFO: with the --publish parameter              
 
 
+### common issue
+
+Error:
+When I tried to install a CentOS 7 server via pxe/netboot I encountered the following error:
+
+ValueError: new value non-existent xfs filesystem is not valid as a default fs type
+ 
+Pane is dead
+
+>Solution:
+>Use kernel, initrd and distribution files of the same release/update version.
+
