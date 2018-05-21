@@ -138,13 +138,13 @@ This procedure assumes that spacewalk is the only application using this postgre
 Create a full postgres backup.
 
 
-># su - postgres -c  'pg_dumpall > /var/lib/pgsql/backups/full_postgres_backup-`date +%Y%m%d`.sql'            
+> su - postgres -c  'pg_dumpall > /var/lib/pgsql/backups/full_postgres_backup-`date +%Y%m%d`.sql'            
 
 
 Don't forget to restart once the sql dump has finished.
 
 
-># spacewalk-service start            
+> spacewalk-service start            
 
 
 ### common issue
