@@ -123,17 +123,26 @@ Run the script and follow the instructions (./errata-import.pl)
 >INFO: with the --publish parameter              
 
 ### Postgres backup and restore
+
 Creating the backup
+
 Ensure that spacewalk is not using the postgres database:
+
 
 ># spacewalk-service stop         
 
+
 This procedure assumes that spacewalk is the only application using this postgres database.
+
 
 Create a full postgres backup.
 
+
 ># su - postgres -c  'pg_dumpall > /var/lib/pgsql/backups/full_postgres_backup-`date +%Y%m%d`.sql'            
-Don't forget to restart once the sql dump has finished. 
+
+
+Don't forget to restart once the sql dump has finished.
+
 
 ># spacewalk-service start            
 
