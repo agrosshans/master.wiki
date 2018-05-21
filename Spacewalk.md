@@ -129,7 +129,7 @@ Creating the backup
 Ensure that spacewalk is not using the postgres database:
 
 
-># spacewalk-service stop                  
+>spacewalk-service stop                   
 
 
 This procedure assumes that spacewalk is the only application using this postgres database.
