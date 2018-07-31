@@ -11,7 +11,7 @@ or
 https://cobbler/cobbler_web/
 
     username: cobbler
-    password: 4******!
+    password: ************
 
 
 ### DHCP Management and DHCP Server Template
