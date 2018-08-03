@@ -13,8 +13,7 @@ L'import est l'opération inverse du checkout. Elle consiste à placer dans le d
 
 >$ export EDITOR=vi            
 >$ cd /Users/grosshaa/.ansible/roles/openldap-lanathome       
->$ svn import svn://ngr@192.168.1.36/ansible/openldap-lanathome --username ngr       
-
+>$ svn import svn://192.168.1.36/ansible/openldap-lanathome --username ngr       
 
 **checkout**
 Le checkout est l'opération qui consiste à récupérer pour la première fois les fichiers déjà existant au sein d'un projet du dépôt. Cette opération ne se fait en général qu'une fois par projet.
@@ -23,7 +22,7 @@ Le résultat est une copie de travail.
 
 
 >$ cd /Users/grosshaa/svn/ansible/openldap-lanathome         
->$ svn co svn://ngr@192.168.1.36/ansible/openldap-lanathome --username ngr .                   
+>$ svn co svn://192.168.1.36/ansible/openldap-lanathome --username ngr .                   
 
 
 
