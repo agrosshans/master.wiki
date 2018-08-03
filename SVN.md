@@ -23,7 +23,7 @@ Le résultat est une copie de travail.
 
 
 >$ cd /Users/grosshaa/svn/ansible/openldap-lanathome         
->$ svn co . svn://ngr@192.168.1.36/ansible/openldap-lanathome --username ngr          
+>$ svn co svn://ngr@192.168.1.36/ansible/openldap-lanathome --username ngr .                   
 
 
 
