@@ -182,7 +182,15 @@ list system defined in cobbler:
 
 add system to cobbler:
 
+> cobbler system add --profile=centos7-1804:1:LANATHOME --name=centos7-1.lanathome.com —hostname=centos7-1.lanathome.com --interface=enp0s3 --ip-address=192.168.1.101 --mac=08:00:27:04:3C:9F    
+
 > cobbler system add --profile=centos7-1804:1:LANATHOME --name=centos7-2.lanathome.com --hostname==centos7-2.lanathome.com --interface=enp0s3 --ip-address=192.168.1.102 --mac=08:00:27:D4:CB:E2                 
+
+
+generate iso
+
+> cobbler buildiso --profile=centos7-1804:1:LANATHOME --systems=centos7-2.lanathome.com --iso=/var/cache/cobbler/centos7-2.iso   
+
 
 retrieve kickstart file
 
@@ -192,9 +200,7 @@ retrieve kickstart file
 > cat /var/lib/rhn/kickstarts/wizard/centos7-1804--1.cfg        
 
 
-generate iso
-
-> cobbler buildiso --profile=centos7-1804:1:LANATHOME --systems=centos7-2.lanathome.com --iso=/var/cache/cobbler/centos7-2.iso                  
+               
 
 
 ### common issue
