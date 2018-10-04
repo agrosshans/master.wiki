@@ -182,16 +182,7 @@ list system defined in cobbler:
 
 add system to cobbler:
 
-> # cat /etc/hosts | grep ^192. | awk '{ print "cobbler system add --profile=centos7-1804:1:LANATHOME --name="$2," --interface=eth0 --ip-address="$1,"--mac="$5 }'                 
-> cobbler system add --profile=centos7-1804:1:LANATHOME --name=ose39-master01.lanathome.com  --interface=eth0 --ip-address=192.168.1.201 --mac=08:00:27:B1:88:9C                  
-> cobbler system add --profile=centos7-1804:1:LANATHOME --name=ose39-infra01.lanathome.com  --interface=eth0 --ip-address=192.168.1.211 --mac=08:00:27:80:96:CA              
-> cobbler system add --profile=centos7-1804:1:LANATHOME --name=ose39-node01.lanathome.com  --interface=eth0 --ip-address=192.168.1.221 --mac=08:00:27:18:EB:AC          
-> cobbler system add --profile=centos7-1804:1:LANATHOME --name=ose39-node02.lanathome.com  --interface=eth0 --ip-address=192.168.1.222 --mac=08:00:27:56:F5:E9             
-> cobbler system add --profile=centos7-1804:1:LANATHOME --name=ose39-node03.lanathome.com  --interface=eth0 --ip-address=192.168.1.223 --mac=08:00:27:21:15:F5             
-> cobbler system add --profile=centos7-1804:1:LANATHOME --name=ose39-lb01.lanathome.com  --interface=eth0 --ip-address=192.168.1.231 --mac=08:00:27:24:71:F4             
-> cobbler system add --profile=centos7-1804:1:LANATHOME --name=ose39-etcd01.lanathome.com  --interface=eth0 --ip-address=192.168.1.241 --mac=08:00:27:20:88:75           
-> cobbler system add --profile=centos7-1804:1:LANATHOME --name=ose39-etcd02.lanathome.com  --interface=eth0 --ip-address=192.168.1.242 --mac=08:00:27:22:41:73            
-
+> cobbler system add --profile=centos7-1804:1:LANATHOME --name=centos7-2.lanathome.com --hostname==centos7-2.lanathome.com --interface=enp0s3 --ip-address=192.168.1.102 --mac=08:00:27:D4:CB:E2                 
 
 retrieve kickstart file
 
@@ -199,6 +190,11 @@ retrieve kickstart file
 > cobbler profile report --name=centos7-1804:1:LANATHOME                
 
 > cat /var/lib/rhn/kickstarts/wizard/centos7-1804--1.cfg        
+
+
+generate iso
+
+> cobbler buildiso --profile=centos7-1804:1:LANATHOME --systems=centos7-2.lanathome.com --iso=/var/cache/cobbler/centos7-2.iso                  
 
 
 ### common issue
