@@ -11,9 +11,10 @@
 **import**
 L'import est l'opération inverse du checkout. Elle consiste à placer dans le dépôt des fichiers locaux déjà existants pour y créer un nouveau projet. Cette opération ne se fait en général qu'une fois par projet.
 
->$ export EDITOR=vi            
->$ cd /Users/grosshaa/.ansible/roles/openldap-lanathome       
->$ svn import svn://192.168.1.36/ansible/openldap-lanathome --username ngr       
+>$ export EDITOR=vi             
+>$ cd /Users/ngr/ansible                  
+    
+>$ svn import --username ngr svn/ svn://synology.lanathome.com/ansible/     
 
 **checkout**
 Le checkout est l'opération qui consiste à récupérer pour la première fois les fichiers déjà existant au sein d'un projet du dépôt. Cette opération ne se fait en général qu'une fois par projet.
@@ -21,8 +22,8 @@ Le checkout est l'opération qui consiste à récupérer pour la première fois 
 Le résultat est une copie de travail.
 
 
->$ cd /Users/grosshaa/svn/ansible/openldap-lanathome         
->$ svn co svn://192.168.1.36/ansible/openldap-lanathome --username ngr .                   
+>$ cd /Users/ngr/ansible          
+>$ svn co svn://synology.lanathome.com/ansible/ --username ngr .                          
 
 
 
@@ -32,7 +33,7 @@ L'update consiste à synchroniser la copie de travail locale avec le dépôt en 
 C'est à cette occasion que des conflits de version peuvent apparaître.
 
 
->$ cd /Users/grosshaa/svn/ansible       
+>$ cd /Users/ngr/ansible          
 >$ svn up       
 
 
