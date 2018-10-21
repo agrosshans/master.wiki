@@ -160,6 +160,7 @@ This not only restores the embedded database but first verifies the contents of 
 After the restoration is complete, restart the database and related services:
 
 > rhn-satellite start          
+
 Regardless of whether you are backing up an external or embedded database, when the database is restored from a backup, you should schedule the restoration of search indexes the next time the rhn-search service is started:
 
 > service rhn-search cleanindex                
