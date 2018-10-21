@@ -122,56 +122,48 @@ Run the script and follow the instructions (./errata-import.pl)
 >INFO: If you want to publish them please delete the unpublished Errata and run this script again              
 >INFO: with the --publish parameter              
 
-### Postgres backup and restore
+### Performing an Offline Backup
+The following procedure describes how to back up an embedded Red Hat Satellite server database.
+Procedure 3.2.
 
-Creating the backup
+To Create an Offline Backup:
 
-Ensure that spacewalk is not using the postgres database:
+Change to the root user, and run the following command to stop the Satellite server:
+># rhn-satellite stop             
 
+Run the following command to create the backup:
+># db-control backup DIRECTORY             
 
->spacewalk-service stop                   
+Replace DIRECTORY with the absolute path to the location where you want to store your database backup. This process will take several minutes.
 
+When the backup is complete, run the following command to restart the Satellite server:
 
-This procedure assumes that spacewalk is the only application using this postgres database.
+># rhn-satellite start              
 
+Copy the backup to another system using rsync or another file-transfer utility. Red Hat strongly recommends scheduling the backup process automatically using cron jobs. For instance, back up the system at 03:00 and then copy the backup to the separate repository (partition, disk, or system) at 06:00.
+Postgres backup and restore
 
-Create a full postgres backup.
+### Restoring the Database
 
+Use the db-control restore command to restore embedded databases from backup. Before you attempt to restore a database, you need to shut down the database and any related services.
+Procedure 3.3. To Restore an Embedded Database from a Backup:
 
-> su - postgres -c  'pg_dumpall > /var/lib/pgsql/backups/full_postgres_backup-`date +%Y%m%d`.sql'            
+Run the following command to stop all of the Red Hat Satellite services:
 
+># rhn-satellite stop            
 
-Don't forget to restart once the sql dump has finished.
+Run the following command, including the directory containing the backup, to begin the restoration. Ensure that you replace directory with the absolute path to the location that contains the backup. This process will verify the contents of the backup before restoring the database. The process will take several minutes.
 
+># db-control restore directory            
 
-> spacewalk-service start            
+This not only restores the embedded database but first verifies the contents of the backup directory using checksums.
+After the restoration is complete, restart the database and related services:
 
-### Restoring from the backup
-This assumes that you'd be happy to drop all databases and install from the backup perform with a pg_dumpall command.
+># rhn-satellite start          
+Regardless of whether you are backing up an external or embedded database, when the database is restored from a backup, you should schedule the restoration of search indexes the next time the rhn-search service is started:
 
-Stop spacewalk from accessing the postgres database.
+># service rhn-search cleanindex                
 
-> spacewalk-service stop        
-
-Switch to postgres user.
-
-> su - postgres          
-
-Define some temp variables, adjust appropriately as per your setup.
-
-> SPACEWALK_DB_NAME=spacewalkdb               
-> SPACEWALK_DB_BACKUPFILE=/var/lib/pgsql/backups/full_postgres_backup-20140323.sql                 
-
-Use temp variables from above to drop the existing database and restore from the backup, then exit from postgres user's shell.
-
-> dropdb $SPACEWALK_DB_NAME        
-> createdb $SPACEWALK_DB_NAME           
-> psql -e -d $SPACEWALK_DB_NAME -f $SPACEWALK_DB_BACKUPFILE           
-> exit        
-
-Don't forget to restart once you've restored the database.
-
-> spacewalk-service start        
 
 ### cobbler commands:
 
