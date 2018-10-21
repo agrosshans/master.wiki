@@ -129,16 +129,16 @@ Procedure 3.2.
 To Create an Offline Backup:
 
 Change to the root user, and run the following command to stop the Satellite server:
-># rhn-satellite stop             
+> rhn-satellite stop             
 
 Run the following command to create the backup:
-># db-control backup DIRECTORY             
+> db-control backup DIRECTORY             
 
 Replace DIRECTORY with the absolute path to the location where you want to store your database backup. This process will take several minutes.
 
 When the backup is complete, run the following command to restart the Satellite server:
 
-># rhn-satellite start              
+> rhn-satellite start              
 
 Copy the backup to another system using rsync or another file-transfer utility. Red Hat strongly recommends scheduling the backup process automatically using cron jobs. For instance, back up the system at 03:00 and then copy the backup to the separate repository (partition, disk, or system) at 06:00.
 Postgres backup and restore
@@ -150,19 +150,19 @@ Procedure 3.3. To Restore an Embedded Database from a Backup:
 
 Run the following command to stop all of the Red Hat Satellite services:
 
-># rhn-satellite stop            
+> rhn-satellite stop            
 
 Run the following command, including the directory containing the backup, to begin the restoration. Ensure that you replace directory with the absolute path to the location that contains the backup. This process will verify the contents of the backup before restoring the database. The process will take several minutes.
 
-># db-control restore directory            
+> db-control restore directory            
 
 This not only restores the embedded database but first verifies the contents of the backup directory using checksums.
 After the restoration is complete, restart the database and related services:
 
-># rhn-satellite start          
+> rhn-satellite start          
 Regardless of whether you are backing up an external or embedded database, when the database is restored from a backup, you should schedule the restoration of search indexes the next time the rhn-search service is started:
 
-># service rhn-search cleanindex                
+> service rhn-search cleanindex                
 
 
 ### cobbler commands:
