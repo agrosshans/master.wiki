@@ -11,19 +11,17 @@
 
 with:
 
->
   from:
-    <vssd:VirtualSystemType>virtualbox-2.2</vssd:VirtualSystemType>
 
+>
+    <vssd:VirtualSystemType>virtualbox-2.2</vssd:VirtualSystemType>
 >
 
   to:
-
 >
     <vssd:VirtualSystemType>vmx-14</vssd:VirtualSystemType>
 >
   from:
-
 >
       <Item>
         <rasd:AutomaticAllocation>true</rasd:AutomaticAllocation>
