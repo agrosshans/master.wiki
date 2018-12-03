@@ -9,6 +9,12 @@
 >\# systemctl stop pacemaker             
 >\# pcs status               
 
+### configuration
+
+Explore the Existing Configuration:
+
+>\# pcs cluster cib        
+
 
 ### debug
 >\# pcs resource disable \<lvm resource\>           
