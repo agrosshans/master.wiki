@@ -45,9 +45,26 @@ ie.
 
 > volume_list = [ "centos_node3", "oracle-vg", "oradb1-vg" ]         
 
->\# dracut -H -f /boot/initramfs-`uname -r`.img `uname -r`      
+>\# dracut -H -f /boot/initramfs-``uname -r``.img ``uname -r``      
 
 >\# shutdown -r now          
+
+
+>\# vgs      
+  VG           # PV #LV #SN Attr   VSize   VFree 
+  centos_node3   1   2   0 wz--n- <15.00g     0 
+  oracle-vg      1   1   0 wz--n- <20.00g <8.00g
+  oradb1-vg      1   0   0 wz--n-  <6.00g <6.00g
+
+>\# lvcreate -a y -L 1g -n oradb1-arch oradb1-vg          
+  Logical volume "oradb1-arch" created.
+
+>\# lvcreate -a y -L 1g -n oradb1-db oradb1-vg         
+  Logical volume "oradb1-db" created.
+
+>\# lvcreate -a y -L 1g -n oradb1-backup oradb1-vg         
+  Logical volume "oradb1-backup" created.         
+
 
 oradb1-vg
 
