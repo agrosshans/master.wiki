@@ -5,8 +5,15 @@
 
 ### start / stop
 
->\# systemctl start pacemaker         
->\# systemctl stop pacemaker             
+An alternative to using the pcs cluster start --all command is to issue either of the below command sequences on each node in the cluster separately:
+
+>\# pcs cluster start          
+Starting Cluster...
+or
+
+>\# systemctl start corosync.service            
+>\# systemctl start pacemaker.service           
+  
 >\# pcs status               
 
 ### configuration
