@@ -32,7 +32,27 @@ Set up fence
 
 pcs stonith create scsi fence_scsi pcmk_host_list="node3.lanathome.com node4.lanathome.com" \
 pcmk_reboot_action="off" meta provides="unfencing" --force
-               
+
+
+
+Configure VG and LV:
+
+>\# vi /etc/lvm/lvm.conf            
+
+add the existing VGs under volume_list:
+
+ie.  
+
+> volume_list = [ "centos_node3", "oracle-vg", "oradb1-vg" ]         
+
+>\# dracut -H -f /boot/initramfs-`uname -r`.img `uname -r`      
+
+>\# shutdown -r now          
+
+oradb1-vg
+
+
+             
 ### debug
 >\# pcs resource disable \<lvm resource\>           
 >\# pcs resource debug-start \<lvm resource\>            
