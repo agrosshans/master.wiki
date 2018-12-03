@@ -16,6 +16,12 @@ or
   
 >\# pcs status               
 
+Moving a Resource from its Current Node
+
+>\# pcs resource move resource_id [destination_node]            
+
+
+
 ### configuration
 
 Explore the Existing Configuration:
