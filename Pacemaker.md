@@ -24,9 +24,17 @@ Moving a Resource from its Current Node
 
 ### configuration
 
-Explore the Existing Configuration:
+Explore the existing configuration:
 
 >\# pcs cluster cib        
+
+Modify existing configuration:
+
+>\# pcs cluster cib cib20181204.txt        
+>\# vi cib20181204.txt        
+>\# pcs cluster verify cib20181204.txt               
+>\# pcs cluster cib-push cib20181204.txt                
+        
 
 Set up fence
 
