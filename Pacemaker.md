@@ -71,9 +71,13 @@ ie.
 >\# pcs constraint
 Location Constraints:
   Resource: oracle-vg
+
     Enabled on: node3.lanathome.com (score:INFINITY) (role: Started)
+
   Resource: oradb1
+
     Enabled on: node3.lanathome.com (score:INFINITY) (role: Started)
+
   Resource: oradb1-nic
     Enabled on: node3.lanathome.com (score:INFINITY) (role: Started)
   Resource: scsi
