@@ -78,6 +78,11 @@ Create a new LV
 >\# lvcreate --addtag pacemaker -L +8G -n oradb1-arch oradb1-vg --config 'activation { volume_list = [ "@pacemaker" ] }'             
 >  Logical volume "oradb1-arch" created.               
 
+and finally deactivate the VG again
+
+>\# vgchange -v --activate n oradb1-vg     
+
+
 ### manage constraints
 
 > [root@node3 ~]# pcs constraint
