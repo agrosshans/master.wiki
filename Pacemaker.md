@@ -66,8 +66,25 @@ ie.
   Logical volume "oradb1-backup" created.         
 
 
-oradb1-vg
+### manage constraints
 
+>\# pcs constraint
+Location Constraints:
+  Resource: oracle-vg
+    Enabled on: node3.lanathome.com (score:INFINITY) (role: Started)
+  Resource: oradb1
+    Enabled on: node3.lanathome.com (score:INFINITY) (role: Started)
+  Resource: oradb1-nic
+    Enabled on: node3.lanathome.com (score:INFINITY) (role: Started)
+  Resource: scsi
+    Enabled on: node3.lanathome.com (score:INFINITY) (role: Started)
+Ordering Constraints:
+  start oradb1-vg then start oradb1-arch (kind:Mandatory)
+  start oradb1-vg then start oradb1-backup (kind:Mandatory)
+  start oracle-vg then start oradb1-fs-oracle (kind:Mandatory)
+Colocation Constraints:
+Ticket Constraints:
+>
 
              
 ### debug
