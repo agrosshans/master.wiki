@@ -65,6 +65,13 @@ ie.
 >\# lvcreate -a y -L 1g -n oradb1-backup oradb1-vg         
   Logical volume "oradb1-backup" created.         
 
+Deactivate VG
+
+>\# vgchange -v --activate n oradb1-vg       
+
+Activate VG
+
+>\# vgchange -v --activate y oradb1-vg         
 
 ### manage constraints
 
