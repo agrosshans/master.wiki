@@ -246,6 +246,6 @@ Succeeds when using 1.5+ GB ram.
 
 ![kickstart_a_host.png](http://agrosshans.free.fr/images/wiki/kickstart_a_host.png)
 
-> ks=http://spacewalk.lanathome.com/ks/cfg/org/1/label/CentOS-7-1810 hostname=<hostname> ip=xxx.xxx.xxx.xxx                      
+> ks=https://spacewalk.lanathome.com/ks/cfg/org/1/label/CentOS-7-1810 hostname=<hostname> ip=xxx.xxx.xxx.xxx                      
 
 
