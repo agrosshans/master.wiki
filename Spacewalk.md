@@ -46,7 +46,11 @@ url: [https://spacewalk.lanathome.com/rhn/Login.do](https://spacewalk.lanathome.
 kickstart files are located under /var/lib/rhn/kickstarts/wizard
 
 
+## Registering Clients
 
+Instructions for registering client systems you wish to manage with Spacewalk 2.8.
+
+[RegisteringClients](https://github.com/spacewalkproject/spacewalk/wiki/RegisteringClients)
 
 ## manage errata
 
