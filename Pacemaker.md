@@ -172,8 +172,9 @@ Resolution
 Update to resource-agents-4.1.1-12.el7 or later which has new volume_group_check_only parameter for lvm resource agent.
 The lvm resource agent now supports the volume_group_check_only parameter. When this parameter is set, only the volume group is checked when running a monitoring operation. Setting this parameter can be used to avoid timeouts with tagged volumes.
 
-
->\#pcs resource update <resource id> volume_group_check_only=True                 
+>\# yum update resource-agents         
+>\# pcs resource update oracle-vg volume_group_check_only=True            
+>\# pcs resource update oradb1-vg volume_group_check_only=True              
 
 WARNING: This parameter should be used only when you have issues with timeouts, and when you must use the lvm resource agent and not the LVM-activate agent.
 
