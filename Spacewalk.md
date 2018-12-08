@@ -46,18 +46,6 @@ url: [https://spacewalk.lanathome.com/rhn/Login.do](https://spacewalk.lanathome.
 kickstart files are located under /var/lib/rhn/kickstarts/wizard
 
 
-## kickstart bare-metal server
-
-## kickstart VirtualBox VMs
-
-modify the boot order:
-  >VBoxManage modifyvm centos7-2 --boot1 dvd --boot2 disk     
-
-boot on dvd iso CentOS-7-1611
-
-
-
-use ks=http://spacewalk.lanathome.com/ks/cfg/org/1/label/CentOS-7-1708
 
 
 ## manage errata
@@ -248,6 +236,16 @@ Additional info:
 Succeeds when using 1.5+ GB ram.
 
 
+### kickstart a host
 
+## kickstart bare-metal server
+
+1. boot from the minimal iso. it must be the same as the kickstart OS version (ie. 1810)
+2. check the boot order and ensure cdrom is first
+2. go to edit mode and then edit the line as follow:
+
+![kickstart_a_host.png](http://agrosshans.free.fr/images/wiki/kickstart_a_host.png)
+
+> ks=http://spacewalk.lanathome.com/ks/cfg/org/1/label/CentOS-7-1810 hostname=<hostname> ip=xxx.xxx.xxx.xxx                      
 
 
