@@ -14,7 +14,15 @@ or
 >\# systemctl start corosync.service            
 >\# systemctl start pacemaker.service           
   
+
 >\# pcs status               
+
+
+If you find Pacemaker Resource always stopped you then have to run:
+
+>\# pcs property set stonith-enabled=false         
+
+
 
 Moving a Resource from its Current Node
 
