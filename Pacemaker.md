@@ -124,3 +124,56 @@ Ticket Constraints:
 >\# pcs resource disable \<lvm resource\>           
 >\# pcs resource debug-start \<lvm resource\>            
 
+### know issues
+
+>
+[root@node4 ~]# pcs status
+Cluster name: oradb1
+Stack: corosync
+Current DC: node3.lanathome.com (version 1.1.18-11.el7_5.3-2b07d5c5a9) - partition with quorum
+Last updated: Sat Dec  8 19:15:50 2018
+Last change: Sat Dec  8 08:42:12 2018 by hacluster via cibadmin on node3.lanathome.com
+
+2 nodes configured
+9 resources configured
+
+Online: [ node3.lanathome.com node4.lanathome.com ]
+
+Full list of resources:
+
+ Resource Group: oradb1
+     oradb1-nic	(ocf::heartbeat:IPaddr):	Started node4.lanathome.com
+     oracle-vg	(ocf::heartbeat:LVM):	Started node4.lanathome.com
+     oracle-fs-homedba	(ocf::heartbeat:Filesystem):	Started node4.lanathome.com
+     oradb1-vg	(ocf::heartbeat:LVM):	Started node4.lanathome.com
+     oradb1-fs-oracle	(ocf::heartbeat:Filesystem):	Started node4.lanathome.com
+     oradb1-arch	(ocf::heartbeat:Filesystem):	Started node4.lanathome.com
+     oradb1-backup	(ocf::heartbeat:Filesystem):	Started node4.lanathome.com
+     oradb1-db	(ocf::heartbeat:Filesystem):	Started node4.lanathome.com
+ scsi	(stonith:fence_scsi):	Started node3.lanathome.com
+
+Failed Actions:
+* oradb1-vg_monitor_10000 on node3.lanathome.com 'unknown error' (1): call=841, status=Timed Out, exitreason='',
+    last-rc-change='Sat Dec  8 09:27:52 2018', queued=0ms, exec=0ms
+* oracle-vg_monitor_10000 on node3.lanathome.com 'unknown error' (1): call=817, status=Timed Out, exitreason='',
+    last-rc-change='Sat Dec  8 09:27:51 2018', queued=0ms, exec=0ms
+>                
+
+[https://access.redhat.com/solutions/3110711](https://access.redhat.com/solutions/3110711)
+
+
+Issue
+LVM resource monitor operations timeout with unknown error (1)
+These errors lead to fencing and failover with no indication of the problem
+Why is the error unknown?
+How can I determine what caused the error?
+
+Resolution
+Update to resource-agents-4.1.1-12.el7 or later which has new volume_group_check_only parameter for lvm resource agent.
+The lvm resource agent now supports the volume_group_check_only parameter. When this parameter is set, only the volume group is checked when running a monitoring operation. Setting this parameter can be used to avoid timeouts with tagged volumes.
+
+
+>\#pcs resource update <resource id> volume_group_check_only=True                 
+
+WARNING: This parameter should be used only when you have issues with timeouts, and when you must use the lvm resource agent and not the LVM-activate agent.
+
