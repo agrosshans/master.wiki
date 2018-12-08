@@ -193,7 +193,19 @@ retrieve kickstart file
 > cat /var/lib/rhn/kickstarts/wizard/centos7-1804--1.cfg        
 
 
-               
+Enable Configuration Management 
+
+to Enable Configuration Management go to Configuration - Systems - Target Systems and then select the targeted hosts.
+
+
+![](ftp://agrosshans@ftpperso.free.fr/images/wiki/spacewalk-configuration-mgmt.png)
+
+then from the *newly* configured managed hosts:
+
+Run rhn_check to complete pending rhncfg-* package installs.
+Run the following command: rhn-actions-control --enable-all
+
+
 
 
 ### common issue
