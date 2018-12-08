@@ -189,8 +189,16 @@ to Enable Configuration Management go to Configuration - Systems - Target System
 ![spacewalk-configuration-mgmt.png](http://agrosshans.free.fr/images/wiki/spacewalk-configuration-mgmt.png)
 then from the *newly* configured managed hosts:
 
-Run rhn_check to complete pending rhncfg-* package installs.
+Install the following packages:
+    > yum install rhncfg rhncfg-actions rhncfg-client              
+
+Run rhn_check to complete pending rhncfg-* package installs:
+
+    > rhn_check        
+
 Run the following command: rhn-actions-control --enable-all
+
+    > rhn-actions-control --enable-all              
 
 
 
