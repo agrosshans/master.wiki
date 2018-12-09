@@ -119,7 +119,37 @@ Colocation Constraints:
 Ticket Constraints:
 > 
 
-             
+### logging
+
+>
+\# tail -f /var/log/pacemaker.log 
+Dec 08 07:24:49 [20446] node4.lanathome.com pacemakerd:     info: mcp_read_config:	Reading configure for stack: corosync
+Dec 08 07:24:49 [20446] node4.lanathome.com pacemakerd:   notice: crm_add_logfile:	Switching to /var/log/cluster/corosync.log
+Dec 08 19:09:51 [2414] node4.lanathome.com pacemakerd:     info: crm_log_init:	Changed active directory to /var/lib/pacemaker/cores
+Dec 08 19:09:51 [2414] node4.lanathome.com pacemakerd:     info: get_cluster_type:	Detected an active 'corosync' cluster
+Dec 08 19:09:51 [2414] node4.lanathome.com pacemakerd:     info: mcp_read_config:	Reading configure for stack: corosync
+Dec 08 19:09:51 [2414] node4.lanathome.com pacemakerd:   notice: crm_add_logfile:	Switching to /var/log/cluster/corosync.log
+Dec 08 19:30:42 [3960] node4.lanathome.com pacemakerd:     info: crm_log_init:	Changed active directory to /var/lib/pacemaker/cores
+Dec 08 19:30:42 [3960] node4.lanathome.com pacemakerd:     info: get_cluster_type:	Detected an active 'corosync' cluster
+Dec 08 19:30:42 [3960] node4.lanathome.com pacemakerd:     info: mcp_read_config:	Reading configure for stack: corosync
+Dec 08 19:30:42 [3960] node4.lanathome.com pacemakerd:   notice: crm_add_logfile:	Switching to /var/log/cluster/corosync.log
+>                    
+            
+
+>
+\# tail -f  /var/log/cluster/corosync.log
+[3946] node4.lanathome.com corosyncinfo    [QB    ] withdrawing server sockets
+[3946] node4.lanathome.com corosyncnotice  [SERV  ] Service engine unloaded: corosync configuration map access
+[3946] node4.lanathome.com corosyncinfo    [QB    ] withdrawing server sockets
+[3946] node4.lanathome.com corosyncnotice  [SERV  ] Service engine unloaded: corosync configuration service
+[3946] node4.lanathome.com corosyncinfo    [QB    ] withdrawing server sockets
+[3946] node4.lanathome.com corosyncnotice  [SERV  ] Service engine unloaded: corosync cluster closed process group service v1.01
+[3946] node4.lanathome.com corosyncinfo    [QB    ] withdrawing server sockets
+[3946] node4.lanathome.com corosyncnotice  [SERV  ] Service engine unloaded: corosync cluster quorum service v0.1
+[3946] node4.lanathome.com corosyncnotice  [SERV  ] Service engine unloaded: corosync profile loading service
+[3946] node4.lanathome.com corosyncnotice  [MAIN  ] Corosync Cluster Engine exiting normally
+>                   
+
 ### debug
 >\# pcs resource disable \<lvm resource\>           
 >\# pcs resource debug-start \<lvm resource\>            
