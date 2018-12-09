@@ -121,8 +121,7 @@ Ticket Constraints:
 
 ### logging
 
->
-\# tail -f /var/log/pacemaker.log 
+> # tail -f /var/log/pacemaker.log 
 Dec 08 07:24:49 [20446] node4.lanathome.com pacemakerd:     info: mcp_read_config:	Reading configure for stack: corosync
 Dec 08 07:24:49 [20446] node4.lanathome.com pacemakerd:   notice: crm_add_logfile:	Switching to /var/log/cluster/corosync.log
 Dec 08 19:09:51 [2414] node4.lanathome.com pacemakerd:     info: crm_log_init:	Changed active directory to /var/lib/pacemaker/cores
@@ -132,8 +131,7 @@ Dec 08 19:09:51 [2414] node4.lanathome.com pacemakerd:   notice: crm_add_logfile
 Dec 08 19:30:42 [3960] node4.lanathome.com pacemakerd:     info: crm_log_init:	Changed active directory to /var/lib/pacemaker/cores
 Dec 08 19:30:42 [3960] node4.lanathome.com pacemakerd:     info: get_cluster_type:	Detected an active 'corosync' cluster
 Dec 08 19:30:42 [3960] node4.lanathome.com pacemakerd:     info: mcp_read_config:	Reading configure for stack: corosync
-Dec 08 19:30:42 [3960] node4.lanathome.com pacemakerd:   notice: crm_add_logfile:	Switching to /var/log/cluster/corosync.log
->                    
+Dec 08 19:30:42 [3960] node4.lanathome.com pacemakerd:   notice: crm_add_logfile:	Switching to /var/log/cluster/corosync.log                  
             
 
 >
