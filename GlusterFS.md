@@ -46,10 +46,22 @@ You can send I/O to it:
 
 >\# dd if=/dev/zero of=/dev/sdb bs=4K count=100                  
 
+
+To list active iSCSI connection:
+
+>\# iscsiadm -m session           
+>tcp: [1] 192.168.1.36:3260,1 iqn.2000-01.com.synology:synology.Target-2.92aa70a061 (non-flash)          
+
+
 To tear down your iSCSI connection:
 
->\# iscsiadm -m node -T iqn.2000-01.com.synology:synology.Target-2.92aa70a061 -p 192.168.1.36 -u            
+>\# iscsiadm -m node -T iqn.2000-01.com.synology:synology.Target-2.92aa70a061 -p 192.168.1.36 -u          
+>Logging out of session [sid: 1, target: iqn.2000-01.com.synology:synology.Target-2.92aa70a061, portal: 192.168.1.36,3260]              
+>Logout of [sid: 1, target: iqn.2000-01.com.synology:synology.Target-2.92aa70a061, portal: 192.168.1.36,3260] successful.              
+
+>\# iscsiadm -m session          
+>iscsiadm: No active sessions.          
 
 
-                     
+
 
