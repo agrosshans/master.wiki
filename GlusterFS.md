@@ -19,9 +19,7 @@ Login to your target session.
 
 You should have a new SCSI disk. You will see it created in /var/log/messages. You will see it in lsblk.
 
-
-`
-[root@gluster01 ~]# tail /var/log/messages
+`\[root@gluster01 ~]# tail /var/log/messages
 
 Dec 15 07:40:22 gluster01 kernel: scsi 33:0:0:1: alua: device naa.60014052c1360f4d6c92d4fd0d8479d2 port group 0 rel port 1
 
@@ -42,7 +40,7 @@ Dec 15 07:40:22 gluster01 kernel: sd 33:0:0:1: [sdb] Write cache: enabled, read 
 Dec 15 07:40:22 gluster01 kernel: sd 33:0:0:1: [sdb] Attached SCSI disk
 
 Dec 15 07:40:23 gluster01 iscsid: Connection1:0 to [target: iqn.2000-01.com.synology:synology.Target-2.92aa70a061, portal: 192.168.1.36,3260] through [iface: default] is operational now
-`   
+`             
 
 You can send I/O to it:
 
@@ -50,5 +48,8 @@ You can send I/O to it:
 
 To tear down your iSCSI connection:
 
->\# iscsiadm  -m node -T iqn.2000-01.com.synology  -p 192.168.1.36 -u                      
+>\# iscsiadm -m node -T iqn.2000-01.com.synology:synology.Target-2.92aa70a061 -p 192.168.1.36 -u            
+
+
+                     
 
