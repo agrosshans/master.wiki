@@ -64,4 +64,10 @@ To tear down your iSCSI connection:
 
 
 
+Configuring the iSCSI service to start automatically
+
+>\# systemctl enable iscsi        
+
+>\# systemctl enable iscsid         
+
 
