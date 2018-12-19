@@ -88,4 +88,11 @@ Autoheal Install
 >/usr/share/ansible/openshift-ansible/playbooks/openshift-autoheal/config.yml
 
 
+### list docker images
 
+>docker images
+
+### tail docker logs
+
+>docker ps -a
+>docker logs -f --tail 10 6bc3af250e69
