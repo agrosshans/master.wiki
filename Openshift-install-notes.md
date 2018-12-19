@@ -106,6 +106,8 @@ Some useful flags include: -a / -all for all containers (default shows just runn
 
 **docker pull** — Most of your images will be created on top of a base image from the Docker Hub registry. Docker Hub contains many pre-built images that you can pull and try without needing to define and configure your own. To download a particular image, or set of images (i.e., a repository), use docker pull.
 
+>docker pull gluster/gluster-centos
+
 
 **docker build** — The docker build command builds Docker images from a Dockerfile and a “context”. A build’s context is the set of files located in the specified PATH or URL. Use the -t flag to label the image, for example docker build -t my_container . with the . at the end signalling to build using the currently directory.
 
@@ -133,3 +135,12 @@ kill all running containers with docker **kill $(docker ps -q)**
 delete all stopped containers with **docker rm $(docker ps -a -q)**
 
 delete all images with **docker rmi $(docker images -q)**
+
+
+### Browse docker images
+
+from [https://hub.docker.com](https://hub.docker.com)
+
+then use docker pull
+
+>docker pull gluster/gluster-centos
