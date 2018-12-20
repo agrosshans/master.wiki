@@ -144,4 +144,5 @@ from [https://hub.docker.com](https://hub.docker.com)
 then use docker pull
 
 >docker pull gluster/gluster-centos
+
 >docker pull docker.io/heketi/heketi:latest
