@@ -114,6 +114,12 @@ Some useful flags include: -a / -all for all containers (default shows just runn
 
 **docker run** — Run a docker container based on an image, you can follow this on with other commands, such as -it bash to then run bash from within the container. Also see Top 10 options for docker run — a quick reference guide for the CLI command. docker run my_image -it bash
 
+  Detached vs foreground
+    When starting a Docker container, you must first decide if you want to run the container in the background in a “detached” mode or in the default foreground mode:
+
+    -d=false: Detached mode: Run container in the background, print new container id
+
+    >docker run -d=false <image>
 
 **docker logs** — Use this command to display the logs of a container, you must specify a container and can use flags, such as --follow to follow the output in the logs of using the program. docker logs --follow my_container
 
