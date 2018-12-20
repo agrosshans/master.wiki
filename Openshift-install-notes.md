@@ -142,6 +142,8 @@ delete all stopped containers with **docker rm $(docker ps -a -q)**
 
 delete all images with **docker rmi $(docker images -q)**
 
+remove all exited containers with **docker rm $(docker ps -a -f status=exited -q)**
+
 
 ### Browse docker images
 
