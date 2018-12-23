@@ -13,6 +13,7 @@ then add:
 
 nameserver 8.8.8.8
 
+and finally try to login:
 
 >$ docker login        
 >Login with your Docker ID to push and pull images from Docker Hub. If you don't have a Docker ID, head over to >https://hub.docker.com to create one.
