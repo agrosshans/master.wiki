@@ -70,6 +70,46 @@ CONTAINER ID        IMAGE               COMMAND             CREATED             
 >43dc07630948        web:latest          "node ./app.js"     3 minutes ago       Up 3 minutes        0.0.0.0:80-
 >\>8080/tcp   toto
 
+### docker-compose
+
+> $ docker-compose up -d
+
+>Creating network "counter-app_counter-net" with the default driver
+
+>Creating counter-app_redis_1  ... done
+
+>Creating counter-app_web-fe_1 ... done
+
+>$ docker-compose up -d
+
+
+>$ docker volume ls
+>DRIVER              VOLUME NAME
+>local               5ce9919cbc8888cb467e89c6a97caf64b8cf39cb1d9cff92774681d113a6ecaf
+>local               971ecc3a74b6950e7b4b6ac75d1aa6bdd53b2a1fb6ce69cf16b156d970f3e031
+>local               counter-app_counter-vol
+>local               ff724fb16e1790852c052f0d8904a80d6e30e8a9f1dc5a92342b1db1cc843fd9
+
+
+ docker volume ls
+DRIVER              VOLUME NAME
+local               5ce9919cbc8888cb467e89c6a97caf64b8cf39cb1d9cff92774681d113a6ecaf
+local               971ecc3a74b6950e7b4b6ac75d1aa6bdd53b2a1fb6ce69cf16b156d970f3e031
+local               counter-app_counter-vol
+local               ff724fb16e1790852c052f0d8904a80d6e30e8a9f1dc5a92342b1db1cc843fd9
+
+>$ docker volume inspect counter-app_counter-vol | grep Mount
+        >"Mountpoint": "/var/lib/docker/volumes/counter-app_counter-vol/_data",
+
+
+
+
+>$ docker network ls
+>NETWORK ID          NAME                      DRIVER              SCOPE
+>961b532f8d2e        bridge                    bridge              local
+>3a0969bc1023        counter-app_counter-net   bridge              local
+>e26f634a3df3        host                      host                local
+>19b05979b5ef        none                      null                local
 
 
 ### common issues
