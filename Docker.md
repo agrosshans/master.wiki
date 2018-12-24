@@ -1,12 +1,12 @@
 # Docker
 
-list docker images
+### list docker images
 docker images
 
-tail docker logs
+### tail docker logs
 docker ps -a docker logs -f --tail 10 6bc3af250e69
 
-useful docker commands:
+### useful docker commands:
 docker ps — Lists running containers.
 
 Some useful flags include: -a / -all for all containers (default shows just running) and —-quiet /-q to list just their ids (useful for when you want to get all the containers).
@@ -50,6 +50,26 @@ then use docker pull
 docker pull gluster/gluster-centos
 
 docker pull docker.io/heketi/heketi:latest
+
+
+### run containers
+
+>$ docker container run -d --name toto -p 80:8080 web:latest
+>43dc0763094838023dc942b005567930f02f29b90ec8c9b9f51818dc8cc4b102
+
+> 
+$ docker ps -a
+CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS                  NAMES
+43dc07630948        web:latest          "node ./app.js"     4 seconds ago       Up 3 seconds        0.0.0.0:80->8080/tcp   toto
+> 
+
+>$ docker container ls
+
+>CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS                  NAMES
+
+>43dc07630948        web:latest          "node ./app.js"     3 minutes ago       Up 3 minutes        0.0.0.0:80-
+>\>8080/tcp   toto
+
 
 
 ### common issues
