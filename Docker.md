@@ -123,6 +123,79 @@ local               ff724fb16e1790852c052f0d8904a80d6e30e8a9f1dc5a92342b1db1cc84
 >e26f634a3df3        host                      host                local
 >19b05979b5ef        none                      null                local
 
+## Docker Swarm cluster
+
+### How to Configure the Linux Firewall for Docker Swarm on CentOS 7
+
+The network ports required for a Docker Swarm to function properly are:
+
+* TCP port 2376 for secure Docker client communication. This port is required for Docker Machine to work. Docker Machine is used to orchestrate Docker hosts.
+
+* TCP port 2377. This port is used for communication between the nodes of a Docker Swarm or cluster. It only needs to be opened on manager nodes.
+
+* TCP and UDP port 7946 for communication among nodes (container network discovery).
+
+* UDP port 4789 for overlay network traffic (container ingress networking).
+
+
+Method 1 — Open Docker Swarm Ports Using FirewallD
+FirewallD is the default firewall application on CentOS 7, but on a new CentOS 7 server, it is disabled out of the box. So let's enable it and add the network ports necessary for Docker Swarm to function.
+
+Before starting, verify its status:
+
+>systemctl status firewalld
+
+It should not be running, so start it:
+
+>systemctl start firewalld
+
+Then enable it so that it starts on boot:
+
+>systemctl enable firewalld
+
+On the node that will be a Swarm manager, use the following commands to open the necessary ports:
+
+>firewall-cmd --add-port=2376/tcp --permanent
+
+>firewall-cmd --add-port=2377/tcp --permanent
+
+>firewall-cmd --add-port=7946/tcp --permanent
+
+>firewall-cmd --add-port=7946/udp --permanent
+
+>firewall-cmd --add-port=4789/udp --permanent
+
+Note: If you make a mistake and need to remove an entry, type:
+
+>firewall-cmd --remove-port=port-number/tcp —permanent. 
+
+Afterwards, reload the firewall:
+
+>firewall-cmd --reload
+
+Then restart Docker.
+
+>systemctl restart docker
+
+Then on each node that will function as a Swarm worker, execute the following commands:
+
+>firewall-cmd --add-port=2376/tcp --permanent
+
+>firewall-cmd --add-port=7946/tcp --permanent
+
+>firewall-cmd --add-port=7946/udp --permanent
+
+>firewall-cmd --add-port=4789/udp --permanent
+
+Afterwards, reload the firewall:
+
+>firewall-cmd --reload
+
+Then restart Docker.
+
+>systemctl restart docker
+
+You've successfully used FirewallD to open the necessary ports for Docker Swarm.
 
 
 
