@@ -138,7 +138,8 @@ The network ports required for a Docker Swarm to function properly are:
 * UDP port 4789 for overlay network traffic (container ingress networking).
 
 
-Method 1 — Open Docker Swarm Ports Using FirewallD
+**Open Docker Swarm Ports Using FirewallD**
+
 FirewallD is the default firewall application on CentOS 7, but on a new CentOS 7 server, it is disabled out of the box. So let's enable it and add the network ports necessary for Docker Swarm to function.
 
 Before starting, verify its status:
@@ -196,6 +197,31 @@ Then restart Docker.
 >systemctl restart docker
 
 You've successfully used FirewallD to open the necessary ports for Docker Swarm.
+
+**Setup first manager of the swarm cluster**
+
+***
+
+* 192.168.1.75  docker01 (first manager)
+* 192.168.1.76  docker02 (manager)
+* 192.168.1.77  docker03 (manager)
+* 192.168.1.78  docker04 (worker)
+* 192.168.1.79  docker05 (worker)
+* 192.168.1.80  docker06 (worker)
+
+***
+
+
+>$ docker swarm init --advertise-addr 192.168.1.75 --listen-addr 192.168.1.75:2377
+>Swarm initialized: current node (0v0t6dhrhby9jg9hjszjbm4vf) is now a manager.
+>
+>To add a worker to this swarm, run the following command:
+>
+>    docker swarm join --token SWMTKN-1-05usjzunyrv8w0y9tpli0rdxig8tv4bm30lzfd8qr7q77aekj3->05pbgwukkechjynqqgrdzb7vx 192.168.1.75:2377
+>
+>To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
+
+
 
 
 
