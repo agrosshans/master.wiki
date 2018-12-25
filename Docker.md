@@ -212,7 +212,7 @@ You've successfully used FirewallD to open the necessary ports for Docker Swarm.
 ***
 
 
->$ docker swarm init --advertise-addr 192.168.1.75 --listen-addr 192.168.1.75:2377
+>[ngr@docker01 ~]$ docker swarm init --advertise-addr 192.168.1.75 --listen-addr 192.168.1.75:2377
 >Swarm initialized: current node (0v0t6dhrhby9jg9hjszjbm4vf) is now a manager.
 >
 >To add a worker to this swarm, run the following command:
@@ -221,7 +221,38 @@ You've successfully used FirewallD to open the necessary ports for Docker Swarm.
 >
 >To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
 
+**List the nodes in the swarm**
 
+>[ngr@docker01 ~]$ docker node ls
+ID                            HOSTNAME            STATUS              AVAILABILITY        MANAGER STATUS      ENGINE VERSION
+0v0t6dhrhby9jg9hjszjbm4vf *   docker01            Ready               Active              Leader              18.09.0
+
+**Extract the commands and tokens required to add new workers and managers to the swarm**
+
+>[ngr@docker01 ~]$ docker swarm join-token worker
+>To add a worker to this swarm, run the following command:
+>
+>    docker swarm join --token SWMTKN-1-05usjzunyrv8w0y9tpli0rdxig8tv4bm30lzfd8qr7q77aekj3->05pbgwukkechjynqqgrdzb7vx 192.168.1.75:2377
+
+***Join workers nodes to the swarm***
+
+>[ngr@docker04 ~]$ docker swarm join --token SWMTKN-1-05usjzunyrv8w0y9tpli0rdxig8tv4bm30lzfd8qr7q77aekj3->05pbgwukkechjynqqgrdzb7vx 192.168.1.75:2377
+>This node joined a swarm as a worker.
+
+>[ngr@docker05 ~]$ docker swarm join --token SWMTKN-1-05usjzunyrv8w0y9tpli0rdxig8tv4bm30lzfd8qr7q77aekj3->05pbgwukkechjynqqgrdzb7vx 192.168.1.75:2377
+>This node joined a swarm as a worker.
+
+>[ngr@docker06 ~]$ docker swarm join --token SWMTKN-1-05usjzunyrv8w0y9tpli0rdxig8tv4bm30lzfd8qr7q77aekj3->05pbgwukkechjynqqgrdzb7vx 192.168.1.75:2377
+>This node joined a swarm as a worker.
+
+**List the nodes in the swarm**
+
+>[ngr@docker01 ~]$ docker node ls
+>ID                            HOSTNAME            STATUS              AVAILABILITY        MANAGER STATUS      >ENGINE VERSION
+>0v0t6dhrhby9jg9hjszjbm4vf *   docker01            Ready               Active              Leader              >18.09.0
+>lrr10qezkjj7myin2cfp62a55     docker04            Ready               Active                                  >18.09.0
+>iw5wc8syyrzdwppjh81r7zs6f     docker05            Ready               Active                                  >18.09.0
+>o0xflibsx73cuqlctyxj8fhux     docker06            Ready               Active                                  >18.09.0
 
 
 
