@@ -1,9 +1,9 @@
 # Docker
 
-### list docker images
+## list docker images
 docker images
 
-### tail docker logs
+## tail docker logs
 docker ps -a docker logs -f --tail 10 6bc3af250e69
 
 ### useful docker commands:
@@ -52,7 +52,7 @@ docker pull gluster/gluster-centos
 docker pull docker.io/heketi/heketi:latest
 
 
-### run containers
+## run containers
 
 >$ docker container run -d --name toto -p 80:8080 web:latest
 >43dc0763094838023dc942b005567930f02f29b90ec8c9b9f51818dc8cc4b102
@@ -70,7 +70,21 @@ CONTAINER ID        IMAGE               COMMAND             CREATED             
 >43dc07630948        web:latest          "node ./app.js"     3 minutes ago       Up 3 minutes        0.0.0.0:80-
 >\>8080/tcp   toto
 
-### docker-compose
+
+## useful docker-compose commands:
+
+**docker-compose up** - Create and start containers
+
+**docker-compose down** - Stop and remove containers, networks, images, and volumes
+
+**docker-compose stop** - Stop services
+
+**docker-compose rm** - Remove stopped containers
+
+**docker-compose restart** - Restart services
+
+**docker-compose ps** - List containers
+
 
 > $ docker-compose up -d
 
@@ -102,8 +116,6 @@ local               ff724fb16e1790852c052f0d8904a80d6e30e8a9f1dc5a92342b1db1cc84
         >"Mountpoint": "/var/lib/docker/volumes/counter-app_counter-vol/_data",
 
 
-
-
 >$ docker network ls
 >NETWORK ID          NAME                      DRIVER              SCOPE
 >961b532f8d2e        bridge                    bridge              local
@@ -112,9 +124,11 @@ local               ff724fb16e1790852c052f0d8904a80d6e30e8a9f1dc5a92342b1db1cc84
 >19b05979b5ef        none                      null                local
 
 
-### common issues
 
-Error response from daemon: Get https://help/v2/: net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers)
+
+## common issues
+
+### Error response from daemon: Get https://help/v2/: net/http: request canceled while waiting for connection (Client.Timeout exceeded while awaiting headers)
 
 >sudo vi /etc/resolv.conf        
 
@@ -133,3 +147,10 @@ and finally try to login:
 >https://docs.docker.com/engine/reference/commandline/login/#credentials-store
 >
 >Login Succeeded
+
+
+### iptables failed - No chain/target/match by that name
+
+[https://github.com/moby/moby/issues/16816](https://github.com/moby/moby/issues/16816)
+
+>\# iptables -t filter -N DOCKER
