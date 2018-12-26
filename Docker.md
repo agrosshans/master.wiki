@@ -234,6 +234,12 @@ ID                            HOSTNAME            STATUS              AVAILABILI
 >
 >    docker swarm join --token SWMTKN-1-05usjzunyrv8w0y9tpli0rdxig8tv4bm30lzfd8qr7q77aekj3->05pbgwukkechjynqqgrdzb7vx 192.168.1.75:2377
 
+
+>[ngr@docker01 ~]$ docker swarm join-token manager
+>To add a manager to this swarm, run the following command:
+>
+>    docker swarm join --token SWMTKN-1-05usjzunyrv8w0y9tpli0rdxig8tv4bm30lzfd8qr7q77aekj3->8fhy6ut6f4v0xu31tzzwtlb0d 192.168.1.75:2377
+
 ***Join workers nodes to the swarm***
 
 >[ngr@docker04 ~]$ docker swarm join --token SWMTKN-1-05usjzunyrv8w0y9tpli0rdxig8tv4bm30lzfd8qr7q77aekj3->05pbgwukkechjynqqgrdzb7vx 192.168.1.75:2377
@@ -254,6 +260,24 @@ ID                            HOSTNAME            STATUS              AVAILABILI
 >iw5wc8syyrzdwppjh81r7zs6f     docker05            Ready               Active                                  >18.09.0
 >o0xflibsx73cuqlctyxj8fhux     docker06            Ready               Active                                  >18.09.0
 
+***add a manager to this swarm***
+
+>[ngr@docker02 ~]$ docker swarm join --token SWMTKN-1-05usjzunyrv8w0y9tpli0rdxig8tv4bm30lzfd8qr7q77aekj3->8fhy6ut6f4v0xu31tzzwtlb0d 192.168.1.75:2377
+>This node joined a swarm as a manager.
+
+>[ngr@docker03 ~]$ docker swarm join --token SWMTKN-1-05usjzunyrv8w0y9tpli0rdxig8tv4bm30lzfd8qr7q77aekj3->8fhy6ut6f4v0xu31tzzwtlb0d 192.168.1.75:2377
+>This node joined a swarm as a manager.
+
+**List the nodes in the swarm**
+
+>[ngr@docker01 ~]$ docker node ls
+>ID                            HOSTNAME            STATUS              AVAILABILITY        MANAGER STATUS      >ENGINE VERSION
+>0v0t6dhrhby9jg9hjszjbm4vf *   docker01            Ready               Active              Leader              >18.09.0
+>8phh53whlui0fcy8v906s1h10     docker02            Ready               Active              Reachable           >18.09.0
+>4muqc1jhs9cv5e60esxx6wm6h     docker03            Ready               Active              Reachable           >18.09.0
+>lrr10qezkjj7myin2cfp62a55     docker04            Ready               Active                                  >18.09.0
+>iw5wc8syyrzdwppjh81r7zs6f     docker05            Ready               Active                                  >18.09.0
+>o0xflibsx73cuqlctyxj8fhux     docker06            Ready               Active                                  >18.09.0
 
 
 ## common issues
@@ -277,6 +301,55 @@ and finally try to login:
 >https://docs.docker.com/engine/reference/commandline/login/#credentials-store
 >
 >Login Succeeded
+
+***set cluster autolock to true***
+
+>[ngr@docker01 ~]$ docker swarm update --autolock=true
+>Swarm updated.
+>To unlock a swarm manager after it restarts, run the `docker swarm unlock`
+>command and provide the following key:
+>
+>    SWMKEY-1-hS9PEUWaY3oqIjrVmMirV0OlpuZdLAewbVsDfnqeEqg
+>
+>Please remember to store this key in a password manager, since without it you
+>will not be able to restart the manager.
+
+***restart docker on docker01 (leader)***
+
+>[ngr@docker01 ~]$ sudo systemctl restart docker
+
+
+***list all nodes from docker02***
+
+>[ngr@docker02 ~]$ docker node ls
+>ID                            HOSTNAME            STATUS              AVAILABILITY        MANAGER STATUS      >ENGINE VERSION
+>0v0t6dhrhby9jg9hjszjbm4vf     docker01            Down                Active              Unreachable         >18.09.0
+>8phh53whlui0fcy8v906s1h10 *   docker02            Ready               Active              Leader              >18.09.0
+>4muqc1jhs9cv5e60esxx6wm6h     docker03            Ready               Active              Reachable           >18.09.0
+>lrr10qezkjj7myin2cfp62a55     docker04            Ready               Active                                  >18.09.0
+>iw5wc8syyrzdwppjh81r7zs6f     docker05            Ready               Active                                  >18.09.0
+>o0xflibsx73cuqlctyxj8fhux     docker06            Ready               Active                                  >18.09.0
+
+***re-join the swarm***
+
+>[ngr@docker01 ~]$ docker node ls
+>Error response from daemon: Swarm is encrypted and needs to be unlocked before it can be used. Please use "docker >swarm unlock" to unlock it.
+
+>[ngr@docker01 ~]$ docker swarm unlock
+>Please enter unlock key: _SWMKEY-1-hS9PEUWaY3oqIjrVmMirV0OlpuZdLAewbVsDfnqeEqg_
+
+
+***list all nodes again***
+
+>[ngr@docker01 ~]$ docker node ls
+>ID                            HOSTNAME            STATUS              AVAILABILITY        MANAGER STATUS      >ENGINE VERSION
+>0v0t6dhrhby9jg9hjszjbm4vf *   docker01            Ready               Active              Reachable           >18.09.0
+>8phh53whlui0fcy8v906s1h10     docker02            Ready               Active              Leader              >18.09.0
+>4muqc1jhs9cv5e60esxx6wm6h     docker03            Ready               Active              Reachable           >18.09.0
+>lrr10qezkjj7myin2cfp62a55     docker04            Ready               Active                                  >18.09.0
+>iw5wc8syyrzdwppjh81r7zs6f     docker05            Ready               Active                                  >18.09.0
+>o0xflibsx73cuqlctyxj8fhux     docker06            Ready               Active                                  >18.09.0
+
 
 
 ### iptables failed - No chain/target/match by that name
