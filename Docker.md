@@ -279,6 +279,24 @@ ID                            HOSTNAME            STATUS              AVAILABILI
 >iw5wc8syyrzdwppjh81r7zs6f     docker05            Ready               Active                                  >18.09.0
 >o0xflibsx73cuqlctyxj8fhux     docker06            Ready               Active                                  >18.09.0
 
+***declare a new service***
+
+>[ngr@docker01 ~]$ docker service create --name web-fe -p 8080:8080 --replicas 5 nigelpoulton/pluralsight-docker-ci
+>image nigelpoulton/pluralsight-docker-ci:latest could not be accessed on a registry to record
+>its digest. Each node will access nigelpoulton/pluralsight-docker-ci:latest independently,
+>possibly leading to different nodes running different
+>versions of the image.
+>
+>gawkhcgoctng3z4yg124kzan0
+>overall progress: 0 out of 5 tasks 
+>1/5: preparing [=================================>                 ] 
+>2/5: preparing [=================================>                 ] 
+>3/5: preparing [=================================>                 ] 
+>4/5: preparing [=================================>                 ] 
+>5/5: preparing [=================================>                 ] 
+
+
+
 
 ## common issues
 
