@@ -295,7 +295,51 @@ ID                            HOSTNAME            STATUS              AVAILABILI
 >4/5: preparing [=================================>                 ] 
 >5/5: preparing [=================================>                 ] 
 
+***list service***
 
+>[ngr@docker01 ~]$ docker service ls
+>ID                  NAME                MODE                REPLICAS            IMAGE                                       >PORTS
+>gawkhcgoctng        web-fe              replicated          5/5                 nigelpoulton/pluralsight-docker->ci:latest   *:8080->8080/tcp
+
+***scaling a service***
+
+>[ngr@docker01 ~]$ docker service scale web-fe=10
+>web-fe scaled to 10
+>overall progress: 10 out of 10 tasks 
+>1/10: running   [==================================================>] 
+>2/10: running   [==================================================>] 
+>3/10: running   [==================================================>] 
+>4/10: running   [==================================================>] 
+>5/10: running   [==================================================>] 
+>6/10: running   [==================================================>] 
+>7/10: running   [==================================================>] 
+>8/10: running   [==================================================>] 
+>9/10: running   [==================================================>] 
+>10/10: running   [==================================================>] 
+>verify: Service converged 
+
+***list service***
+
+>[ngr@docker01 ~]$ docker service ls
+>ID                  NAME                MODE                REPLICAS            IMAGE                                       >PORTS
+>gawkhcgoctng        web-fe              replicated          10/10               nigelpoulton/pluralsight-docker->ci:latest   *:8080->8080/tcp
+
+***run docker service ps web-fe to show that the service replicas are balanced across all nodes***
+
+>[ngr@docker01 ~]$ docker service ps web-fe
+
+
+***scale down to 5***
+
+>[ngr@docker01 ~]$ docker service scale web-fe=5
+>web-fe scaled to 5
+>overall progress: 5 out of 5 tasks 
+>1/5: running   [==================================================>] 
+>2/5: running   [==================================================>] 
+>3/5: No such image: nigelpoulton/pluralsight-docker-ci:latest 
+>4/5: running   [==================================================>] 
+>5/5: running   [==================================================>] 
+>verify: Service converged 
 
 
 ## common issues
