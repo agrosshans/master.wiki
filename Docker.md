@@ -394,6 +394,56 @@ ID                            HOSTNAME            STATUS              AVAILABILI
 >iw5wc8syyrzdwppjh81r7zs6f     docker05            Ready               Active                                  >18.09.0
 >o0xflibsx73cuqlctyxj8fhux     docker06            Ready               Active                                  >18.09.0
 
+### create a layer 2 overlay network
+
+>$ docker network create -d overlay lanathome
+
+>$ docker network ls
+
+get the newly created overlay network details with:
+
+>$ docker network inspect lanathome
+
+
+create a service using lanathome overlay network
+
+>$ docker service create --name test --network lanathome --replicas 2 centos sleep infinity
+
+verify the operation with:
+
+>$ docker service ps test
+
+list the container running on associated swarm nodes:
+
+>[ngr@docker02 ~]$ docker container ls
+
+>[ngr@docker02 ~]$ docker container inspect \
+>-f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' >994b87bd30e2
+>10.0.1.23
+
+>[ngr@docker04 ~]$ docker container ls
+>[ngr@docker04 ~]$ docker container inspect \
+>-f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' b536243984a6
+>10.0.1.25
+
+login to each container to verify they can ping each other:
+
+>[ngr@docker02 ~]$ docker container exec -it 994b87bd30e2 bash
+>[root@994b87bd30e2 /]# ping 10.0.1.25
+>PING 10.0.1.25 (10.0.1.25) 56(84) bytes of data.
+>64 bytes from 10.0.1.25: icmp_seq=1 ttl=64 time=0.993 ms
+>64 bytes from 10.0.1.25: icmp_seq=2 ttl=64 time=0.991 ms
+
+
+>[ngr@docker04 ~]$ docker container exec -it b536243984a6 bash
+>[root@b536243984a6 /]# ping 10.0.1.1    
+>PING 10.0.1.1 (10.0.1.1) 56(84) bytes of data.
+>64 bytes from 10.0.1.1: icmp_seq=1 ttl=64 time=0.084 ms
+
+
+
+
+
 ## Oracle Database Server Docker Image 
 
 Starting an Oracle Database Server instance
