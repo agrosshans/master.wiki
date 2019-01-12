@@ -120,18 +120,18 @@ kubeadm will not install or manage kubelet or kubectl for you, so you will need 
 
 Warning: These instructions exclude all Kubernetes packages from any system upgrades. This is because kubeadm and Kubernetes require special attention to upgrade.
 
-
->$ cat <<EOF > /etc/yum.repos.d/kubernetes.repo
->[kubernetes]
->name=Kubernetes
->baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-x86_64
->enabled=1
->gpgcheck=1
->repo_gpgcheck=1
->gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg https://packages.cloud.google.com/yum/doc/rpm->package-key.gpg
->exclude=kube*
->EOF
-
+`
+$ cat <<EOF > /etc/yum.repos.d/kubernetes.repo
+[kubernetes]
+name=Kubernetes
+baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-x86_64
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
+exclude=kube*
+EOF
+`
 
 > # Set SELinux in permissive mode (effectively disabling it)
 >setenforce 0
