@@ -2,6 +2,11 @@
 
 [https://kubernetes.io/docs/setup/independent/install-kubeadm/](https://kubernetes.io/docs/setup/independent/install-kubeadm/)
 
+## Installing docker
+
+> export VERSION=18.06 && curl -sSL get.docker.com | sh
+
+
 
 ## Installing kubeadm
 
@@ -47,35 +52,6 @@ Edit This Page
 Installing kubeadm
 This page shows how to install the kubeadm toolbox. For information how to create a cluster with kubeadm once you have performed this installation process, see the Using kubeadm to Create a Cluster page.
 
-Before you begin
-Verify the MAC address and product_uuid are unique for every node
-Check network adapters
-Check required ports
-Installing runtime
-Installing kubeadm, kubelet and kubectl
-Configure cgroup driver used by kubelet on Master Node
-Troubleshooting
-What's next
-Before you begin
-One or more machines running one of:
-Ubuntu 16.04+
-Debian 9
-CentOS 7
-RHEL 7
-Fedora 25/26 (best-effort)
-HypriotOS v1.0.1+
-Container Linux (tested with 1800.6.0)
-2 GB or more of RAM per machine (any less will leave little room for your apps)
-2 CPUs or more
-Full network connectivity between all machines in the cluster (public or private network is fine)
-Unique hostname, MAC address, and product_uuid for every node. See here for more details.
-Certain ports are open on your machines. See here for more details.
-Swap disabled. You MUST disable swap in order for the kubelet to work properly.
-Verify the MAC address and product_uuid are unique for every node
-You can get the MAC address of the network interfaces using the command ip link or ifconfig -a
-The product_uuid can be checked by using the command sudo cat /sys/class/dmi/id/product_uuid
-It is very likely that hardware devices will have unique addresses, although some virtual machines may have identical values. Kubernetes uses these values to uniquely identify the nodes in the cluster. If these values are not unique to each node, the installation process may fail.
-
 Check network adapters
 If you have more than one network adapter, and your Kubernetes components are not reachable on the default route, we recommend you add IP route(s) so Kubernetes cluster addresses go via the appropriate adapter.
 
@@ -91,12 +67,33 @@ TCP	Inbound	10250	Kubelet API	Self, Control plane
 TCP	Inbound	10251	kube-scheduler	Self
 TCP	Inbound	10252	kube-controller-manager	Self
 
+>firewall-cmd --add-port=6443/tcp --permanent
+
+>firewall-cmd --add-port=2379/tcp --permanent
+
+>firewall-cmd --add-port=2380/tcp --permanent
+
+>firewall-cmd --add-port=10250/tcp --permanent
+
+>firewall-cmd --add-port=10251/tcp --permanent
+
+>firewall-cmd --add-port=10252/tcp --permanent
+
+>firewall-cmd --reload
+
 
 **Worker node(s)**
 Protocol	Direction	Port Range	Purpose	Used By
 TCP	Inbound	10250	Kubelet API	Self, Control plane
 TCP	Inbound	30000-32767	NodePort Services**	All
 ** Default port range for NodePort Services.
+
+
+>firewall-cmd --add-port=10250/tcp --permanent
+
+>firewall-cmd --add-port=30000-32767/tcp --permanent
+
+>firewall-cmd --reload
 
 
 ***
