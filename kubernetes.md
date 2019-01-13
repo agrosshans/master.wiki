@@ -4,8 +4,6 @@
 
 ## Installing docker
 
-> export VERSION=18.06 && curl -sSL get.docker.com | sh
-
 Docker
 On each of your machines, install Docker. Version 18.06 is recommended, but 1.11, 1.12, 1.13 and 17.03 are known to work as well. Keep track of the latest verified Docker version in the Kubernetes release notes.
 
@@ -34,22 +32,23 @@ Set up the repository
 
 ***
 
-`
 # Setup daemon.
-cat > /etc/docker/daemon.json <<EOF
-{
-  "exec-opts": ["native.cgroupdriver=systemd"],
-  "log-driver": "json-file",
-  "log-opts": {
-    "max-size": "100m"
-  },
-  "storage-driver": "overlay2",
-  "storage-opts": [
-    "overlay2.override_kernel_check=true"
-  ]
-}
-EOF
-`
+
+>
+	cat > /etc/docker/daemon.json <<EOF
+	{
+	  "exec-opts": ["native.cgroupdriver=systemd"],
+	  "log-driver": "json-file",
+	  "log-opts": {
+	    "max-size": "100m"
+	  },
+	  "storage-driver": "overlay2",
+	  "storage-opts": [
+	    "overlay2.override_kernel_check=true"
+	  ]
+	}
+	EOF
+>
 
 ***
 
@@ -170,19 +169,19 @@ kubeadm will not install or manage kubelet or kubectl for you, so you will need 
 
 Warning: These instructions exclude all Kubernetes packages from any system upgrades. This is because kubeadm and Kubernetes require special attention to upgrade.
 
-`
-$ cat <<EOF > /etc/yum.repos.d/kubernetes.repo
-[kubernetes]
-name=Kubernetes
-baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-x86_64
-enabled=1
-gpgcheck=1
-repo_gpgcheck=1
-gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg https://packages.cloud.google.com/yum/doc/rpm-
-package-key.gpg
-exclude=kube*
-EOF
-`
+>
+	cat <<EOF > /etc/yum.repos.d/kubernetes.repo
+	[kubernetes]
+	name=Kubernetes
+	baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-x86_64
+	enabled=1
+	gpgcheck=1
+	repo_gpgcheck=1
+	gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg https://packages.cloud.google.com/yum/doc/rpm-
+	package-key.gpg
+	exclude=kube*
+	EOF
+>
 
 > # Set SELinux in permissive mode (effectively disabling it)
 >setenforce 0
