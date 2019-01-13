@@ -6,6 +6,59 @@
 
 > export VERSION=18.06 && curl -sSL get.docker.com | sh
 
+Docker
+On each of your machines, install Docker. Version 18.06 is recommended, but 1.11, 1.12, 1.13 and 17.03 are known to work as well. Keep track of the latest verified Docker version in the Kubernetes release notes.
+
+Use the following commands to install Docker on your system:
+
+### Install Docker CE
+
+Set up the repository
+
+### Install required packages.
+>    yum install yum-utils device-mapper-persistent-data lvm2
+
+### Add docker repository.
+
+>yum-config-manager \
+>    --add-repo \
+>    https://download.docker.com/linux/centos/docker-ce.repo
+
+## Install docker ce.
+
+>yum update && yum install docker-ce-18.06.1.ce
+
+## Create /etc/docker directory.
+
+>mkdir /etc/docker
+
+***
+
+`
+# Setup daemon.
+cat > /etc/docker/daemon.json <<EOF
+{
+  "exec-opts": ["native.cgroupdriver=systemd"],
+  "log-driver": "json-file",
+  "log-opts": {
+    "max-size": "100m"
+  },
+  "storage-driver": "overlay2",
+  "storage-opts": [
+    "overlay2.override_kernel_check=true"
+  ]
+}
+EOF
+`
+
+***
+
+>mkdir -p /etc/systemd/system/docker.service.d
+
+Restart docker.
+
+>systemctl daemon-reload
+>systemctl restart docker
 
 
 ## Installing kubeadm
