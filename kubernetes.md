@@ -183,17 +183,14 @@ Warning: These instructions exclude all Kubernetes packages from any system upgr
 	EOF
 >
 
-> # Set SELinux in permissive mode (effectively disabling it)
->setenforce 0
+Set SELinux in permissive mode (effectively disabling it)
 
->sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config
-
-
->yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
-
-
->systemctl enable kubelet && systemctl start kubelet
-
+>
+	setenforce 0
+        sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config
+        yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
+        systemctl enable kubelet && systemctl start kubelet
+>
 
 
 Note:
@@ -216,44 +213,55 @@ If you are running into difficulties with kubeadm, please consult our [troublesh
 
 ### commands
 
->$ kubectl get nodes --all-namespaces
->NAME         STATUS     ROLES    AGE   VERSION
->kubernetes   NotReady   master   31m   v1.13.2
+>
+	kubectl get nodes --all-namespaces
+	NAME         STATUS     ROLES    AGE   VERSION
+	kubernetes   NotReady   master   31m   v1.13.2
+>
 
->$ kubectl get pods --all-namespaces
-NAMESPACE     NAME                                 READY   STATUS    RESTARTS   AGE
-kube-system   coredns-86c58d9df4-7kpxg             0/1     Pending   0          31m
-kube-system   coredns-86c58d9df4-btf7q             0/1     Pending   0          31m
-kube-system   etcd-kubernetes                      1/1     Running   0          31m
-kube-system   kube-apiserver-kubernetes            1/1     Running   0          31m
-kube-system   kube-controller-manager-kubernetes   1/1     Running   0          31m
-kube-system   kube-proxy-p4tv4                     1/1     Running   0          31m
-kube-system   kube-scheduler-kubernetes            1/1     Running   0          31m
+>
+	$ kubectl get pods --all-namespaces
+	NAMESPACE     NAME                                 READY   STATUS    RESTARTS   AGE
+	kube-system   coredns-86c58d9df4-7kpxg             0/1     Pending   0          31m
+	kube-system   coredns-86c58d9df4-btf7q             0/1     Pending   0          31m
+	kube-system   etcd-kubernetes                      1/1     Running   0          31m
+	kube-system   kube-apiserver-kubernetes            1/1     Running   0          31m
+	kube-system   kube-controller-manager-kubernetes   1/1     Running   0          31m
+	kube-system   kube-proxy-p4tv4                     1/1     Running   0          31m
+	kube-system   kube-scheduler-kubernetes            1/1     Running   0          31m
+>
 
->$ kubectl get nodes --all-namespaces
->NAME         STATUS     ROLES    AGE   VERSION
->kubernetes   NotReady   master   31m   v1.13.2
+>
+	$ kubectl get nodes --all-namespaces
+	NAME         STATUS     ROLES    AGE   VERSION
+	kubernetes   NotReady   master   31m   v1.13.2
+>
 
->$ kubectl apply -n kube-system -f "https://cloud.weave.works/k8s/net?k8s-version=$(kubectl version | base64 | tr -d '\n')"
->serviceaccount/weave-net created
->clusterrole.rbac.authorization.k8s.io/weave-net created
->clusterrolebinding.rbac.authorization.k8s.io/weave-net created
->role.rbac.authorization.k8s.io/weave-net created
->rolebinding.rbac.authorization.k8s.io/weave-net created
->daemonset.extensions/weave-net created
+>
+	$ kubectl apply -n kube-system -f "https://cloud.weave.works/k8s/net?k8s-version=$(kubectl version | base64 | tr -d '\n')"
+	serviceaccount/weave-net created
+	clusterrole.rbac.authorization.k8s.io/weave-net created
+	clusterrolebinding.rbac.authorization.k8s.io/weave-net created
+	role.rbac.authorization.k8s.io/weave-net created
+	rolebinding.rbac.authorization.k8s.io/weave-net created
+	daemonset.extensions/weave-net created
+>
 
->$ kubectl get pods --all-namespaces
->NAMESPACE     NAME                                 READY   STATUS    RESTARTS   AGE
->kube-system   coredns-86c58d9df4-7kpxg             1/1     Running   0          38m
->kube-system   coredns-86c58d9df4-btf7q             1/1     Running   0          38m
->kube-system   etcd-kubernetes                      1/1     Running   0          37m
->kube-system   kube-apiserver-kubernetes            1/1     Running   0          37m
->kube-system   kube-controller-manager-kubernetes   1/1     Running   1          37m
->kube-system   kube-proxy-p4tv4                     1/1     Running   0          38m
->kube-system   kube-scheduler-kubernetes            1/1     Running   1          37m
->kube-system   weave-net-p5zsl                      2/2     Running   0          2m36s
+>
+	$ kubectl get pods --all-namespaces
+	NAMESPACE     NAME                                 READY   STATUS    RESTARTS   AGE
+	kube-system   coredns-86c58d9df4-7kpxg             1/1     Running   0          38m
+	kube-system   coredns-86c58d9df4-btf7q             1/1     Running   0          38m
+	kube-system   etcd-kubernetes                      1/1     Running   0          37m
+	kube-system   kube-apiserver-kubernetes            1/1     Running   0          37m
+	kube-system   kube-controller-manager-kubernetes   1/1     Running   1          37m
+	kube-system   kube-proxy-p4tv4                     1/1     Running   0          38m
+	kube-system   kube-scheduler-kubernetes            1/1     Running   1          37m
+	kube-system   weave-net-p5zsl                      2/2     Running   0          2m36s
+>
 
->$ kubectl get nodes
->NAME         STATUS   ROLES    AGE   VERSION
->kubernetes   Ready    master   40m   v1.13.2
-
+>
+	$ kubectl get nodes
+	NAME         STATUS   ROLES    AGE   VERSION
+	kubernetes   Ready    master   40m   v1.13.2
+>
