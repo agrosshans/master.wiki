@@ -322,3 +322,20 @@ If you don’t have the value of --discovery-token-ca-cert-hash, you can get it 
 The output is similar to this:
 
 8cb2de97839780a412b93877f8507ad6c94f73add17d5d7058e91741c9d5ec78
+
+Pods stuck at terminating status
+
+        $ kubectl get pods --all-namespaces
+        NAMESPACE     NAME                                 READY   STATUS              RESTARTS   AGE
+        kube-system   coredns-86c58d9df4-nmxcx             0/1     ContainerCreating   0          47m
+        kube-system   coredns-86c58d9df4-q8wxh             0/1     Terminating         0          22h
+>
+
+then delete terminating pods with:
+
+>
+        $ kubectl delete pod --grace-period=0 --force --namespace kube-system coredns-86c58d9df4-q8wxh
+        warning: Immediate deletion does not wait for confirmation that the running resource has been terminated.                                 
+        The resource may continue to run on the cluster indefinitely.
+        pod "coredns-86c58d9df4-q8wxh" force deleted
+>
