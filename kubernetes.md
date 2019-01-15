@@ -62,48 +62,6 @@ Restart docker.
 
 ## Installing kubeadm
 
-Setup
-Picking the Right Solution
-Downloading Kubernetes
-Building from Source
-v1.13 Release Notes
-Bootstrapping Clusters with kubeadm
-Installing kubeadm
-Creating a single master cluster with kubeadm
-Customizing control plane configuration with kubeadm
-Options for Highly Available Topology
-Creating Highly Available Clusters with kubeadm
-Set up a High Availability etcd cluster with kubeadm
-Configuring each kubelet in your cluster using kubeadm
-Troubleshooting kubeadm
-Turnkey Cloud Solutions
-Running Kubernetes on AWS EC2
-Running Kubernetes on Alibaba Cloud
-Running Kubernetes on Azure
-Running Kubernetes on CenturyLink Cloud
-Running Kubernetes on Google Compute Engine
-Running Kubernetes on Multiple Clouds with Stackpoint.io
-Custom Cloud Solutions
-CoreOS on AWS or GCE
-Installing Kubernetes On-premises/Cloud Providers with Kubespray
-Installing Kubernetes on AWS with kops
-On-Premises VMs
-Cloudstack
-Kubernetes on DC/OS
-oVirt
-Kubernetes Version and Version Skew Support Policy
-Building Large Clusters
-Running in Multiple Zones
-CRI installation
-Creating a Custom Cluster from Scratch
-Installing Kubernetes with Digital Rebar Provision (DRP) via KRIB
-PKI Certificates and Requirements
-Running Kubernetes Locally via Minikube
-Validate Node Setup
-Edit This Page
-Installing kubeadm
-This page shows how to install the kubeadm toolbox. For information how to create a cluster with kubeadm once you have performed this installation process, see the Using kubeadm to Create a Cluster page.
-
 Check network adapters
 If you have more than one network adapter, and your Kubernetes components are not reachable on the default route, we recommend you add IP route(s) so Kubernetes cluster addresses go via the appropriate adapter.
 
@@ -208,10 +166,23 @@ Some users on RHEL/CentOS 7 have reported issues with traffic being routed incor
 >
 
 
-## Troubleshooting
-If you are running into difficulties with kubeadm, please consult our [troubleshooting docs](https://kubernetes.io/docs/setup/independent/troubleshooting-kubeadm/).
+Disable the swap
 
-### commands
+>
+	swapoff -a
+>
+
+>
+	kubeadm reset
+>
+
+>
+	systemctl restart kubelet
+>
+
+>
+	kubeadm init --skip-preflight-checks
+>
 
 >
 	kubectl get nodes --all-namespaces
@@ -339,3 +310,7 @@ then delete terminating pods with:
         The resource may continue to run on the cluster indefinitely.
         pod "coredns-86c58d9df4-q8wxh" force deleted
 >
+
+
+## Troubleshooting
+If you are running into difficulties with kubeadm, please consult our [troubleshooting docs](https://kubernetes.io/docs/setup/independent/troubleshooting-kubeadm/).
