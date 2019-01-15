@@ -210,7 +210,7 @@ run the following as a regular user:
 >
 
 >
-	$ $ kubectl get pods --all-namespaces
+	$ kubectl get pods --all-namespaces
 NAMESPACE     NAME                                 READY   STATUS    RESTARTS   AGE
 kube-system   coredns-86c58d9df4-58tl5             1/1     Running   0          2m44s
 kube-system   coredns-86c58d9df4-p2n2q             1/1     Running   0          2m44s
@@ -241,6 +241,59 @@ kube-system   weave-net-rww8s                      2/2     Running   0          
 	kube-system   kube-proxy-p4tv4                     1/1     Running   0          38m
 	kube-system   kube-scheduler-kubernetes            1/1     Running   1          37m
 	kube-system   weave-net-p5zsl                      2/2     Running   0          2m36s
+>
+
+join nodes to the cluster
+
+
+as root on a node:
+
+>
+	# rm /etc/kubernetes/kubelet.conf /etc/kubernetes/bootstrap-kubelet.conf /etc/kubernetes/pki/ca.crt
+	rm: remove regular file ‘/etc/kubernetes/kubelet.conf’? y
+	rm: remove regular file ‘/etc/kubernetes/bootstrap-kubelet.conf’? y
+	rm: remove regular file ‘/etc/kubernetes/pki/ca.crt’? y
+>
+
+disable swap:
+
+>
+	# swapoff -a
+>
+
+run kubeadm join:
+>
+	# kubeadm join 192.168.1.82:6443 --token cprtsb.rsmqkc7ztld45g07 --discovery-token-ca-cert-hash sha256:7f4ab9aacce53ae3ef9211898771feae69f9b079ac18ab44e7e56081258b997c --ignore-preflight-errors=all
+	[preflight] Running pre-flight checks
+	[discovery] Trying to connect to API Server "192.168.1.82:6443"
+	[discovery] Created cluster-info discovery client, requesting info from "https://192.168.1.82:6443"
+	[discovery] Requesting info from "https://192.168.1.82:6443" again to validate TLS against the pinned public key
+	[discovery] Cluster info signature and contents are valid and TLS certificate validates against pinned roots, will use API Server "192.168.1.82:6443"
+	[discovery] Successfully established connection with API Server "192.168.1.82:6443"
+	[join] Reading configuration from the cluster...
+	[join] FYI: You can look at this config file with 'kubectl -n kube-system get cm kubeadm-config -oyaml'
+	[kubelet] Downloading configuration for the kubelet from the "kubelet-config-1.13" ConfigMap in the kube-system namespace
+	[kubelet-start] Writing kubelet configuration to file "/var/lib/kubelet/config.yaml"
+	[kubelet-start] Writing kubelet environment file with flags to file "/var/lib/kubelet/kubeadm-flags.env"
+	[kubelet-start] Activating the kubelet service
+	[tlsbootstrap] Waiting for the kubelet to perform the TLS Bootstrap...
+	[patchnode] Uploading the CRI Socket information "/var/run/dockershim.sock" to the Node API object "docker05" as an annotation
+
+	This node has joined the cluster:
+	* Certificate signing request was sent to apiserver and a response was received.
+	* The Kubelet was informed of the new secure connection details.
+
+	Run 'kubectl get nodes' on the master to see this node join the cluster.
+>
+
+from the master check the node availability
+
+>
+       	$ kubectl get nodes --all-namespaces
+	NAME         STATUS   ROLES    AGE     VERSION
+	docker05     **Ready**    <none>   2m14s   v1.13.2
+	docker06     **Ready**    <none>   97s     v1.13.2
+	kubernetes   **Ready**    master   9m21s   v1.13.2
 >
 
 List bootstrap tokens on the server.
