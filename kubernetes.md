@@ -166,7 +166,7 @@ Some users on RHEL/CentOS 7 have reported issues with traffic being routed incor
 >
 
 
-Disable the swap
+Setup a kubernetes cluster:
 
 >
 	swapoff -a
@@ -181,35 +181,20 @@ Disable the swap
 >
 
 >
-	kubeadm init --skip-preflight-checks
+	kubeadm init --ignore-preflight-errors=all
+>
+
+run the following as a regular user:
+
+>
+        $ mkdir -p $HOME/.kube
+        $ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+        $ sudo chown $(id -u):$(id -g) $HOME/.kube/config   
 >
 
 >
-	kubectl get nodes --all-namespaces
-	NAME         STATUS     ROLES    AGE   VERSION
-	kubernetes   NotReady   master   31m   v1.13.2
->
-
->
-	$ kubectl get pods --all-namespaces
-	NAMESPACE     NAME                                 READY   STATUS    RESTARTS   AGE
-	kube-system   coredns-86c58d9df4-7kpxg             0/1     Pending   0          31m
-	kube-system   coredns-86c58d9df4-btf7q             0/1     Pending   0          31m
-	kube-system   etcd-kubernetes                      1/1     Running   0          31m
-	kube-system   kube-apiserver-kubernetes            1/1     Running   0          31m
-	kube-system   kube-controller-manager-kubernetes   1/1     Running   0          31m
-	kube-system   kube-proxy-p4tv4                     1/1     Running   0          31m
-	kube-system   kube-scheduler-kubernetes            1/1     Running   0          31m
->
-
->
-	$ kubectl get nodes --all-namespaces
-	NAME         STATUS     ROLES    AGE   VERSION
-	kubernetes   NotReady   master   31m   v1.13.2
->
-
->
-	$ kubectl apply -n kube-system -f "https://cloud.weave.works/k8s/net?k8s-version=$(kubectl version | base64 | tr -d '\n')"
+	$ kubectl apply -n kube-system -f "https://cloud.weave.works/k8s/net?k8s-version=$(kubectl version | 
+        base64 | tr -d '\n')"
 	serviceaccount/weave-net created
 	clusterrole.rbac.authorization.k8s.io/weave-net created
 	clusterrolebinding.rbac.authorization.k8s.io/weave-net created
@@ -217,6 +202,33 @@ Disable the swap
 	rolebinding.rbac.authorization.k8s.io/weave-net created
 	daemonset.extensions/weave-net created
 >
+
+>
+	$ kubectl get nodes --all-namespaces
+          NAME         STATUS   ROLES    AGE    VERSION
+          kubernetes   Ready    master   3m3s   v1.13.2
+>
+
+>
+	$ $ kubectl get pods --all-namespaces
+NAMESPACE     NAME                                 READY   STATUS    RESTARTS   AGE
+kube-system   coredns-86c58d9df4-58tl5             1/1     Running   0          2m44s
+kube-system   coredns-86c58d9df4-p2n2q             1/1     Running   0          2m44s
+kube-system   etcd-kubernetes                      1/1     Running   0          114s
+kube-system   kube-apiserver-kubernetes            1/1     Running   0          99s
+kube-system   kube-controller-manager-kubernetes   1/1     Running   0          108s
+kube-system   kube-proxy-7btwz                     1/1     Running   0          2m44s
+kube-system   kube-scheduler-kubernetes            1/1     Running   0          108s
+kube-system   weave-net-rww8s                      2/2     Running   0          13s
+
+
+>
+	$ kubectl get nodes --all-namespaces
+	NAME         STATUS     ROLES    AGE   VERSION
+	kubernetes   NotReady   master   31m   v1.13.2
+>
+
+
 
 >
 	$ kubectl get pods --all-namespaces
@@ -229,12 +241,6 @@ Disable the swap
 	kube-system   kube-proxy-p4tv4                     1/1     Running   0          38m
 	kube-system   kube-scheduler-kubernetes            1/1     Running   1          37m
 	kube-system   weave-net-p5zsl                      2/2     Running   0          2m36s
->
-
->
-	$ kubectl get nodes
-	NAME         STATUS   ROLES    AGE   VERSION
-	kubernetes   Ready    master   40m   v1.13.2
 >
 
 List bootstrap tokens on the server.
