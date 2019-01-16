@@ -373,3 +373,60 @@ then delete terminating pods with:
 
 ## Troubleshooting
 If you are running into difficulties with kubeadm, please consult our [troubleshooting docs](https://kubernetes.io/docs/setup/independent/troubleshooting-kubeadm/).
+
+
+deploy a pod:
+
+>
+        kubectl apply -f training/k8s/pod.yml 
+>
+
+>
+      $ kubectl describe pods hello-pod
+            Name:               hello-pod
+            Namespace:          default
+            Priority:           0
+            PriorityClassName:  <none>
+            Node:               docker05/192.168.1.79
+            Start Time:         Wed, 16 Jan 2019 22:28:24 +0100
+            Labels:             version=v1
+                                zone=prod
+            Annotations:        kubectl.kubernetes.io/last-applied-configuration:
+                                  {"apiVersion":"v1","kind":"Pod","metadata":{"annotations":{},"labels": 
+            {"version":"v1","zone":"prod"},"name":"hello-pod","namespace":"defau...
+            Status:             Pending
+            IP:                 
+            Containers:
+              hello-ctr:
+                Container ID:   
+                Image:          nigelpoulton/k8sbook:latest
+                Image ID:       
+                Port:           8080/TCP
+                Host Port:      0/TCP
+                State:          Waiting
+                  Reason:       ContainerCreating
+                Ready:          False
+                Restart Count:  0
+                Environment:    <none>
+                Mounts:
+                  /var/run/secrets/kubernetes.io/serviceaccount from default-token-7j4f8 (ro)
+            Conditions:
+              Type              Status
+              Initialized       True 
+              Ready             False 
+              ContainersReady   False 
+              PodScheduled      True 
+            Volumes:
+              default-token-7j4f8:
+                Type:        Secret (a volume populated by a Secret)
+                SecretName:  default-token-7j4f8
+                Optional:    false
+            QoS Class:       BestEffort
+            Node-Selectors:  <none>
+            Tolerations:     node.kubernetes.io/not-ready:NoExecute for 300s
+                             node.kubernetes.io/unreachable:NoExecute for 300s
+            Events:
+              Type    Reason     Age    From               Message
+              ----    ------     ----   ----               -------
+              Normal  Scheduled  2m33s  default-scheduler  Successfully assigned default/hello-pod to docker05
+>
