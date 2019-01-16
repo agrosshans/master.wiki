@@ -430,3 +430,16 @@ deploy a pod:
               ----    ------     ----   ----               -------
               Normal  Scheduled  2m33s  default-scheduler  Successfully assigned default/hello-pod to docker05
 >
+
+get events:
+
+>
+        kubectl get events --all-namespaces
+>
+
+Remove deleted k8s nodes from Weave Net:
+
+>
+        kubectl exec -n kube-system weave-net-wpmr2 -c weave -- /home/weave/weave --local status ipam
+        5e:16:b3:4e:7b:4e(kubernetes)          1048576 IPs (100.0% of total) (4 active)
+>
