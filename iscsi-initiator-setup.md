@@ -20,8 +20,7 @@
 ### Log in to the target with the target IQN you discovered:
 
 >
-    iscsiadm --mode node --targetname iqn.2000-01.com.synology:synology.Target-2.92aa70a061 --portal 192.168.1.36 
-    --login
+    iscsiadm --mode node --targetname iqn.2000-01.com.synology:synology.Target-2.92aa70a061 --portal 192.168.1.36 --login
     Logging in to [iface: default, target: iqn.2000-01.com.synology:synology.Target-2.92aa70a061, portal: 
     192.168.1.36,3260] (multiple)
     Login to [iface: default, target: iqn.2000-01.com.synology:synology.Target-2.92aa70a061, portal: 
