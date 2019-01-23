@@ -4,10 +4,10 @@ install prerequisites:
 
 [https://docs.openshift.com/enterprise/3.1/install_config/install/prerequisites.html#install-config-install-prerequisites](https://docs.openshift.com/enterprise/3.1/install_config/install/prerequisites.html#install-config-install-prerequisites)
 
-Edit the /etc/sysconfig/docker file and add --insecure-registry 172.30.0.0/16 to the OPTIONS parameter. For example:
+Edit the /etc/sysconfig/docker file and add --insecure-registry 172.17.0.1/16 to the OPTIONS parameter. For example:
 
 >
-    OPTIONS='--selinux-enabled --insecure-registry 172.30.0.0/16'
+    OPTIONS='--selinux-enabled --insecure-registry 172.17.0.1/16 --log-driver=journald --signature-verification=false'
 >
 
 Install base dependencies:
