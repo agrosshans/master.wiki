@@ -1,5 +1,33 @@
 # Openshift install notes
 
+install prerequisites:
+
+[https://docs.openshift.com/enterprise/3.1/install_config/install/prerequisites.html#install-config-install-prerequisites](https://docs.openshift.com/enterprise/3.1/install_config/install/prerequisites.html#install-config-install-prerequisites)
+
+Edit the /etc/sysconfig/docker file and add --insecure-registry 172.30.0.0/16 to the OPTIONS parameter. For example:
+
+>
+    OPTIONS='--selinux-enabled --insecure-registry 172.30.0.0/16'
+>
+
+Install base dependencies:
+
+Requirements:
+
+* Ansible >= 2.6.5, Ansible 2.7 is not yet supported and known to fail
+* Jinja >= 2.7
+* pyOpenSSL
+* python-lxml
+
+
+>
+    yum install centos-release-ansible26.noarch -y
+    yum install --enablerepo=centos-ansible26 --disablerepo=epel ansible
+    yum install --enablerepo=centos-ansible26 --disablerepo=epel pyOpenSSL
+    yum install --enablerepo=centos-ansible26 --disablerepo=epel python-jinja2
+    yum install --enablerepo=centos-ansible26 --disablerepo=epel python-lxml
+>
+
 
 Table 1. Individual Component Playbook Run Order
 Playbook Name	File Location
