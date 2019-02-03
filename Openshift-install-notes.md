@@ -132,7 +132,19 @@ Password:
 Login successful.
 >
 
-Check the current etcd cluster status
+
+### ETCD
+
+check that the IP is in the member list:
+
+>
+    # etcdctl2 member list
+    9e26d4a77579f205: name=ose39-etcd02.lanathome.com peerURLs=https://192.168.1.242:2380 clientURLs=https://192.168.1.242:2379 isLeader=true
+    a62112f2cbe844cf: name=ose39-master01.lanathome.com peerURLs=https://192.168.1.201:2380 clientURLs=https://192.168.1.201:2379 isLeader=false
+    d554d4f2f40dc88d: name=ose39-etcd01.lanathome.com peerURLs=https://192.168.1.241:2380 clientURLs=https://192.168.1.241:2379 isLeader=false
+>
+
+Check the current etcd cluster status:
 
 >
     # etcdctl --cert-file=/etc/etcd/peer.crt           --key-file=/etc/etcd/peer.key           --ca-file=/etc/etcd/ca.crt       \
