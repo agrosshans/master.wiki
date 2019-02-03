@@ -116,6 +116,26 @@ Autoheal Install
 >/usr/share/ansible/openshift-ansible/playbooks/openshift-autoheal/config.yml
 
 
+
+> 
+oc login -u system:admin -n default
+>
+
+>
+oc adm policy add-cluster-role-to-user cluster-admin ngr
+>
+
+>
+oc login https://ose39-master01.lanathome.com:8443
+Username: ngr
+Password: 
+Login successful.
+>
+
+
+
+
+
 ### list docker images
 
 >docker images
