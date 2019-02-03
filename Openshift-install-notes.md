@@ -132,8 +132,16 @@ Password:
 Login successful.
 >
 
+Check the current etcd cluster status
 
-
+>
+    # etcdctl --cert-file=/etc/etcd/peer.crt           --key-file=/etc/etcd/peer.key           --ca-file=/etc/etcd/ca.crt       \
+      --peers="https://ose39-master01.lanathome.com:2379,https://ose39-etcd01.lanathome.com:2379,https://ose39-etcd02.lanathome.com:2379" cluster-health
+    member 9e26d4a77579f205 is healthy: got healthy result from https://192.168.1.242:2379
+    member a62112f2cbe844cf is unhealthy: got unhealthy result from https://192.168.1.201:2379
+    member d554d4f2f40dc88d is healthy: got healthy result from https://192.168.1.241:2379
+    cluster is healthy
+>
 
 
 ### list docker images
