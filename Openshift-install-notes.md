@@ -122,8 +122,9 @@ oc login -u system:admin -n default
 >
 
 >
-oc adm policy add-cluster-role-to-user cluster-admin ngr
+oc adm policy add-cluster-role-to-user cluster-admin ngr --rolebinding-name=cluster-admin
 >
+
 
 >
 oc login https://ose39-master01.lanathome.com:8443
