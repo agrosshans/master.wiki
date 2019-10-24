@@ -11,6 +11,7 @@ my implementation: [https://dogtag.lanathome.com:8443/ca/ee/ca/](https://dogtag.
 copy the certificate
 
 `
+
 -----BEGIN CERTIFICATE-----
 XXXXxxXXXxxxXxXXXxXXXXXXXxxxxxxX9x0XXXxXXXXXXXXxXXXXXXXXXX1xXX5x
 xXxxxXXxX29xXXXxXXXXXXXXXXxxx2xxxX9xX2X0XX8xXXXXXXXXXXXXXXXXxXxx
@@ -34,14 +35,15 @@ xXXXxXXxxX/X+XXxXxx4x30xX+xXxX4XXX1XXx+XXXXxXX56xxxxXxxXXxXXXXX7
 xXXxXX2/x3xXXX2XxxXXxx7Xx8Xx1xXxXXxXX/XXxXxxxx0/xX2x8XX1XxXXXXXx
 3x+1XxXx
 -----END CERTIFICATE-----
+
 `
 
 and place it to the remote host.
 
 from the remote host:
 
-    \# cd /etc/pki/ca-trust/source/anchors/ ; vi ca-trust-lanathome.com.crt             
+    # cd /etc/pki/ca-trust/source/anchors/ ; vi ca-trust-lanathome.com.crt             
 
 and run:
 
-    \# update-ca-trust extract      
+    # update-ca-trust extract      
