@@ -5,4 +5,4 @@ my implementation: [https://dogtag.lanathome.com:8443/ca/ee/ca/](https://dogtag.
 ### retrieve root ca certificate
 
 
-
+![CA Certificate Chain](https://github.com/agrosshans/master/blob/master/dogtag1.png)
