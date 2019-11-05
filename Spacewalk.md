@@ -171,6 +171,12 @@ add system to cobbler:
 
 > cobbler system add --profile=centos7-1810:1:LANATHOME --name=centos7-2.lanathome.com --hostname==centos7-2.lanathome.com --interface=ens192 --ip-address=192.168.1.102 --mac=08:00:27:D4:CB:E2                 
 
+or
+
+> cobbler system add --profile=centos8-1905:1:LANATHOME --name=docker01.lanathome.com --hostname=docker01.lanathome.com --interface=enp0s3 --ip-address=192.168.1.75 \
+--name-servers=192.168.1.36 --name-servers-search=lanathome.com --redhat-management-key=1-81a22a5adc9204ed1a3976670c388574 \
+--redhat-management-server=spacewalk.lanathome.com --mac=08:00:27:83:2C:24              
+
 
 generate iso
 
