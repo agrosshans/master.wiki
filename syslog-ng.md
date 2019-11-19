@@ -36,7 +36,7 @@
 >
 >source s_sys {
 >  system();
->  # udp(ip(0.0.0.0) port(514));
+>  \# udp(ip(0.0.0.0) port(514));
 >};
 >                        
 >destination d_cons { file("/dev/console"); };                        
