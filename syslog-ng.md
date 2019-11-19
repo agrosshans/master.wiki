@@ -63,7 +63,7 @@
 >filter f_boot   { facility(local7); };                        
 >filter f_cron   { facility(cron); };                        
 >                        
->#log { source(s_sys); filter(f_kernel); destination(d_cons); };                        
+>\#log { source(s_sys); filter(f_kernel); destination(d_cons); };                        
 >log { source(s_sys); filter(f_kernel); destination(d_kern); };                        
 >log { source(s_sys); filter(f_default); destination(d_mesg); };                        
 >log { source(s_sys); filter(f_auth); destination(d_auth); };                        
