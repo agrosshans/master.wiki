@@ -1,4 +1,5 @@
->00-custom_options.conf               
+### 00-custom_options.conf
+   
 >options {               
 >    flush_lines (0);               
 >    time_reopen (10);               
@@ -13,7 +14,8 @@
 >};               
                
                
->10-sources.conf               
+### 10-sources.conf
+
 >## Listener configuration               
 >               
 >source s_514_listen {               
@@ -27,4 +29,3 @@
 >    max-connections(50000)               
 >  );               
 >};               
-
