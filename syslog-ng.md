@@ -74,3 +74,57 @@
 >log { source(s_sys); filter(f_cron); destination(d_cron); };                        
 >                        
 
+### 30-destinations.conf
+
+>destination d_default {                 
+>  file("/appli/syslog/syslog-ng/default/${HOST}/syslog.log" template("$MSGHDR$MSG\n"));               
+>};            
+
+
+### 40-auditd.conf
+
+>filter f_auditd {              
+>  program('audispd')         
+>};            
+>      
+>destination d_auditd {        
+>  file("/appli/syslog/syslog-ng/filtered/unix/${HOST}/auditd/syslog.log" template("$MSG\n"));          
+>};           
+>          
+>log {        
+>  source(s_514_listen);          
+>  filter(f_auditd);            
+>  destination(d_auditd);            
+>  flags(final);           
+>};           
+
+### 40-filebeat.conf
+>           
+>filter f_filebeat {program('filebeat');};          
+>destination d_filebeat { file("/appli/syslog/syslog-ng/filtered/unix/${HOST}/filebeat/syslog.log" );};          
+>log { source(s_514_listen); filter(f_filebeat); destination(d_filebeat); flags(final); };            
+
+### 40-unix.conf
+
+>filter f_unix {program('sshd') or program('sudo') or program('su');};                 
+>destination d_unix { file("/appli/syslog/syslog-ng/filtered/unix/${HOST}/${PROGRAM:-unknown}/syslog.log" );};                 
+>log { source(s_514_listen); filter(f_unix); destination(d_unix); flags(final); };                 
+>                 
+>filter f_ntpd {program('ntpd');};                 
+>destination d_ntpd { file("/appli/syslog/syslog-ng/filtered/unix/${HOST}/ntpd/syslog.log" );};                 
+>log { source(s_514_listen); filter(f_ntpd); destination(d_ntpd); flags(final); };                 
+>                 
+>filter f_unix_pam {match("^unix_pam" template("${MESSAGE}"));};                 
+>destination d_unix_pam { file("/appli/syslog/syslog-ng/filtered/unix/${HOST}/pam/syslog.log" );};                 
+>log { source(s_514_listen); filter(f_unix_pam); destination(d_unix_pam); flags(final); };                 
+>                 
+>filter f_oOoO { match("oOoO" value("MESSAGE")) };                 
+>destination d_unix_oOoO { file("/appli/syslog/syslog-ng/filtered/unix/${HOST}/oOoO/syslog.log" );};                 
+>log { source(s_514_listen); filter(f_oOoO); destination(d_unix_oOoO); flags(final); };                 
+
+### 49-logs.conf
+
+>log {                
+>  source(s_514_listen);                 
+>  destination(d_default);                
+>};                
