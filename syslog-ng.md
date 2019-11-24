@@ -122,9 +122,38 @@
 >destination d_unix_oOoO { file("/appli/syslog/syslog-ng/filtered/unix/${HOST}/oOoO/syslog.log" );};                 
 >log { source(s_514_listen); filter(f_oOoO); destination(d_unix_oOoO); flags(final); };                 
 
+
+### 40-gtx.conf 
+
+>filter f_gtx1 { host("docker01"); };
+>filter f_gtx2 { match("gtx"); };
+>filter f_gtx3 { not match("cron"); };
+>filter f_gtx4 { host("docker02"); };
+>
+>destination d_gtx_prd {
+>  file("/appli/syslog/syslog-ng/filtered/gtx-prd/${HOST}/syslog.log" template("$MSG\n"));
+>};
+>
+>destination d_gtx_ev {
+>  file("/appli/syslog/syslog-ng/filtered/gtx-ev/${HOST}/syslog.log" template("$MSG\n"));
+>};
+>
+>log {
+>  source(s_514_listen); filter(f_gtx1); filter(f_gtx2); filter(f_gtx3);
+>  destination(d_gtx_prd);
+>  flags(final);
+>};
+>
+>log {
+>  source(s_514_listen); filter(f_gtx4); filter(f_gtx2); filter(f_gtx3);
+>  destination(d_gtx_ev);
+>  flags(final);
+>};
+
 ### 49-logs.conf
 
 >log {                
 >  source(s_514_listen);                 
 >  destination(d_default);                
 >};                
+
