@@ -141,17 +141,17 @@ xXXxXX2/x3xXXX2XxxXXxx7Xx8Xx1xXxXXxXX/XXxXxxxx0/xX2x8XX1XxXXXXXx
 
 then, shutdown the server:
 
-$ systemctl stop pki-tomcatd@pki-tomcat.service
+    $ systemctl stop pki-tomcatd@pki-tomcat.service
 
 them, update the NSS database and CS.cfg with the following commands:
 
-$ pki-server subsystem-cert-update ca ocsp_signing --cert ca_ocsp_signing.crt
-$ pki-server subsystem-cert-update ca sslserver --cert sslserver.crt
-$ pki-server subsystem-cert-update ca subsystem --cert subsystem.crt
-$ pki-server subsystem-cert-update ca audit_signing --cert ca_audit_signing.crt
+    $ pki-server subsystem-cert-update ca ocsp_signing --cert ca_ocsp_signing.crt
+    $ pki-server subsystem-cert-update ca sslserver --cert sslserver.crt
+    $ pki-server subsystem-cert-update ca subsystem --cert subsystem.crt
+    $ pki-server subsystem-cert-update ca audit_signing --cert ca_audit_signing.crt
 
 and finally, restart the server:
 
-$ systemctl start pki-tomcatd@pki-tomcat.service
+    $ systemctl start pki-tomcatd@pki-tomcat.service
 
 rerun the pki-server cert-find to confirm all internal certificate have been renewed. check the "Not Valid After value".
