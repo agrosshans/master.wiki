@@ -56,6 +56,9 @@ and run:
 
 # renew expired certificate
 
+
+[Renewing-System-Certificates](https://github.com/dogtagpki/pki/wiki/Renewing-System-Certificates)
+
     # [root@dogtag crt]# pki-server cert-find
           Cert ID: ca_signing
       Nickname: ca_signing
