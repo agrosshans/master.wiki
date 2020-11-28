@@ -145,10 +145,10 @@ then, shutdown the server:
 
 them, update the NSS database and CS.cfg with the following commands:
 
-    $ pki-server subsystem-cert-update ca ocsp_signing --cert ca_ocsp_signing.crt
-    $ pki-server subsystem-cert-update ca sslserver --cert sslserver.crt
-    $ pki-server subsystem-cert-update ca subsystem --cert subsystem.crt
-    $ pki-server subsystem-cert-update ca audit_signing --cert ca_audit_signing.crt
+    $ pki-server subsystem-cert-update ca ocsp_signing --cert /home/ngr/crt/ca_ocsp_signing.crt
+    $ pki-server subsystem-cert-update ca sslserver --cert /home/ngr/crt/sslserver.crt
+    $ pki-server subsystem-cert-update ca subsystem --cert /home/ngr/crt/subsystem.crt
+    $ pki-server subsystem-cert-update ca audit_signing --cert /home/ngr/crt/ca_audit_signing.crt
 
 and finally, restart the server:
 
