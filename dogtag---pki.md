@@ -51,3 +51,55 @@ from the remote host:
 and run:
 
     # update-ca-trust extract      
+
+
+
+# renew expired certificate
+
+    # [root@dogtag crt]# pki-server cert-find
+          Cert ID: ca_signing
+      Nickname: ca_signing
+      Token: Internal Key Storage Token
+      Serial Number: 0x1
+      Subject DN: CN=CA Signing Certificate,OU=pki-tomcat,O=lanathome.com
+      Issuer DN: CN=CA Signing Certificate,OU=pki-tomcat,O=lanathome.com
+      Not Valid Before: Sun Oct 28 20:24:24 2018
+      Not Valid After: Thu Oct 28 20:24:24 2038
+
+      Cert ID: ca_ocsp_signing
+      Nickname: ca_ocsp_signing
+      Token: Internal Key Storage Token
+      Serial Number: 0xe
+      Subject DN: CN=CA OCSP Signing Certificate,OU=pki-tomcat,O=lanathome.com
+      Issuer DN: CN=CA Signing Certificate,OU=pki-tomcat,O=lanathome.com
+      Not Valid Before: Sat Oct 10 10:13:11 2020
+      Not Valid After: Fri Sep 30 10:13:11 2022
+
+      Cert ID: sslserver
+      Nickname: sslserver
+      Token: Internal Key Storage Token
+      Serial Number: 0xf
+      Subject DN: CN=dogtag.lanathome.com,OU=pki-tomcat,O=lanathome.com
+      Issuer DN: CN=CA Signing Certificate,OU=pki-tomcat,O=lanathome.com
+      Not Valid Before: Sat Oct 10 10:54:34 2020
+      Not Valid After: Fri Sep 30 10:54:34 2022
+
+      Cert ID: subsystem
+      Nickname: subsystem
+      Token: Internal Key Storage Token
+      Serial Number: 0x10
+      Subject DN: CN=Subsystem Certificate,OU=pki-tomcat,O=lanathome.com
+      Issuer DN: CN=CA Signing Certificate,OU=pki-tomcat,O=lanathome.com
+      Not Valid Before: Sat Oct 10 10:56:51 2020
+      Not Valid After: Fri Sep 30 10:56:51 2022
+
+      Cert ID: ca_audit_signing
+      Nickname: ca_audit_signing
+      Token: Internal Key Storage Token
+      Serial Number: 0x5
+      Subject DN: CN=CA Audit Signing Certificate,OU=pki-tomcat,O=lanathome.com
+      Issuer DN: CN=CA Signing Certificate,OU=pki-tomcat,O=lanathome.com
+      Not Valid Before: Sun Oct 28 20:24:24 2018
+      Not Valid After: Sat Oct 17 20:24:24 2020
+
+
