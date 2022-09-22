@@ -62,6 +62,10 @@ docker pull docker.io/heketi/heketi:latest
 >$ docker container run -d --name toto -p 80:8080 web:latest
 >43dc0763094838023dc942b005567930f02f29b90ec8c9b9f51818dc8cc4b102
 
+or even
+
+>$ docker run -d -p 80:80 docker/getting-started
+
 > 
 $ docker ps -a
 CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS                  NAMES
