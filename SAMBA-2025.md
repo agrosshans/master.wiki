@@ -67,5 +67,42 @@ install packages
     Address: 192.168.124.99
 
 
+## SAMBA.CONF
 
+    root@samba-dc1:~# cat /etc/samba/smb.conf
+    # Global parameters
+    [global]
+    	dns forwarder = 192.168.124.1
+            multicast dns register = yes
+            allow dns updates = nonsecure
+    	netbios name = SAMBA-DC1
+    	realm = LANATHOME.ORG
+    	server role = active directory domain controller
+    	workgroup = LANATHOME
+    	idmap_ldb:use rfc2307 = yes
+    
+    [sysvol]
+    	path = /var/lib/samba/sysvol
+    	read only = No
+    
+    [netlogon]
+    	path = /var/lib/samba/sysvol/lanathome.org/scripts
+    	read only = No
+    
+    [smbshare1]
+        comment = Samba share smbshare1
+        path = /smbshare1
+        read only = no
+        browsable = yes
+        map acl inherit = yes
+        inherit acls = yes
+    
+    [smbshare2]
+        comment = Samba share smbshare2
+        path = /smbshare1
+        read only = no
+        browsable = yes
+    
+
+    
 
