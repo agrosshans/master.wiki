@@ -13,6 +13,7 @@ hostname:
 OS distribution & version
 
 `root@samba-dc1:~# cat /etc/debian_version `
+
 `13.1`
 
 
