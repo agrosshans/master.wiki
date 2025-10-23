@@ -116,3 +116,27 @@ install packages
 
 
 
+## ACL
+
+first, make sure you've enable ACL
+
+    [smbshare1]
+        comment = Samba share smbshare1
+        path = /smbshare1
+        read only = no
+        browsable = yes
+**        map acl inherit = yes**
+        **inherit acls = yes**
+
+then you can setup ACL
+
+    root@samba-dc1:/etc/samba# getfacl /smbshare1/
+    getfacl: Removing leading '/' from absolute path names
+    # file: smbshare1/
+    # owner: root
+    # group: root
+    user::rwx
+    group::r-x
+    other::r-x
+
+
