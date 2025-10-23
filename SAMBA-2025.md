@@ -104,5 +104,15 @@ install packages
         browsable = yes
     
 
-    
+## reload configuration
+
+    # smbcontrol all reload-config
+
+
+## restart samba.service
+
+    # systemctl stop samba.service
+    # systemctl start samba.service
+
+
 
