@@ -67,9 +67,17 @@ install packages
     Address: 192.168.124.99
 
 
-## SAMBA.CONF
+## /etc/samba/smb.conf
 
-    root@samba-dc1:~# cat /etc/samba/smb.conf
+look at where is located your Samba configuration file
+
+
+    # smbd -b | grep "CONFIGFILE"
+       CONFIGFILE: /etc/samba/smb.conf
+
+then edit it
+
+    # vi /etc/samba/smb.conf
     # Global parameters
     [global]
     	dns forwarder = 192.168.124.1
