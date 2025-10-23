@@ -2,14 +2,18 @@
 
 
 ***
+hostname:
 
-samba-dc1.lanathome.org
-samba-dc2.lanathome.org
+* samba-dc1.lanathome.org
+
+* samba-dc2.lanathome.org
 
 ***
 
-root@samba-dc1:~# cat /etc/debian_version 
-13.1
+OS distribution & version
+
+`root@samba-dc1:~# cat /etc/debian_version `
+`13.1`
 
 
 ***
