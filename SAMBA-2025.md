@@ -125,12 +125,17 @@ first, make sure you've enable ACL
         path = /smbshare1
         read only = no
         browsable = yes
-**        map acl inherit = yes**
-        **inherit acls = yes**
+        map acl inherit = yes
+        inherit acls = yes
+
+
+
+
+
 
 then you can setup ACL
 
-    root@samba-dc1:/etc/samba# getfacl /smbshare1/
+    # getfacl /smbshare1/
     getfacl: Removing leading '/' from absolute path names
     # file: smbshare1/
     # owner: root
@@ -138,5 +143,23 @@ then you can setup ACL
     user::rwx
     group::r-x
     other::r-x
+
+    # setfacl -m user:"LANATHOME.ORG\smbuser1":rx /smbshare1/
+    
+    # setfacl -m user:"LANATHOME.ORG\smbuser2":rwx /smbshare1/
+
+
+    # getfacl /smbshare1/
+    getfacl: Removing leading '/' from absolute path names
+    # file: smbshare1/
+    # owner: root
+    # group: root
+    user::rwx
+    user:LANATHOME\\smbuser1:r-x
+    user:LANATHOME\\smbuser2:rwx
+    group::---
+    mask::rwx
+    other::---
+    
 
 
