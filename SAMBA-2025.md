@@ -5,9 +5,8 @@
 
     hostname:
     
-    * samba-dc1.lanathome.org
-    
-    * samba-dc2.lanathome.org
+    * 192.168.124.41 samba-dc1.lanathome.org samba-dc1
+    * 192.168.124.42 samba-dc2.lanathome.org samba-dc2
     
 ***
 
