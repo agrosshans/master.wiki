@@ -60,14 +60,14 @@ install packages
 
 `root@samba-dc1:~# nslookup demo.lanathome.org`
 
-`Server:		192.168.124.41`
+Server:		192.168.124.41
 
-`Address:	192.168.124.41#53`
+Address:	192.168.124.41#53
 
 
-`Name:	demo.lanathome.org`
+Name:	demo.lanathome.org
 
-`Address: 192.168.124.99`
+Address: 192.168.124.99
 
 
 
