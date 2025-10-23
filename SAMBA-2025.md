@@ -10,7 +10,7 @@ hostname:
 
 ***
 
-OS distribution & version
+OS distribution & version:
 
 `root@samba-dc1:~# cat /etc/debian_version `
 
