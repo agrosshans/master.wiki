@@ -28,6 +28,8 @@ install packages
 
 `# sudo systemctl disable smbd nmbd winbind`
 
+
+
 `# samba-tool domain provision --server-role=dc --use-rfc2307 --interactive`
 
 `Realm [LANATHOME.ORG]:  `
@@ -42,4 +44,31 @@ install packages
 
 `Administrator password: `
 
-`
+
+
+
+
+
+
+## Samba AD DC
+
+
+`# samba-tool dns zonecreate samba-dc1.lanathome.org  lanathome.org -U Administrator`
+
+
+`# samba-tool dns add samba-dc1.lanathome.org lanathome.org demo A 192.168.124.99 -U administrator`
+
+`root@samba-dc1:~# nslookup demo.lanathome.org`
+
+`Server:		192.168.124.41`
+
+`Address:	192.168.124.41#53`
+
+
+`Name:	demo.lanathome.org`
+
+`Address: 192.168.124.99`
+
+
+
+
