@@ -2,12 +2,13 @@
 
 
 ***
-hostname:
 
-* samba-dc1.lanathome.org
-
-* samba-dc2.lanathome.org
-
+    hostname:
+    
+    * samba-dc1.lanathome.org
+    
+    * samba-dc2.lanathome.org
+    
 ***
 
 OS distribution & version:
