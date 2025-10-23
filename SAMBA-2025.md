@@ -58,16 +58,17 @@ install packages
 
 `# samba-tool dns add samba-dc1.lanathome.org lanathome.org demo A 192.168.124.99 -U administrator`
 
-`root@samba-dc1:~# nslookup demo.lanathome.org`
 
-Server:		192.168.124.41
-
-Address:	192.168.124.41#53
-
-
-Name:	demo.lanathome.org
-
-Address: 192.168.124.99
+    root@samba-dc1:~# nslookup demo.lanathome.org`
+    
+    Server:		192.168.124.41
+    
+    Address:	192.168.124.41#53
+    
+    
+    Name:	demo.lanathome.org
+    
+    Address: 192.168.124.99
 
 
 
