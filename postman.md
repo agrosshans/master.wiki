@@ -30,9 +30,32 @@ The container will immediately terminate (because its one command is echo), so w
 
 ```bash
 podman ps -l
-CONTAINER ID        IMAGE               COMMAND             CREATED
-07f2065197ef          busybox:latest        echo fun            31 seconds ago
+CONTAINER ID  IMAGE                             COMMAND     CREATED         STATUS                     PORTS       NAMES
+8fa00f76b4d1  docker.io/library/busybox:latest  echo fun    28 minutes ago  Exited (0) 28 minutes ago              focused_moore
 ```
+
+# Step 3: Create a new image
+
+Once a container has terminated in Docker, the next step is to commit the container to an image, and then tag that image with a relevant name so it can be saved to a repository.
+
+Podman lets us do this in one step with the commit command. To do so, we run the podman commit with the container ID from the previous step and tag it to be a repository under quay.io.
+
+ie.
+
+podman commit 8fa00f76b4d1 quay.io/<your_quay_username>/myimage:latest
+
+
+```bash
+podman commit 8fa00f76b4d1 quay.io/agrosshans/busybox
+Getting image source signatures
+Copying blob 7f74ca728556 skipped: already exists  
+Copying blob 3ce5b6479fbd done   | 
+Copying config 365e8c49f3 done   | 
+Writing manifest to image destination
+365e8c49f37aa118b356dc3f7561dd059b7b0d8c0bb5b3068c1de69b01527f03
+```
+
+
 
 
 
