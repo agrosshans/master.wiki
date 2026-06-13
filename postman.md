@@ -55,6 +55,24 @@ Writing manifest to image destination
 365e8c49f37aa118b356dc3f7561dd059b7b0d8c0bb5b3068c1de69b01527f03
 ```
 
+# Step 4: Push the image to Quay
+
+Now that we've tagged our image with a repository name, we can push the repository to Quay Container Registry :
+
+
+```bash
+podman push quay.io/agrosshans/busybox
+Getting image source signatures
+Copying blob 3ce5b6479fbd done   | 
+Copying blob 7f74ca728556 done   | 
+Copying config 365e8c49f3 done   | 
+Writing manifest to image destination
+```
+
+
+
+
+
 
 
 
