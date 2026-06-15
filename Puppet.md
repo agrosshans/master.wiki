@@ -11,8 +11,9 @@ from macOS
 
 https://github.com/benpiper/puppet-fundamentals-lab
 
-
-> $ cd /Users/grosshaa/Puppet/ ; cd puppetmaster
+```bash
+$ cd /Users/grosshaa/Puppet/ ; cd puppetmaster
+```
 
 > $ vagrant box add centos65-base centos65; vagrant up; vagrant ssh
 
