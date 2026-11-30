@@ -1,7 +1,7 @@
 ## Tips and Tricks
 
 
-## Re-enable Middle-Click Paste on GNOME
+**Re-enable Middle-Click Paste on GNOME**
 
 If middle-click paste stopped working after upgrading to Fedora 44, turn it back on with:
 ```bash
