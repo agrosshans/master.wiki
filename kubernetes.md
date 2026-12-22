@@ -451,32 +451,34 @@ Remove deleted k8s nodes from Weave Net:
 ### 1. configure the v1.33 Repository on CentOS 9
 
 `cat /etc/yum.repos.d/kubernetes.repo`
+
 `sudo dnf clean all`
+
 `sudo dnf makecache`
 
 
 ### 2. Verify v1.33 Packages Are Available
->
-sudo dnf list --showduplicates kubeadm --disableexcludes=kubernetes
->
+
+
+`sudo dnf list --showduplicates kubeadm --disableexcludes=kubernetes`
+
 
 ### 3. Drain the Control Plane
->
-kubectl drain kubernetes-control-plane.local.lanathome.org --ignore-daemonsets --delete-emptydir-data
->
+
+`kubectl drain kubernetes-control-plane.local.lanathome.org --ignore-daemonsets --delete-emptydir-data`
 
 
 ### 4. Install kubeadm and Run the v1.33 Upgrade
->
-sudo dnf install -y kubelet-1.33.13 kubectl-1.33.13 --disableexcludes=kubernetes
-sudo systemctl daemon-reload
-sudo systemctl restart kubelet
->
+
+`sudo dnf install -y kubelet-1.33.13 kubectl-1.33.13 --disableexcludes=kubernetes`
+`sudo systemctl daemon-reload`
+`sudo systemctl restart kubelet`
+
 
 ### 5. unDrain the Control Plane
->
-kubectl uncordon kubernetes-control-plane.local.lanathome.org
->
+
+`kubectl uncordon kubernetes-control-plane.local.lanathome.org`
+
 
 ### 6. verify the Control Plane was upgraded
 
