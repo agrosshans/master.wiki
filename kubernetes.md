@@ -449,11 +449,11 @@ Remove deleted k8s nodes from Weave Net:
 
 
 ### 1. configure the v1.33 Repository on CentOS 9
->
-cat /etc/yum.repos.d/kubernetes.repo
-sudo dnf clean all
-sudo dnf makecache
->
+
+`cat /etc/yum.repos.d/kubernetes.repo`
+`sudo dnf clean all`
+`sudo dnf makecache`
+
 
 ### 2. Verify v1.33 Packages Are Available
 >
