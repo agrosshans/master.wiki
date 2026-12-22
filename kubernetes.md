@@ -443,3 +443,52 @@ Remove deleted k8s nodes from Weave Net:
         kubectl exec -n kube-system weave-net-wpmr2 -c weave -- /home/weave/weave --local status ipam
         5e:16:b3:4e:7b:4e(kubernetes)          1048576 IPs (100.0% of total) (4 active)
 >
+
+
+
+
+
+### 1. configure the v1.33 Repository on CentOS 9
+<
+cat /etc/yum.repos.d/kubernetes.repo
+sudo dnf clean all
+sudo dnf makecache
+>
+
+### 2. Verify v1.33 Packages Are Available
+>
+sudo dnf list --showduplicates kubeadm --disableexcludes=kubernetes
+>
+
+### 3. Drain the Control Plane
+>
+kubectl drain kubernetes-control-plane.local.lanathome.org --ignore-daemonsets --delete-emptydir-data
+>
+
+
+### 4. Install kubeadm and Run the v1.33 Upgrade
+>
+sudo dnf install -y kubelet-1.33.13 kubectl-1.33.13 --disableexcludes=kubernetes
+sudo systemctl daemon-reload
+sudo systemctl restart kubelet
+>
+
+### 5. unDrain the Control Plane
+>
+kubectl uncordon kubernetes-control-plane.local.lanathome.org
+>
+
+### 6. verify the Control Plane was upgraded
+
+>
+$ kubectl get nodes
+NAME                                           STATUS                     ROLES           AGE    VERSION
+kubernetes-control-plane.local.lanathome.org   Ready,SchedulingDisabled   control-plane   613d   v1.34.13
+kubernetes-worker-node1.local.lanathome.org    Ready                      <none>          613d   v1.33.13
+kubernetes-worker-node2.local.lanathome.org    Ready                      <none>          613d   v1.33.13
+<
+
+
+sudo dnf install -y https://tumbleweed.opensuse.org/download/repositories/isv:/kubernetes:/core:/stable:/v1.34:/build/rpm/x86_64/kubelet-1.34.13-150500.1.3.x86_64.rpm --disableexcludes=kubernetes
+
+sudo dnf install -y https://tumbleweed.opensuse.org/download/repositories/isv:/kubernetes:/core:/stable:/v1.34:/build/rpm/x86_64/kubectl-1.34.13-150500.1.3.x86_64.rpm --disableexcludes=kubernetes
