@@ -448,6 +448,21 @@ Remove deleted k8s nodes from Weave Net:
 
 ### upgrade Kubernetes
 
+Check if the packages are version-locked:
+
+>
+        $ sudo dnf versionlock list
+        Last metadata expiration check: 0:07:13 ago on Tue 22 Dec 2026 04:38:58 PM CET.
+        kubeadm-0:1.32.4-150500.1.1.*
+        kubectl-0:1.32.4-150500.1.1.*
+        kubelet-0:1.32.4-150500.1.1.*
+>
+
+If kubeadm, kubelet, and kubectl appear in that list, clear the locks:
+>
+        sudo dnf versionlock delete 'kubeadm*' 'kubelet*' 'kubectl*'
+>
+
 Configure the v1.35 Repository on CentOS 9
 
 >
@@ -466,10 +481,25 @@ Configure the v1.35 Repository on CentOS 9
         sudo dnf makecache
 >
 
-Verify v1.33 Packages Are Available
+Verify v1.35 Packages are Available
 
 >
         sudo dnf list --showduplicates kubeadm --disableexcludes=kubernetes
+        Last metadata expiration check: 0:01:18 ago on Tue 22 Dec 2026 04:15:32 PM CET.
+        Installed Packages
+        kubeadm.x86_64                                                             1.34.13-150500.1.3                                                                            
+        @@commandline
+        Available Packages
+        kubeadm.aarch64                                                            1.35.0-150500.1.1                                                                     
+        kubernetes   
+        kubeadm.ppc64le                                                            1.35.0-150500.1.1                                                                     
+        kubernetes   
+        kubeadm.s390x                                                              1.35.0-150500.1.1                                                                     
+        kubernetes   
+        kubeadm.src                                                                1.35.0-150500.1.1                                                             
+        kubernetes   
+        kubeadm.x86_64                                                             1.35.0-150500.1.1                                                             
+        kubernetes  
 >
 
 Drain the Control Plane
@@ -478,10 +508,13 @@ Drain the Control Plane
         kubectl drain kubernetes-control-plane.local.lanathome.org --ignore-daemonsets --delete-emptydir-data
 >
 
-Install kubeadm and Run the v1.33 Upgrade
+Install kubeadm and Run the v1.35 Upgrade
 
 >
-        sudo dnf install -y kubelet-1.33.13 kubectl-1.33.13 --disableexcludes=kubernetes
+        sudo dnf install -y kubeadm-1.35.* --disableexcludes=kubernetes
+        sudo kubeadm upgrade plan
+        sudo kubeadm upgrade apply $(kubeadm version -o short)
+sudo dnf install -y kubelet-1.35.0-150500.1.1  kubectl-1.35.0-150500.1.1 --disableexcludes=kubernetes
         sudo systemctl daemon-reload
         sudo systemctl restart kubelet
 >
