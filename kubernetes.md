@@ -448,10 +448,20 @@ Remove deleted k8s nodes from Weave Net:
 
 ### upgrade Kubernetes
 
-Configure the v1.33 Repository on CentOS 9
+Configure the v1.35 Repository on CentOS 9
 
 >
-        cat /etc/yum.repos.d/kubernetes.repo
+        sudo tee /etc/yum.repos.d/kubernetes.repo << 'EOF'
+        [kubernetes]
+        name=Kubernetes
+        baseurl=https://pkgs.k8s.io/core:/stable:/v1.35/rpm/
+        enabled=1
+        gpgcheck=1
+        gpgkey=https://pkgs.k8s.io/core:/stable:/v1.35/rpm/repodata/repomd.xml.key
+        EOF
+>
+
+>
         sudo dnf clean all
         sudo dnf makecache
 >
