@@ -490,6 +490,54 @@ unDrain the Control Plane:
         kubectl uncordon kubernetes-control-plane.local.lanathome.org
 >
 
+Verify the Control Plane was upgraded and the Control Plane was undrained
+
+>
+        $ kubectl get nodes
+        NAME                                           STATUS                     ROLES           AGE    VERSION
+        kubernetes-control-plane.local.lanathome.org   Ready                      control-plane   613d   v1.34.13
+        kubernetes-worker-node1.local.lanathome.org    Ready                      <none>          613d   v1.33.13
+        kubernetes-worker-node2.local.lanathome.org    Ready                      <none>          613d   v1.33.13
+>
+
+Upgrade worker-node1
+
+From the control plane, drain worker-node1:
+
+>
+        kubectl drain kubernetes-worker-node1.local.lanathome.org --ignore-daemonsets --delete-emptydir-data
+>
+
+Verify the Nopden 1 was drained
+
+>
+        $ kubectl get nodes
+        NAME                                           STATUS                     ROLES           AGE    VERSION
+        kubernetes-control-plane.local.lanathome.org   Ready                      control-plane   613d   v1.34.13
+        kubernetes-worker-node1.local.lanathome.org    Ready,SchedulingDisabled   <none>          613d   v1.33.13
+        kubernetes-worker-node2.local.lanathome.org    Ready                      <none>          613d   v1.33.13
+>
+
+On kubernetes-sudo sed -i 's/v1\.32/v1.33/g' /etc/yum.repos.d/kubernetes.repo
+
+>
+        sudo dnf clean all
+        sudo dnf install -y kubeadm-1.33.13 --disableexcludes=kubernetes
+        sudo kubeadm upgrade node
+>
+
+>
+        sudo dnf install -y kubelet-1.33.13 kubectl-1.33.13 --disableexcludes=kubernetes
+        sudo systemctl daemon-reload
+        sudo systemctl restart kubelet
+>
+
+From the control plane, uncordon worker-node1
+
+>
+        kubectl uncordon kubernetes-worker-node1.local.lanathome.org
+>
+
 
 
 >
