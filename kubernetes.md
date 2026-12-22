@@ -508,7 +508,7 @@ From the control plane, drain worker-node1:
         kubectl drain kubernetes-worker-node1.local.lanathome.org --ignore-daemonsets --delete-emptydir-data
 >
 
-Verify the Nopden 1 was drained
+Verify the node1 was drained
 
 >
         $ kubectl get nodes
@@ -518,16 +518,20 @@ Verify the Nopden 1 was drained
         kubernetes-worker-node2.local.lanathome.org    Ready                      <none>          613d   v1.33.13
 >
 
-On kubernetes-sudo sed -i 's/v1\.32/v1.33/g' /etc/yum.repos.d/kubernetes.repo
+On kubernetes-worker-node1.local.lanathome.org
+
+>
+sudo sed -i 's/v1\.33/v1.34/g' /etc/yum.repos.d/kubernetes.repo
+>
 
 >
         sudo dnf clean all
-        sudo dnf install -y kubeadm-1.33.13 --disableexcludes=kubernetes
+        sudo dnf install -y kubeadm-1.34.13 --disableexcludes=kubernetes
         sudo kubeadm upgrade node
 >
 
 >
-        sudo dnf install -y kubelet-1.33.13 kubectl-1.33.13 --disableexcludes=kubernetes
+        sudo dnf install -y kubelet-1.34.13 kubectl-1.34.13 --disableexcludes=kubernetes
         sudo systemctl daemon-reload
         sudo systemctl restart kubelet
 >
@@ -538,12 +542,41 @@ From the control plane, uncordon worker-node1
         kubectl uncordon kubernetes-worker-node1.local.lanathome.org
 >
 
-
+>
+        sudo dnf install -y https://tumbleweed.opensuse.org/download/repositories/isv:/kubernetes:/core:/stable:/v1.34:/build/rpm/x86_64/kubeadm-1.34.13-150500.1.3.x86_64.rpm --disableexcludes=kubernetes
+>
 
 >
+        sudo kubeadm upgrade node
+>
+
+
+
+
         sudo dnf install -y https://tumbleweed.opensuse.org/download/repositories/isv:/kubernetes:/core:/stable:/v1.34:/build/rpm/x86_64/kubelet-1.34.13-150500.1.3.x86_64.rpm --disableexcludes=kubernetes
 >
 
 >
         sudo dnf install -y https://tumbleweed.opensuse.org/download/repositories/isv:/kubernetes:/core:/stable:/v1.34:/build/rpm/x86_64/kubectl-1.34.13-150500.1.3.x86_64.rpm --disableexcludes=kubernetes
 >
+
+
+        sudo systemctl daemon-reload
+        sudo systemctl restart kubelet
+>
+
+From the control plane, uncordon worker-node1
+
+>
+        kubectl uncordon kubernetes-worker-node1.local.lanathome.org
+>
+
+>
+        kubectl get nodes
+        NAME                                           STATUS   ROLES           AGE    VERSION
+        kubernetes-control-plane.local.lanathome.org   Ready    control-plane   613d   **v1.34.13**
+        kubernetes-worker-node1.local.lanathome.org    Ready    <none>          613d   **v1.34.13**
+        kubernetes-worker-node2.local.lanathome.org    Ready    <none>          613d   v1.33.13
+>
+
+
