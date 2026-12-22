@@ -521,7 +521,7 @@ Verify the node1 was drained
 On kubernetes-worker-node1.local.lanathome.org
 
 >
-sudo sed -i 's/v1\.33/v1.34/g' /etc/yum.repos.d/kubernetes.repo
+        sudo sed -i 's/v1\.33/v1.34/g' /etc/yum.repos.d/kubernetes.repo
 >
 
 >
@@ -552,15 +552,13 @@ From the control plane, uncordon worker-node1
 
 
 
-
+>
         sudo dnf install -y https://tumbleweed.opensuse.org/download/repositories/isv:/kubernetes:/core:/stable:/v1.34:/build/rpm/x86_64/kubelet-1.34.13-150500.1.3.x86_64.rpm --disableexcludes=kubernetes
 >
 
 >
         sudo dnf install -y https://tumbleweed.opensuse.org/download/repositories/isv:/kubernetes:/core:/stable:/v1.34:/build/rpm/x86_64/kubectl-1.34.13-150500.1.3.x86_64.rpm --disableexcludes=kubernetes
 >
-
-
         sudo systemctl daemon-reload
         sudo systemctl restart kubelet
 >
@@ -574,8 +572,8 @@ From the control plane, uncordon worker-node1
 >
         kubectl get nodes
         NAME                                           STATUS   ROLES           AGE    VERSION
-        kubernetes-control-plane.local.lanathome.org   Ready    control-plane   613d   **v1.34.13**
-        kubernetes-worker-node1.local.lanathome.org    Ready    <none>          613d   **v1.34.13**
+        kubernetes-control-plane.local.lanathome.org   Ready    control-plane   613d   v1.34.13
+        kubernetes-worker-node1.local.lanathome.org    Ready    <none>          613d   v1.34.13
         kubernetes-worker-node2.local.lanathome.org    Ready    <none>          613d   v1.33.13
 >
 
