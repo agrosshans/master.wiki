@@ -451,51 +451,51 @@ Remove deleted k8s nodes from Weave Net:
 Configure the v1.33 Repository on CentOS 9
 
 >
-cat /etc/yum.repos.d/kubernetes.repo
-sudo dnf clean all
-sudo dnf makecache
+        cat /etc/yum.repos.d/kubernetes.repo
+        sudo dnf clean all
+        sudo dnf makecache
 >
 
 Verify v1.33 Packages Are Available
 
 >
-sudo dnf list --showduplicates kubeadm --disableexcludes=kubernetes
+        sudo dnf list --showduplicates kubeadm --disableexcludes=kubernetes
 >
 
 Drain the Control Plane
 
 >
-kubectl drain kubernetes-control-plane.local.lanathome.org --ignore-daemonsets --delete-emptydir-data
+        kubectl drain kubernetes-control-plane.local.lanathome.org --ignore-daemonsets --delete-emptydir-data
 >
 
 Install kubeadm and Run the v1.33 Upgrade
 
 >
-sudo dnf install -y kubelet-1.33.13 kubectl-1.33.13 --disableexcludes=kubernetes
-sudo systemctl daemon-reload
-sudo systemctl restart kubelet
+        sudo dnf install -y kubelet-1.33.13 kubectl-1.33.13 --disableexcludes=kubernetes
+        sudo systemctl daemon-reload
+        sudo systemctl restart kubelet
 >
 
 Verify the Control Plane was upgraded:
 >
-$ kubectl get nodes
-NAME                                           STATUS                     ROLES           AGE    VERSION
-kubernetes-control-plane.local.lanathome.org   Ready,SchedulingDisabled   control-plane   613d   v1.34.13
-kubernetes-worker-node1.local.lanathome.org    Ready                      <none>          613d   v1.33.13
-kubernetes-worker-node2.local.lanathome.org    Ready                      <none>          613d   v1.33.13
+        $ kubectl get nodes
+        NAME                                           STATUS                     ROLES           AGE    VERSION
+        kubernetes-control-plane.local.lanathome.org   Ready,SchedulingDisabled   control-plane   613d   v1.34.13
+        kubernetes-worker-node1.local.lanathome.org    Ready                      <none>          613d   v1.33.13
+        kubernetes-worker-node2.local.lanathome.org    Ready                      <none>          613d   v1.33.13
 >
 
 unDrain the Control Plane:
 >
-kubectl uncordon kubernetes-control-plane.local.lanathome.org
+        kubectl uncordon kubernetes-control-plane.local.lanathome.org
 >
 
 
 
 >
-sudo dnf install -y https://tumbleweed.opensuse.org/download/repositories/isv:/kubernetes:/core:/stable:/v1.34:/build/rpm/x86_64/kubelet-1.34.13-150500.1.3.x86_64.rpm --disableexcludes=kubernetes
+        sudo dnf install -y https://tumbleweed.opensuse.org/download/repositories/isv:/kubernetes:/core:/stable:/v1.34:/build/rpm/x86_64/kubelet-1.34.13-150500.1.3.x86_64.rpm --disableexcludes=kubernetes
 >
 
 >
-sudo dnf install -y https://tumbleweed.opensuse.org/download/repositories/isv:/kubernetes:/core:/stable:/v1.34:/build/rpm/x86_64/kubectl-1.34.13-150500.1.3.x86_64.rpm --disableexcludes=kubernetes
+        sudo dnf install -y https://tumbleweed.opensuse.org/download/repositories/isv:/kubernetes:/core:/stable:/v1.34:/build/rpm/x86_64/kubectl-1.34.13-150500.1.3.x86_64.rpm --disableexcludes=kubernetes
 >
