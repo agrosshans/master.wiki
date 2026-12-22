@@ -449,7 +449,7 @@ Remove deleted k8s nodes from Weave Net:
 
 
 ### 1. configure the v1.33 Repository on CentOS 9
-<
+>
 cat /etc/yum.repos.d/kubernetes.repo
 sudo dnf clean all
 sudo dnf makecache
@@ -486,9 +486,11 @@ NAME                                           STATUS                     ROLES 
 kubernetes-control-plane.local.lanathome.org   Ready,SchedulingDisabled   control-plane   613d   v1.34.13
 kubernetes-worker-node1.local.lanathome.org    Ready                      <none>          613d   v1.33.13
 kubernetes-worker-node2.local.lanathome.org    Ready                      <none>          613d   v1.33.13
-<
+>
 
-
+>
 sudo dnf install -y https://tumbleweed.opensuse.org/download/repositories/isv:/kubernetes:/core:/stable:/v1.34:/build/rpm/x86_64/kubelet-1.34.13-150500.1.3.x86_64.rpm --disableexcludes=kubernetes
 
+
 sudo dnf install -y https://tumbleweed.opensuse.org/download/repositories/isv:/kubernetes:/core:/stable:/v1.34:/build/rpm/x86_64/kubectl-1.34.13-150500.1.3.x86_64.rpm --disableexcludes=kubernetes
+>
