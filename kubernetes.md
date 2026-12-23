@@ -502,17 +502,18 @@ Verify v1.35 Packages are Available
         kubernetes  
 >
 
+>
+        kubectl drain kubernetes-control-plane.local.lanathome.org --ignore-daemonsets --delete-emptydir-data
+        sudo dnf install -y 'kubeadm-1.35.*' --disableexcludes=all
+        sudo kubeadm upgrade plan
+        sudo kubeadm upgrade apply v1.35.0
+>
 
-sudo dnf install -y 'kubeadm-1.35.*' --disableexcludes=all
-sudo kubeadm upgrade plan
-sudo kubeadm upgrade apply v1.35.0
-
-
-
-sudo systemctl daemon-reload
-sudo systemctl restart kubelet
-kubectl uncordon kubernetes-control-plane.local.lanathome.org
-
+>
+        sudo systemctl daemon-reload
+        sudo systemctl restart kubelet
+        kubectl uncordon kubernetes-control-plane.local.lanathome.org
+>
 
 Install kubeadm and Run the v1.35 Upgrade
 
@@ -527,7 +528,6 @@ Install kubeadm and Run the v1.35 Upgrade
         sudo dnf install -y 'kubelet-1.35.*' 'kubectl-1.35.*' --disableexcludes=all
         sudo systemctl daemon-reload
         sudo systemctl restart kubelet
-        kubectl uncordon kubernetes-control-plane.local.lanathome.org
 >
 
 Verify the Control Plane was upgraded:
