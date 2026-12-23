@@ -502,6 +502,8 @@ Verify v1.35 Packages are Available
         kubernetes  
 >
 
+Install kubeadm and Run the v1.35 Upgrade
+
 >
         kubectl drain kubernetes-control-plane.local.lanathome.org --ignore-daemonsets --delete-emptydir-data
         sudo dnf install -y 'kubeadm-1.35.*' --disableexcludes=all
@@ -515,13 +517,7 @@ Verify v1.35 Packages are Available
         kubectl uncordon kubernetes-control-plane.local.lanathome.org
 >
 
-Install kubeadm and Run the v1.35 Upgrade
-
->
-        sudo dnf install -y 'kubeadm-1.35.*' --disableexcludes=all
-        sudo kubeadm upgrade plan
-        sudo kubeadm upgrade apply v1.35.0
->
+upgrade kubelet and kubectl, and uncordon
 
 >
         kubectl drain kubernetes-control-plane.local.lanathome.org --ignore-daemonsets --delete-emptydir-data
@@ -532,7 +528,7 @@ Install kubeadm and Run the v1.35 Upgrade
 
 Verify the Control Plane was upgraded:
 >
-        $ kubectl get nodes
+        kubectl get nodes
         NAME                                           STATUS                     ROLES           AGE    VERSION
         kubernetes-control-plane.local.lanathome.org   Ready,SchedulingDisabled   control-plane   613d   v1.34.13
         kubernetes-worker-node1.local.lanathome.org    Ready                      <none>          613d   v1.33.13
@@ -547,7 +543,7 @@ unDrain the Control Plane:
 Verify the Control Plane was upgraded and the Control Plane was undrained
 
 >
-        $ kubectl get nodes
+        kubectl get nodes
         NAME                                           STATUS   ROLES           AGE    VERSION
         kubernetes-control-plane.local.lanathome.org   Ready    control-plane   613d   v1.35.12
         kubernetes-worker-node1.local.lanathome.org    Ready    <none>          613d   v1.34.13
@@ -572,9 +568,10 @@ Verify the node1 was drained
         kubernetes-worker-node2.local.lanathome.org    Ready                      <none>          613d   v1.34.13
 >
 
-On kubernetes-worker-node1.local.lanathome.org
+connect to kubernetes-worker-node1.local.lanathome.org
 
 >
+        ssh kubernetes-worker-node1.local.lanathome.org
         sudo sed -i 's/v1\.34/v1.35/g' /etc/yum.repos.d/kubernetes.repo
 >
 
